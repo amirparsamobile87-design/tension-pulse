@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "project": "en.wikipedia",
+      "article": "Iran",
+      "granularity": "daily",
+      "timestamp": "2025010100",
+      "access": "all-access",
+      "agent": "user",
+      "views": 9045
+    },
+    {
+      "project": "en.wikipedia",
+      "article": "Iran",
+      "granularity": "daily",
+      "timestamp": "2025010200",
+      "access": "all-access",
+      "agent": "user",
+      "views": 9779
+    },
+    {
+      "project": "en.wikipedia",
+      "article": "Iran",
+      "granularity": "daily",
+      "timestamp": "2025010300",
+      "access": "all-access",
+      "agent": "user",
+      "views": 9539
+    },
+    {
+      "project": "en.wikipedia",
+      "article": "Iran",
+      "granularity": "daily",
+      "timestamp": "2025010400",
+      "access": "all-access",
+      "agent": "user",
+      "views": 9369
+    },
+    {
+      "project": "en.wikipedia",
+      "article": "Iran",
+      "granularity": "daily",
+      "timestamp": "2025010500",
+      "access": "all-access",
+      "agent": "user",
+      "views": 9635
+    }
+  ]
+}

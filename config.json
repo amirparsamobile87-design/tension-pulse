@@ -1,0 +1,487 @@
+{
+  "baseline_days": 60,
+  "min_baseline_days": 20,
+  "score": {
+    "center": 2.0,
+    "steepness": 1.0,
+    "top_k": 3
+  },
+  "breadth": {
+    "group_threshold": 1.5
+  },
+  "baseline_long_days": 365,
+  "min_baseline_long_days": 120,
+  "coverage": {
+    "low_threshold": 0.6
+  },
+  "percentile": {
+    "window": 365,
+    "min_obs": 90
+  },
+  "group_weights": {},
+  "robustness": {
+    "n": 200,
+    "spread": 0.5,
+    "seed": 0,
+    "drop_threshold": 20
+  },
+  "lead_days": [
+    30,
+    14,
+    7,
+    3,
+    1
+  ],
+  "episodes": [
+    {
+      "name": "جنگ دوازده‌روزه",
+      "start": "2025-06-13",
+      "duration_days": 12
+    },
+    {
+      "name": "جنگ چهل‌روزه",
+      "start": "2026-02-28",
+      "duration_days": 40
+    }
+  ],
+  "backtest": {
+    "column": "composite_hist",
+    "objective": "fixed",
+    "reference_is_preregistered": false,
+    "negative_controls": [],
+    "reference_tag": ""
+  },
+  "streams": [
+    {
+      "name": "oil_brent",
+      "group": "market",
+      "source": "yahoo",
+      "symbol": "BZ=F",
+      "transform": "pct_change_5d",
+      "direction": 1,
+      "weight": 1.0,
+      "history": true
+    },
+    {
+      "name": "gold",
+      "group": "market",
+      "source": "yahoo",
+      "symbol": "GC=F",
+      "transform": "pct_change_5d",
+      "direction": 1,
+      "weight": 0.6,
+      "history": true
+    },
+    {
+      "name": "tel_aviv_125",
+      "group": "market",
+      "source": "yahoo",
+      "symbol": "^TA125.TA",
+      "transform": "pct_change_5d",
+      "direction": -1,
+      "weight": 0.6,
+      "history": true
+    },
+    {
+      "name": "wiki_nuclear_program",
+      "group": "attention",
+      "source": "wikipedia",
+      "article": "Nuclear_program_of_Iran",
+      "smooth": 3,
+      "direction": 1,
+      "weight": 0.5,
+      "history": true
+    },
+    {
+      "name": "wiki_hormuz",
+      "group": "attention",
+      "source": "wikipedia",
+      "article": "Strait_of_Hormuz",
+      "smooth": 3,
+      "direction": 1,
+      "weight": 0.5,
+      "history": true
+    },
+    {
+      "name": "wiki_irgc",
+      "group": "attention",
+      "source": "wikipedia",
+      "article": "Islamic_Revolutionary_Guard_Corps",
+      "smooth": 3,
+      "direction": 1,
+      "weight": 0.5,
+      "history": true
+    },
+    {
+      "name": "wiki_proxy_conflict",
+      "group": "attention",
+      "source": "wikipedia",
+      "article": "Iran–Israel_proxy_conflict",
+      "smooth": 3,
+      "direction": 1,
+      "weight": 0.5,
+      "history": true
+    },
+    {
+      "name": "gdelt_iran_israel_vol",
+      "group": "media",
+      "source": "gdelt",
+      "mode": "timelinevol",
+      "query": "(Iran OR Iranian) (Israel OR Israeli) (attack OR strike OR missile OR retaliation)",
+      "direction": 1,
+      "weight": 1.0,
+      "history": false
+    },
+    {
+      "name": "gdelt_iran_us_vol",
+      "group": "media",
+      "source": "gdelt",
+      "mode": "timelinevol",
+      "query": "(Iran OR Iranian) (\"United States\" OR American OR Pentagon) (attack OR strike OR military OR sanctions)",
+      "direction": 1,
+      "weight": 1.0,
+      "history": false
+    },
+    {
+      "name": "gdelt_nuclear_vol",
+      "group": "media",
+      "source": "gdelt",
+      "mode": "timelinevol",
+      "query": "Iran (nuclear OR enrichment OR IAEA)",
+      "direction": 1,
+      "weight": 0.7,
+      "history": false
+    },
+    {
+      "name": "gdelt_escalation_terms",
+      "group": "media",
+      "source": "gdelt",
+      "mode": "timelinevol",
+      "query": "(Iran OR Israel) (mobilization OR evacuation OR airspace OR \"air defense\")",
+      "direction": 1,
+      "weight": 0.8,
+      "history": false
+    },
+    {
+      "name": "gdelt_iran_israel_tone",
+      "group": "media",
+      "source": "gdelt",
+      "mode": "timelinetone",
+      "query": "(Iran OR Iranian) (Israel OR Israeli) (attack OR strike OR missile OR retaliation)",
+      "direction": -1,
+      "weight": 0.5,
+      "history": false
+    },
+    {
+      "name": "iran_internet_bgp",
+      "group": "comms",
+      "source": "ioda",
+      "country": "IR",
+      "datasource": "bgp",
+      "direction": -1,
+      "weight": 0.6,
+      "history": true
+    },
+    {
+      "name": "iran_internet_ping",
+      "group": "comms",
+      "source": "ioda",
+      "country": "IR",
+      "datasource": "ping-slash24",
+      "direction": -1,
+      "weight": 0.6,
+      "history": true
+    },
+    {
+      "name": "adsb_logistics",
+      "group": "logistics",
+      "source": "csv",
+      "path": "data/adsb_logistics.csv",
+      "direction": 1,
+      "weight": 0.8,
+      "min_scale": 1.0,
+      "history": false
+    },
+    {
+      "name": "adsb_combat",
+      "group": "combat",
+      "source": "csv",
+      "path": "data/adsb_combat.csv",
+      "direction": 1,
+      "weight": 1.0,
+      "min_scale": 1.0,
+      "history": false
+    },
+    {
+      "name": "gnss_degraded",
+      "group": "gnss",
+      "source": "csv",
+      "path": "data/gnss_degraded.csv",
+      "direction": 1,
+      "weight": 0.4,
+      "min_scale": 0.02,
+      "history": false
+    },
+    {
+      "name": "airspace_traffic",
+      "group": "airspace",
+      "source": "csv",
+      "path": "data/airspace_traffic.csv",
+      "direction": -1,
+      "weight": 0.4,
+      "history": false
+    },
+    {
+      "name": "hormuz_traffic",
+      "group": "maritime",
+      "source": "csv",
+      "path": "data/hormuz_traffic.csv",
+      "direction": -1,
+      "weight": 0.4,
+      "history": false
+    },
+    {
+      "name": "civil_events",
+      "enabled": false,
+      "group": "civil",
+      "source": "events",
+      "path": "data/events.csv",
+      "window": 14,
+      "direction": 1,
+      "weight": 0.8,
+      "min_scale": 1.0,
+      "history": false
+    },
+    {
+      "name": "firms_fires_iran",
+      "enabled": false,
+      "group": "fires",
+      "source": "firms",
+      "bbox": "44,25,63.5,40",
+      "days": 60,
+      "key_env": "FIRMS_MAP_KEY",
+      "direction": 1,
+      "weight": 0.2,
+      "history": false
+    },
+    {
+      "name": "adsb_rare_enablers",
+      "enabled": false,
+      "group": "combat",
+      "source": "csv",
+      "path": "data/rare_enablers.csv",
+      "direction": 1,
+      "weight": 1.2,
+      "history": false
+    },
+    {
+      "name": "my_data_example",
+      "enabled": false,
+      "group": "custom",
+      "source": "csv",
+      "path": "data/my_data.csv",
+      "direction": 1,
+      "weight": 1.0,
+      "history": true
+    },
+    {
+      "name": "wiki_fa_hormuz",
+      "enabled": false,
+      "group": "attention",
+      "source": "wikipedia",
+      "project": "fa.wikipedia",
+      "article": "تنگه_هرمز",
+      "smooth": 3,
+      "direction": 1,
+      "weight": 0.4,
+      "history": true
+    },
+    {
+      "name": "wiki_he_iran",
+      "enabled": false,
+      "group": "attention",
+      "source": "wikipedia",
+      "project": "he.wikipedia",
+      "article": "איראן",
+      "smooth": 3,
+      "direction": 1,
+      "weight": 0.4,
+      "history": true
+    },
+    {
+      "name": "ovx_volatility",
+      "enabled": false,
+      "group": "market",
+      "source": "yahoo",
+      "symbol": "^OVX",
+      "transform": "pct_change_5d",
+      "direction": 1,
+      "weight": 0.6,
+      "history": true
+    },
+    {
+      "name": "tanker_fro",
+      "enabled": false,
+      "group": "maritime",
+      "source": "yahoo",
+      "symbol": "FRO",
+      "transform": "pct_change_5d",
+      "direction": 1,
+      "weight": 0.4,
+      "history": true
+    },
+    {
+      "name": "tanker_stng",
+      "enabled": false,
+      "group": "maritime",
+      "source": "yahoo",
+      "symbol": "STNG",
+      "transform": "pct_change_5d",
+      "direction": 1,
+      "weight": 0.4,
+      "history": true
+    },
+    {
+      "name": "tanker_dht",
+      "enabled": false,
+      "group": "maritime",
+      "source": "yahoo",
+      "symbol": "DHT",
+      "transform": "pct_change_5d",
+      "direction": 1,
+      "weight": 0.4,
+      "history": true
+    },
+    {
+      "name": "elal_airlines",
+      "enabled": false,
+      "group": "airspace",
+      "source": "yahoo",
+      "symbol": "ELAL.TA",
+      "transform": "pct_change_5d",
+      "direction": -1,
+      "weight": 0.5,
+      "history": true
+    },
+    {
+      "name": "tel_aviv_vs_sp500",
+      "enabled": false,
+      "group": "market",
+      "source": "yahoo",
+      "symbol": "^TA125.TA",
+      "transform": "spread_vs",
+      "vs_symbol": "^GSPC",
+      "direction": -1,
+      "weight": 0.5,
+      "history": true
+    },
+    {
+      "name": "brent_vs_wti",
+      "enabled": false,
+      "group": "market",
+      "source": "yahoo",
+      "symbol": "BZ=F",
+      "transform": "spread_vs",
+      "vs_symbol": "CL=F",
+      "direction": 1,
+      "weight": 0.5,
+      "history": true
+    },
+    {
+      "name": "polymarket_contract",
+      "enabled": false,
+      "group": "prediction",
+      "source": "prediction_market",
+      "market_id": "TODO",
+      "api_url": "",
+      "direction": 1,
+      "weight": 0.5,
+      "history": false
+    },
+    {
+      "name": "adsb_tanker_orbit",
+      "enabled": false,
+      "group": "logistics",
+      "source": "csv",
+      "path": "data/adsb_tanker_orbit.csv",
+      "direction": 1,
+      "weight": 0.5,
+      "min_scale": 1.0,
+      "history": false
+    },
+    {
+      "name": "hormuz_tanker_ratio",
+      "enabled": false,
+      "group": "maritime",
+      "source": "csv",
+      "path": "data/hormuz_tanker_ratio.csv",
+      "direction": -1,
+      "weight": 0.4,
+      "history": false
+    },
+    {
+      "name": "gulf_hormuz_gap",
+      "enabled": false,
+      "group": "maritime",
+      "source": "csv",
+      "path": "data/gulf_hormuz_gap.csv",
+      "direction": -1,
+      "weight": 0.4,
+      "history": false
+    }
+  ],
+  "extra_events": [
+    {
+      "name": "حمله‌ی ایران به اسرائیل (آوریل ۲۰۲۴)",
+      "date": "2024-04-13",
+      "verify": true
+    },
+    {
+      "name": "پاسخ اسرائیل (آوریل ۲۰۲۴)",
+      "date": "2024-04-19",
+      "verify": true
+    },
+    {
+      "name": "حمله‌ی موشکی ایران (اکتبر ۲۰۲۴)",
+      "date": "2024-10-01",
+      "verify": true
+    },
+    {
+      "name": "پاسخ اسرائیل (اکتبر ۲۰۲۴)",
+      "date": "2024-10-26",
+      "verify": true
+    }
+  ],
+  "health": {
+    "stale_days": 3,
+    "min_coverage": 0.5
+  },
+  "cache": {
+    "enabled": true,
+    "refresh_days": 7
+  },
+  "event_feeds": [
+    {
+      "name": "us_travel_advisories",
+      "kind": "rss",
+      "url": "",
+      "category": "travel_advisory",
+      "enabled": false,
+      "notes": "TODO: آدرس رسمی خوراک RSS توصیه‌های سفر وزارت خارجه‌ی آمریکا را قرار بده"
+    },
+    {
+      "name": "usni_fleet_tracker",
+      "kind": "usni",
+      "url": "",
+      "category": "naval_deployment",
+      "enabled": false,
+      "notes": "TODO: آدرس صفحه‌ی عمومی USNI Fleet Tracker را قرار بده"
+    }
+  ],
+  "target": {
+    "file": "data/target_events.csv",
+    "horizon_days": 3,
+    "conflict_calm_days": 14,
+    "definition": "فقط تبادل مستقیم آتش تأییدشده؛ هشدار در روز t فقط با رویداد در [t+1, t+3] اصابت است"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "api_key_env": "AISSTREAM_API_KEY",
+  "sample_seconds": 90,
+  "moving_knots": 1.0,
+  "min_polls_per_day": 8,
+  "hormuz_box": "Hormuz",
+  "boxes": {
+    "Hormuz":       [[25.5, 55.5], [27.2, 57.5]],
+    "Persian_Gulf": [[24.0, 48.0], [30.5, 55.5]],
+    "Gulf_of_Oman": [[22.5, 56.5], [25.5, 61.5]]
+  }
+}

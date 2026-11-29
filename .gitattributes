@@ -1,0 +1,11 @@
+# لاگ‌های فقط‌افزودنی: در تداخل، ردیف‌های هر دو طرف نگه داشته می‌شوند
+logs/sightings.csv merge=union
+logs/polls.csv merge=union
+logs/gnss.csv merge=union
+logs/history.csv merge=union
+# فایل‌های مشتق‌شده: دوباره از لاگ‌ها ساخته می‌شوند، پس در تداخل نسخه‌ی مخزن را نگه می‌داریم
+LOG.md merge=ours
+logs/daily_counts.csv merge=ours
+logs/ais_quality.csv merge=ours
+data/*.csv merge=ours
+output/notify_state.json merge=ours

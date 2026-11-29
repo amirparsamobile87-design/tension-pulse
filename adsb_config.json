@@ -1,0 +1,323 @@
+{
+  "sources": [
+    "https://api.airplanes.live/v2/mil",
+    "https://api.adsb.lol/v2/mil"
+  ],
+  "base_radius_km": 40,
+  "staging_factor": 0.5,
+  "min_polls_per_day": 8,
+  "count_exponent": 0.75,
+  "me_box": {
+    "lat_min": 12,
+    "lat_max": 42,
+    "lon_min": 25,
+    "lon_max": 65
+  },
+  "bases": {
+    "Al Udeid": {
+      "lat": 25.117,
+      "lon": 51.315,
+      "role": "forward"
+    },
+    "Ben Gurion": {
+      "lat": 32.011,
+      "lon": 34.887,
+      "role": "forward"
+    },
+    "Ovda": {
+      "lat": 29.94,
+      "lon": 34.935,
+      "role": "forward"
+    },
+    "Prince Sultan": {
+      "lat": 24.062,
+      "lon": 47.58,
+      "role": "forward"
+    },
+    "Muwaffaq Salti": {
+      "lat": 31.827,
+      "lon": 36.789,
+      "role": "forward"
+    },
+    "Diego Garcia": {
+      "lat": -7.313,
+      "lon": 72.411,
+      "role": "forward"
+    },
+    "Mildenhall": {
+      "lat": 52.362,
+      "lon": 0.486,
+      "role": "staging"
+    },
+    "Lakenheath": {
+      "lat": 52.409,
+      "lon": 0.561,
+      "role": "staging"
+    },
+    "Ramstein": {
+      "lat": 49.437,
+      "lon": 7.6,
+      "role": "staging"
+    },
+    "Aviano": {
+      "lat": 46.032,
+      "lon": 12.596,
+      "role": "staging"
+    },
+    "Moron": {
+      "lat": 37.175,
+      "lon": -5.616,
+      "role": "staging"
+    },
+    "Rota": {
+      "lat": 36.645,
+      "lon": -6.349,
+      "role": "staging"
+    },
+    "Sigonella": {
+      "lat": 37.402,
+      "lon": 14.922,
+      "role": "staging"
+    },
+    "Souda Bay": {
+      "lat": 35.532,
+      "lon": 24.149,
+      "role": "staging"
+    },
+    "Graf Ignatievo": {
+      "lat": 42.29,
+      "lon": 24.714,
+      "role": "staging"
+    },
+    "Mihail Kogalniceanu": {
+      "lat": 44.362,
+      "lon": 28.488,
+      "role": "staging"
+    },
+    "Lajes": {
+      "lat": 38.762,
+      "lon": -27.091,
+      "role": "staging"
+    }
+  },
+  "categories": {
+    "E3_AWACS": {
+      "types": [
+        "E3TF",
+        "E3CF"
+      ],
+      "callsigns": [
+        "DENALI"
+      ],
+      "regs": [],
+      "weight": 3.0,
+      "scope": "global",
+      "stage": "combat"
+    },
+    "RC135": {
+      "types": [
+        "R135",
+        "RC135"
+      ],
+      "callsigns": [
+        "OLIVE",
+        "COBRA"
+      ],
+      "regs": [],
+      "weight": 1.5,
+      "scope": "global",
+      "stage": "combat"
+    },
+    "WC135": {
+      "types": [
+        "C135",
+        "WC135",
+        "W135"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 1.0,
+      "scope": "global",
+      "stage": "combat"
+    },
+    "U2": {
+      "types": [
+        "U2"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 1.5,
+      "scope": "global",
+      "stage": "combat"
+    },
+    "E4B": {
+      "types": [
+        "E4"
+      ],
+      "callsigns": [],
+      "regs": [
+        "740787"
+      ],
+      "weight": 0.0,
+      "scope": "global",
+      "stage": "combat"
+    },
+    "F22": {
+      "types": [
+        "F22"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 1.5,
+      "scope": "theater",
+      "stage": "combat"
+    },
+    "F35": {
+      "types": [
+        "F35"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 1.0,
+      "scope": "theater",
+      "stage": "combat"
+    },
+    "F15": {
+      "types": [
+        "F15"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 0.8,
+      "scope": "theater",
+      "stage": "combat"
+    },
+    "F16": {
+      "types": [
+        "F16"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 0.5,
+      "scope": "theater",
+      "stage": "combat"
+    },
+    "BOMBER": {
+      "types": [
+        "B52",
+        "B1",
+        "B2"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 1.0,
+      "scope": "theater",
+      "stage": "combat"
+    },
+    "P8": {
+      "types": [
+        "P8"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 0.8,
+      "scope": "theater",
+      "stage": "combat"
+    },
+    "DRONE": {
+      "types": [
+        "MQ9",
+        "Q4"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 0.6,
+      "scope": "theater",
+      "stage": "combat"
+    },
+    "KC135": {
+      "types": [
+        "K35R",
+        "K35E",
+        "K35T"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 0.6,
+      "scope": "theater",
+      "stage": "logistics"
+    },
+    "KC46": {
+      "types": [
+        "K46",
+        "KC46"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 0.8,
+      "scope": "theater",
+      "stage": "logistics"
+    },
+    "C17": {
+      "types": [
+        "C17"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 0.4,
+      "scope": "theater",
+      "stage": "logistics"
+    },
+    "C5": {
+      "types": [
+        "C5M",
+        "C5"
+      ],
+      "callsigns": [],
+      "regs": [],
+      "weight": 0.4,
+      "scope": "theater",
+      "stage": "logistics"
+    }
+  },
+  "gnss": {
+    "enabled": true,
+    "point_sources": [
+      "https://api.airplanes.live/v2/point/{lat}/{lon}/{radius}",
+      "https://api.adsb.lol/v2/point/{lat}/{lon}/{radius}"
+    ],
+    "degraded_nacp_max": 5,
+    "min_aircraft": 8,
+    "pause_s": 1.5,
+    "points": {
+      "Persian Gulf": {
+        "lat": 26.5,
+        "lon": 51.5,
+        "radius_nm": 250
+      },
+      "Hormuz-Oman": {
+        "lat": 25.5,
+        "lon": 57.0,
+        "radius_nm": 250
+      },
+      "Iraq-Kuwait": {
+        "lat": 31.0,
+        "lon": 45.5,
+        "radius_nm": 250
+      },
+      "Levant": {
+        "lat": 33.0,
+        "lon": 36.0,
+        "radius_nm": 250
+      },
+      "East Med": {
+        "lat": 34.5,
+        "lon": 31.0,
+        "radius_nm": 250
+      }
+    }
+  },
+  "qc": {
+    "min_ratio": 0.3
+  }
+}

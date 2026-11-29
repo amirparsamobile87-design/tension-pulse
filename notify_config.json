@@ -1,0 +1,70 @@
+{
+  "times": [
+    "07:00",
+    "09:00",
+    "11:00",
+    "13:00",
+    "15:00",
+    "17:00",
+    "19:00",
+    "21:00"
+  ],
+  "timezone": "Asia/Tehran",
+  "log_every_minutes": 15,
+  "top_n": 5,
+  "watch_labels": [
+    "E3_AWACS",
+    "RC135",
+    "U2",
+    "WC135"
+  ],
+  "sightings_hours": 24,
+  "jump_alert": {
+    "score_delta": 10,
+    "breadth_delta": 1
+  },
+  "logging": {
+    "primary": "github"
+  },
+  "change_mode": {
+    "enabled": true,
+    "enter": 65,
+    "exit": 55,
+    "jump": 6,
+    "breadth_jump": 1,
+    "min_interval_hours": 24
+  },
+  "tripwires": [
+    {
+      "name": "WC135_or_E4B",
+      "labels": [
+        "WC135",
+        "E4B"
+      ],
+      "min_count": 1,
+      "hours": 24,
+      "cooldown_hours": 12,
+      "in_region_only": true
+    },
+    {
+      "name": "AWACS_surge",
+      "labels": [
+        "E3_AWACS"
+      ],
+      "min_count": 3,
+      "hours": 24,
+      "cooldown_hours": 12,
+      "in_region_only": true
+    }
+  ],
+  "events_types": [
+    "carrier",
+    "travel_advisory",
+    "airline_suspension",
+    "embassy_evac",
+    "notam",
+    "other"
+  ],
+  "event_note_max_len": 160,
+  "tripwire_in_region_only": true
+}

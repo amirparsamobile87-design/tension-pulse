@@ -1,0 +1,6 @@
+requests
+pandas
+numpy
+websockets
+pysocks
+tzdata

@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+
+# خروجی‌ها در مخزن نمی‌مانند، فقط وضعیت اعلان قبلی (برای محاسبه‌ی «جهش»)
+output/*
+!output/notify_state.json
