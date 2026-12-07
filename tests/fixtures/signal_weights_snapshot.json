@@ -1,0 +1,492 @@
+{
+  "_note": "Snapshot of config.json stream weights and protocol parameters taken BEFORE branch feature/free-sources-and-airlift. Regression tests compare against this file; never regenerate it to make a test pass.",
+  "streams": {
+    "oil_brent": {
+      "weight": 1.0,
+      "enabled": true,
+      "group": "market",
+      "history": true,
+      "direction": 1
+    },
+    "gold": {
+      "weight": 0.6,
+      "enabled": true,
+      "group": "market",
+      "history": true,
+      "direction": 1
+    },
+    "tel_aviv_125": {
+      "weight": 0.6,
+      "enabled": true,
+      "group": "market",
+      "history": true,
+      "direction": -1
+    },
+    "wiki_nuclear_program": {
+      "weight": 0.5,
+      "enabled": true,
+      "group": "attention",
+      "history": true,
+      "direction": 1
+    },
+    "wiki_hormuz": {
+      "weight": 0.5,
+      "enabled": true,
+      "group": "attention",
+      "history": true,
+      "direction": 1
+    },
+    "wiki_irgc": {
+      "weight": 0.5,
+      "enabled": true,
+      "group": "attention",
+      "history": true,
+      "direction": 1
+    },
+    "wiki_proxy_conflict": {
+      "weight": 0.5,
+      "enabled": true,
+      "group": "attention",
+      "history": true,
+      "direction": 1
+    },
+    "gdelt_iran_israel_vol": {
+      "weight": 1.0,
+      "enabled": true,
+      "group": "media",
+      "history": false,
+      "direction": 1
+    },
+    "gdelt_iran_us_vol": {
+      "weight": 1.0,
+      "enabled": true,
+      "group": "media",
+      "history": false,
+      "direction": 1
+    },
+    "gdelt_nuclear_vol": {
+      "weight": 0.7,
+      "enabled": true,
+      "group": "media",
+      "history": false,
+      "direction": 1
+    },
+    "gdelt_escalation_terms": {
+      "weight": 0.8,
+      "enabled": true,
+      "group": "media",
+      "history": false,
+      "direction": 1
+    },
+    "gdelt_iran_israel_tone": {
+      "weight": 0.5,
+      "enabled": true,
+      "group": "media",
+      "history": false,
+      "direction": -1
+    },
+    "iran_internet_bgp": {
+      "weight": 0.6,
+      "enabled": true,
+      "group": "comms",
+      "history": true,
+      "direction": -1
+    },
+    "iran_internet_ping": {
+      "weight": 0.6,
+      "enabled": true,
+      "group": "comms",
+      "history": true,
+      "direction": -1
+    },
+    "adsb_logistics": {
+      "weight": 0.8,
+      "enabled": true,
+      "group": "logistics",
+      "history": false,
+      "direction": 1
+    },
+    "adsb_combat": {
+      "weight": 1.0,
+      "enabled": true,
+      "group": "combat",
+      "history": false,
+      "direction": 1
+    },
+    "gnss_degraded": {
+      "weight": 0.4,
+      "enabled": true,
+      "group": "gnss",
+      "history": false,
+      "direction": 1
+    },
+    "airspace_traffic": {
+      "weight": 0.4,
+      "enabled": true,
+      "group": "airspace",
+      "history": false,
+      "direction": -1
+    },
+    "hormuz_traffic": {
+      "weight": 0.4,
+      "enabled": true,
+      "group": "maritime",
+      "history": false,
+      "direction": -1
+    },
+    "civil_events": {
+      "weight": 0.8,
+      "enabled": false,
+      "group": "civil",
+      "history": false,
+      "direction": 1
+    },
+    "firms_fires_iran": {
+      "weight": 0.2,
+      "enabled": false,
+      "group": "fires",
+      "history": false,
+      "direction": 1
+    },
+    "adsb_rare_enablers": {
+      "weight": 1.2,
+      "enabled": false,
+      "group": "combat",
+      "history": false,
+      "direction": 1
+    },
+    "my_data_example": {
+      "weight": 1.0,
+      "enabled": false,
+      "group": "custom",
+      "history": true,
+      "direction": 1
+    },
+    "wiki_fa_hormuz": {
+      "weight": 0.4,
+      "enabled": false,
+      "group": "attention",
+      "history": true,
+      "direction": 1
+    },
+    "wiki_he_iran": {
+      "weight": 0.4,
+      "enabled": false,
+      "group": "attention",
+      "history": true,
+      "direction": 1
+    },
+    "ovx_volatility": {
+      "weight": 0.6,
+      "enabled": false,
+      "group": "market",
+      "history": true,
+      "direction": 1
+    },
+    "tanker_fro": {
+      "weight": 0.4,
+      "enabled": false,
+      "group": "maritime",
+      "history": true,
+      "direction": 1
+    },
+    "tanker_stng": {
+      "weight": 0.4,
+      "enabled": false,
+      "group": "maritime",
+      "history": true,
+      "direction": 1
+    },
+    "tanker_dht": {
+      "weight": 0.4,
+      "enabled": false,
+      "group": "maritime",
+      "history": true,
+      "direction": 1
+    },
+    "elal_airlines": {
+      "weight": 0.5,
+      "enabled": false,
+      "group": "airspace",
+      "history": true,
+      "direction": -1
+    },
+    "tel_aviv_vs_sp500": {
+      "weight": 0.5,
+      "enabled": false,
+      "group": "market",
+      "history": true,
+      "direction": -1
+    },
+    "brent_vs_wti": {
+      "weight": 0.5,
+      "enabled": false,
+      "group": "market",
+      "history": true,
+      "direction": 1
+    },
+    "polymarket_contract": {
+      "weight": 0.5,
+      "enabled": false,
+      "group": "prediction",
+      "history": false,
+      "direction": 1
+    },
+    "adsb_tanker_orbit": {
+      "weight": 0.5,
+      "enabled": false,
+      "group": "logistics",
+      "history": false,
+      "direction": 1
+    },
+    "hormuz_tanker_ratio": {
+      "weight": 0.4,
+      "enabled": false,
+      "group": "maritime",
+      "history": false,
+      "direction": -1
+    },
+    "gulf_hormuz_gap": {
+      "weight": 0.4,
+      "enabled": false,
+      "group": "maritime",
+      "history": false,
+      "direction": -1
+    }
+  },
+  "protocol": {
+    "baseline_days": 60,
+    "min_baseline_days": 20,
+    "score": {
+      "center": 2.0,
+      "steepness": 1.0,
+      "top_k": 3
+    },
+    "breadth": {
+      "group_threshold": 1.5
+    },
+    "baseline_long_days": 365,
+    "min_baseline_long_days": 120,
+    "coverage": {
+      "low_threshold": 0.6
+    },
+    "percentile": {
+      "window": 365,
+      "min_obs": 90
+    },
+    "group_weights": {},
+    "robustness": {
+      "n": 200,
+      "spread": 0.5,
+      "seed": 0,
+      "drop_threshold": 20
+    },
+    "lead_days": [
+      30,
+      14,
+      7,
+      3,
+      1
+    ],
+    "episodes": [
+      {
+        "name": "جنگ دوازده‌روزه",
+        "start": "2025-06-13",
+        "duration_days": 12
+      },
+      {
+        "name": "جنگ چهل‌روزه",
+        "start": "2026-02-28",
+        "duration_days": 40
+      }
+    ],
+    "backtest": {
+      "column": "composite_hist",
+      "objective": "fixed",
+      "reference_is_preregistered": false,
+      "negative_controls": [],
+      "reference_tag": ""
+    },
+    "target": {
+      "file": "data/target_events.csv",
+      "horizon_days": 3,
+      "conflict_calm_days": 14,
+      "definition": "فقط تبادل مستقیم آتش تأییدشده؛ هشدار در روز t فقط با رویداد در [t+1, t+3] اصابت است"
+    },
+    "missing_data": {
+      "failed_source_policy": "keep_in_denominator",
+      "notes": "keep_in_denominator: منبع ناموفق در مخرج امتیاز و پوشش می‌ماند (مثل روز گمشده). legacy_drop: رفتار v13 برای امتیاز (پوشش در هر حال منبع ناموفق را در مخرج نگه می‌دارد)."
+    },
+    "narrative_gap": {
+      "enabled": true,
+      "narrative_groups": [
+        "media",
+        "attention"
+      ],
+      "behavioral_groups": null
+    },
+    "interpretation": {
+      "group_share": 0.6,
+      "source_share": 0.5
+    },
+    "evidence": {
+      "similarity": 0.6,
+      "max_day_gap": 1,
+      "min_tokens": 3,
+      "provider_dependencies": {}
+    }
+  },
+  "adsb_categories": {
+    "E3_AWACS": {
+      "weight": 3.0,
+      "stage": "combat",
+      "scope": "global",
+      "types": [
+        "E3TF",
+        "E3CF"
+      ]
+    },
+    "RC135": {
+      "weight": 1.5,
+      "stage": "combat",
+      "scope": "global",
+      "types": [
+        "R135",
+        "RC135"
+      ]
+    },
+    "WC135": {
+      "weight": 1.0,
+      "stage": "combat",
+      "scope": "global",
+      "types": [
+        "C135",
+        "WC135",
+        "W135"
+      ]
+    },
+    "U2": {
+      "weight": 1.5,
+      "stage": "combat",
+      "scope": "global",
+      "types": [
+        "U2"
+      ]
+    },
+    "E4B": {
+      "weight": 0.0,
+      "stage": "combat",
+      "scope": "global",
+      "types": [
+        "E4"
+      ]
+    },
+    "F22": {
+      "weight": 1.5,
+      "stage": "combat",
+      "scope": "theater",
+      "types": [
+        "F22"
+      ]
+    },
+    "F35": {
+      "weight": 1.0,
+      "stage": "combat",
+      "scope": "theater",
+      "types": [
+        "F35"
+      ]
+    },
+    "F15": {
+      "weight": 0.8,
+      "stage": "combat",
+      "scope": "theater",
+      "types": [
+        "F15"
+      ]
+    },
+    "F16": {
+      "weight": 0.5,
+      "stage": "combat",
+      "scope": "theater",
+      "types": [
+        "F16"
+      ]
+    },
+    "BOMBER": {
+      "weight": 1.0,
+      "stage": "combat",
+      "scope": "theater",
+      "types": [
+        "B52",
+        "B1",
+        "B2"
+      ]
+    },
+    "P8": {
+      "weight": 0.8,
+      "stage": "combat",
+      "scope": "theater",
+      "types": [
+        "P8"
+      ]
+    },
+    "DRONE": {
+      "weight": 0.6,
+      "stage": "combat",
+      "scope": "theater",
+      "types": [
+        "MQ9",
+        "Q4"
+      ]
+    },
+    "KC135": {
+      "weight": 0.6,
+      "stage": "logistics",
+      "scope": "theater",
+      "types": [
+        "K35R",
+        "K35E",
+        "K35T"
+      ]
+    },
+    "KC46": {
+      "weight": 0.8,
+      "stage": "logistics",
+      "scope": "theater",
+      "types": [
+        "K46",
+        "KC46"
+      ]
+    },
+    "C17": {
+      "weight": 0.4,
+      "stage": "logistics",
+      "scope": "theater",
+      "types": [
+        "C17"
+      ]
+    },
+    "C5": {
+      "weight": 0.4,
+      "stage": "logistics",
+      "scope": "theater",
+      "types": [
+        "C5M",
+        "C5"
+      ]
+    }
+  },
+  "adsb_params": {
+    "base_radius_km": 40,
+    "staging_factor": 0.5,
+    "min_polls_per_day": 8,
+    "count_exponent": 0.75,
+    "me_box": {
+      "lat_min": 12,
+      "lat_max": 42,
+      "lon_min": 25,
+      "lon_max": 65
+    }
+  }
+}
