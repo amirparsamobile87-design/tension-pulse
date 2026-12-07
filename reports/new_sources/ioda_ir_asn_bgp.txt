@@ -1,0 +1,9 @@
+New-source report: ioda_ir_asn_bgp (group internet, has_history=True)
+============================================================
+             days: 0
+         coverage: unknown
+      missingness: unknown
+ false_alarm_rate: unknown
+         lead_lag: n/a
+note: no data collected yet -> all metrics unknown
+Descriptive only. Weight stays 0 (explanatory); do not tune weights on these numbers.

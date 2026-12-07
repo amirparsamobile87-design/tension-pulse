@@ -1,0 +1,8 @@
+New-source report: tehran_coin_bahar (group market, has_history=True)
+============================================================
+             days: 4887
+         coverage: 0.637
+      missingness: 0.363
+ false_alarm_rate: 0.181
+         lead_lag: جنگ دوازده‌روزه: هرگز (gap nan); جنگ چهل‌روزه: 2025-12-30 (gap 60.0)
+Descriptive only. Weight stays 0 (explanatory); do not tune weights on these numbers.

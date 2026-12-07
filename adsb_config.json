@@ -319,5 +319,76 @@
   },
   "qc": {
     "min_ratio": 0.3
+  },
+  "us_military_airlift": {
+    "_note": "Explanatory military-logistics sub-signals (weight 0, group military_logistics). Classification = US military ICAO hex range AND type code; callsigns are secondary evidence only. See adsb_airlift.py and docs/NEW_SOURCES.md.",
+    "hex_range": {
+      "start": "AE0000",
+      "end": "AFFFFF",
+      "source_note": "ICAO 24-bit block AE0000-AFFFFF is allocated to the US military (FAA/ICAO Annex 10 address allocation; widely used by ADS-B Exchange / tar1090 'military' filter)."
+    },
+    "airlift_types": [
+      "C17",
+      "C17A",
+      "C5M",
+      "C130",
+      "C130J",
+      "C30J"
+    ],
+    "tanker_types": [
+      "K35R",
+      "KC46",
+      "KC10"
+    ],
+    "callsign_patterns": [
+      "^RCH",
+      "^REACH",
+      "^IRON",
+      "^JAKE"
+    ],
+    "callsign_role": "secondary_evidence_only",
+    "transit_bases": {
+      "Ramstein": {
+        "lat": 49.437,
+        "lon": 7.6,
+        "radius_nm": 30
+      },
+      "Rota": {
+        "lat": 36.645,
+        "lon": -6.349,
+        "radius_nm": 30
+      },
+      "Souda_Bay": {
+        "lat": 35.532,
+        "lon": 24.149,
+        "radius_nm": 30
+      },
+      "Incirlik": {
+        "lat": 37.002,
+        "lon": 35.426,
+        "radius_nm": 30
+      },
+      "Sigonella": {
+        "lat": 37.402,
+        "lon": 14.922,
+        "radius_nm": 30
+      }
+    },
+    "middle_east_geofence": {
+      "lat_min": 20,
+      "lat_max": 42,
+      "lon_min": 30,
+      "lon_max": 65
+    },
+    "tanker_orbit_regions": {
+      "Gulf_Iraq": {
+        "lat_min": 28,
+        "lat_max": 36,
+        "lon_min": 44,
+        "lon_max": 56
+      }
+    },
+    "coverage_proxy_min_aircraft_per_6h": 5,
+    "baseline_days": 60
   }
 }

@@ -1,0 +1,8 @@
+New-source report: usd_ils (group market, has_history=True)
+============================================================
+             days: 1827
+         coverage: 0.712
+      missingness: 0.288
+ false_alarm_rate: 0.003
+         lead_lag: جنگ دوازده‌روزه: هرگز (gap nan); جنگ چهل‌روزه: هرگز (gap nan)
+Descriptive only. Weight stays 0 (explanatory); do not tune weights on these numbers.

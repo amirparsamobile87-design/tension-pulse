@@ -1,0 +1,8 @@
+New-source report: tehran_usd_irr (group market, has_history=True)
+============================================================
+             days: 5491
+         coverage: 0.681
+      missingness: 0.319
+ false_alarm_rate: 0.171
+         lead_lag: جنگ دوازده‌روزه: هرگز (gap nan); جنگ چهل‌روزه: 2025-12-30 (gap 60.0)
+Descriptive only. Weight stays 0 (explanatory); do not tune weights on these numbers.
