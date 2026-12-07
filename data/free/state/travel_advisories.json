@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-07",
+ "state": {
+  "us:IR": {
+   "level": 4,
+   "pub": "Fri, 23 Oct 2026",
+   "hash": "56b5fba954d1"
+  },
+  "us:LE": {
+   "level": 4,
+   "pub": "Fri, 23 Oct 2026",
+   "hash": "c36ab169d234"
+  },
+  "us:IZ": {
+   "level": 4,
+   "pub": "Fri, 23 Oct 2026",
+   "hash": "e30b68b543c4"
+  },
+  "us:IS": {
+   "level": 3,
+   "pub": "Wed, 26 Aug 2026",
+   "hash": "84d734e88c9e"
+  },
+  "uk:iran": {
+   "level": 4,
+   "updated": "2026-11-18T16:30:59+00:00",
+   "hash": "4df3474fc820"
+  },
+  "uk:israel": {
+   "level": 3,
+   "updated": "2026-12-01T11:49:27+00:00",
+   "hash": "a45310ccd111"
+  },
+  "uk:lebanon": {
+   "level": 3,
+   "updated": "2026-12-04T16:05:04+00:00",
+   "hash": "fa1ef7d4fb8a"
+  },
+  "uk:iraq": {
+   "level": 3,
+   "updated": "2026-11-18T16:31:24+00:00",
+   "hash": "1fe0e602a987"
+  }
+ }
+}

@@ -1,0 +1,9 @@
+New-source report: nga_navarea9_new_warnings (group maritime, has_history=False)
+============================================================
+             days: 0
+         coverage: unknown
+      missingness: unknown
+ false_alarm_rate: unknown
+         lead_lag: n/a
+note: no data collected yet -> all metrics unknown
+Descriptive only. Weight stays 0 (explanatory); do not tune weights on these numbers.

@@ -1,0 +1,4045 @@
+{
+"2023-12-28": {
+"tag": "v2023.12.28-planes-readsb-prod-0",
+"size_bytes": 1685811200
+},
+"2023-12-29": {
+"tag": "v2023.12.29-planes-readsb-prod-0",
+"size_bytes": 1712384000
+},
+"2023-12-30": {
+"tag": "v2023.12.30-planes-readsb-prod-0",
+"size_bytes": 1576161280
+},
+"2023-12-31": {
+"tag": "v2023.12.31-planes-readsb-prod-0",
+"size_bytes": 1410396160
+},
+"2024-01-01": {
+"tag": "v2024.01.01-planes-readsb-prod-0",
+"size_bytes": 1362012160
+},
+"2024-01-02": {
+"tag": "v2024.01.02-planes-readsb-prod-0",
+"size_bytes": 1655070720
+},
+"2024-01-03": {
+"tag": "v2024.01.03-planes-readsb-prod-0",
+"size_bytes": 1688309760
+},
+"2024-01-04": {
+"tag": "v2024.01.04-planes-readsb-prod-0",
+"size_bytes": 1700300800
+},
+"2024-01-05": {
+"tag": "v2024.01.05-planes-readsb-prod-0",
+"size_bytes": 1765867520
+},
+"2024-01-06": {
+"tag": "v2024.01.06-planes-readsb-prod-0",
+"size_bytes": 1531381760
+},
+"2024-01-07": {
+"tag": "v2024.01.07-planes-readsb-prod-0",
+"size_bytes": 1535549440
+},
+"2024-01-08": {
+"tag": "v2024.01.08-planes-readsb-prod-0",
+"size_bytes": 1610444800
+},
+"2024-01-09": {
+"tag": "v2024.01.09-planes-readsb-prod-0",
+"size_bytes": 1443092480
+},
+"2024-01-10": {
+"tag": "v2024.01.10-planes-readsb-prod-0",
+"size_bytes": 1572986880
+},
+"2024-01-11": {
+"tag": "v2024.01.11-planes-readsb-prod-0",
+"size_bytes": 1686046720
+},
+"2024-01-12": {
+"tag": "v2024.01.12-planes-readsb-prod-0",
+"size_bytes": 1626030080
+},
+"2024-01-13": {
+"tag": "v2024.01.13-planes-readsb-prod-0",
+"size_bytes": 1422100480
+},
+"2024-01-14": {
+"tag": "v2024.01.14-planes-readsb-prod-0",
+"size_bytes": 1399285760
+},
+"2024-01-15": {
+"tag": "v2024.01.15-planes-readsb-prod-0",
+"size_bytes": 1505075200
+},
+"2024-01-16": {
+"tag": "v2024.01.16-planes-readsb-prod-0",
+"size_bytes": 1433231360
+},
+"2024-01-17": {
+"tag": "v2024.01.17-planes-readsb-prod-0",
+"size_bytes": 1551288320
+},
+"2024-01-18": {
+"tag": "v2024.01.18-planes-readsb-prod-0",
+"size_bytes": 1663856640
+},
+"2024-01-19": {
+"tag": "v2024.01.19-planes-readsb-prod-0",
+"size_bytes": 1663805440
+},
+"2024-01-20": {
+"tag": "v2024.01.20-planes-readsb-prod-0",
+"size_bytes": 1559111680
+},
+"2024-01-21": {
+"tag": "v2024.01.21-planes-readsb-prod-0",
+"size_bytes": 1473955840
+},
+"2024-01-22": {
+"tag": "v2024.01.22-planes-readsb-prod-0",
+"size_bytes": 1538539520
+},
+"2024-01-23": {
+"tag": "v2024.01.23-planes-readsb-prod-0",
+"size_bytes": 1498439680
+},
+"2024-01-24": {
+"tag": "v2024.01.24-planes-readsb-prod-0",
+"size_bytes": 1473597440
+},
+"2024-01-25": {
+"tag": "v2024.01.25-planes-readsb-prod-0",
+"size_bytes": 1557975040
+},
+"2024-01-26": {
+"tag": "v2024.01.26-planes-readsb-prod-0",
+"size_bytes": 1674229760
+},
+"2024-01-27": {
+"tag": "v2024.01.27-planes-readsb-prod-0",
+"size_bytes": 1524428800
+},
+"2024-01-28": {
+"tag": "v2024.01.28-planes-readsb-prod-0",
+"size_bytes": 1552527360
+},
+"2024-01-29": {
+"tag": "v2024.01.29-planes-readsb-prod-0",
+"size_bytes": 1714841600
+},
+"2024-01-30": {
+"tag": "v2024.01.30-planes-readsb-prod-0",
+"size_bytes": 1703086080
+},
+"2024-01-31": {
+"tag": "v2024.01.31-planes-readsb-prod-0",
+"size_bytes": 1712117760
+},
+"2024-02-01": {
+"tag": "v2024.02.01-planes-readsb-prod-0",
+"size_bytes": 1780060160
+},
+"2024-02-02": {
+"tag": "v2024.02.02-planes-readsb-prod-0",
+"size_bytes": 1709393920
+},
+"2024-02-03": {
+"tag": "v2024.02.03-planes-readsb-prod-0",
+"size_bytes": 1611530240
+},
+"2024-02-04": {
+"tag": "v2024.02.04-planes-readsb-prod-0",
+"size_bytes": 1567518720
+},
+"2024-02-05": {
+"tag": "v2024.02.05-planes-readsb-prod-0",
+"size_bytes": 1644134400
+},
+"2024-02-06": {
+"tag": "v2024.02.06-planes-readsb-prod-0",
+"size_bytes": 1642711040
+},
+"2024-02-07": {
+"tag": "v2024.02.07-planes-readsb-prod-0",
+"size_bytes": 1669693440
+},
+"2024-02-08": {
+"tag": "v2024.02.08-planes-readsb-prod-0",
+"size_bytes": 1763502080
+},
+"2024-02-09": {
+"tag": "v2024.02.09-planes-readsb-prod-0",
+"size_bytes": 1833830400
+},
+"2024-02-10": {
+"tag": "v2024.02.10-planes-readsb-prod-0",
+"size_bytes": 1628190720
+},
+"2024-02-11": {
+"tag": "v2024.02.11-planes-readsb-prod-0",
+"size_bytes": 1058856960
+},
+"2024-02-12": {
+"tag": "v2024.02.12-planes-readsb-prod-0",
+"size_bytes": 1190922240
+},
+"2024-02-13": {
+"tag": "v2024.02.13-planes-readsb-prod-0",
+"size_bytes": 1702215680
+},
+"2024-02-14": {
+"tag": "v2024.02.14-planes-readsb-prod-0",
+"size_bytes": 1783439360
+},
+"2024-02-15": {
+"tag": "v2024.02.15-planes-readsb-prod-0",
+"size_bytes": 1865052160
+},
+"2024-02-16": {
+"tag": "v2024.02.16-planes-readsb-prod-0",
+"size_bytes": 1913036800
+},
+"2024-02-17": {
+"tag": "v2024.02.17-planes-readsb-prod-0",
+"size_bytes": 1629829120
+},
+"2024-02-18": {
+"tag": "v2024.02.18-planes-readsb-prod-0",
+"size_bytes": 1669109760
+},
+"2024-02-19": {
+"tag": "v2024.02.19-planes-readsb-prod-0",
+"size_bytes": 1863690240
+},
+"2024-02-20": {
+"tag": "v2024.02.20-planes-readsb-prod-0",
+"size_bytes": 1843824640
+},
+"2024-02-21": {
+"tag": "v2024.02.21-planes-readsb-prod-0",
+"size_bytes": 1830256640
+},
+"2024-02-22": {
+"tag": "v2024.02.22-planes-readsb-prod-0",
+"size_bytes": 1886382080
+},
+"2024-02-23": {
+"tag": "v2024.02.23-planes-readsb-prod-0",
+"size_bytes": 1937121280
+},
+"2024-02-24": {
+"tag": "v2024.02.24-planes-readsb-prod-0",
+"size_bytes": 1811374080
+},
+"2024-02-25": {
+"tag": "v2024.02.25-planes-readsb-prod-0",
+"size_bytes": 1813637120
+},
+"2024-02-26": {
+"tag": "v2024.02.26-planes-readsb-prod-0",
+"size_bytes": 1852200960
+},
+"2024-02-27": {
+"tag": "v2024.02.27-planes-readsb-prod-0",
+"size_bytes": 1717319680
+},
+"2024-02-28": {
+"tag": "v2024.02.28-planes-readsb-prod-0",
+"size_bytes": 1732761600
+},
+"2024-02-29": {
+"tag": "v2024.02.29-planes-readsb-prod-0",
+"size_bytes": 1897943040
+},
+"2024-03-01": {
+"tag": "v2024.03.01-planes-readsb-prod-0",
+"size_bytes": 1912023040
+},
+"2024-03-02": {
+"tag": "v2024.03.02-planes-readsb-prod-0",
+"size_bytes": 1597235200
+},
+"2024-03-03": {
+"tag": "v2024.03.03-planes-readsb-prod-0",
+"size_bytes": 1644974080
+},
+"2024-03-04": {
+"tag": "v2024.03.04-planes-readsb-prod-0",
+"size_bytes": 1816094720
+},
+"2024-03-05": {
+"tag": "v2024.03.05-planes-readsb-prod-0",
+"size_bytes": 1722664960
+},
+"2024-03-06": {
+"tag": "v2024.03.06-planes-readsb-prod-0",
+"size_bytes": 1790320640
+},
+"2024-03-07": {
+"tag": "v2024.03.07-planes-readsb-prod-0",
+"size_bytes": 1850429440
+},
+"2024-03-08": {
+"tag": "v2024.03.08-planes-readsb-prod-0",
+"size_bytes": 1982658560
+},
+"2024-03-09": {
+"tag": "v2024.03.09-planes-readsb-prod-0",
+"size_bytes": 1735587840
+},
+"2024-03-10": {
+"tag": "v2024.03.10-planes-readsb-prod-0",
+"size_bytes": 1846753280
+},
+"2024-03-11": {
+"tag": "v2024.03.11-planes-readsb-prod-0",
+"size_bytes": 1901977600
+},
+"2024-03-12": {
+"tag": "v2024.03.12-planes-readsb-prod-0",
+"size_bytes": 1907681280
+},
+"2024-03-13": {
+"tag": "v2024.03.13-planes-readsb-prod-0",
+"size_bytes": 1976903680
+},
+"2024-03-14": {
+"tag": "v2024.03.14-planes-readsb-prod-0",
+"size_bytes": 1934110720
+},
+"2024-03-15": {
+"tag": "v2024.03.15-planes-readsb-prod-0",
+"size_bytes": 1943377920
+},
+"2024-03-16": {
+"tag": "v2024.03.16-planes-readsb-prod-0",
+"size_bytes": 1853849600
+},
+"2024-03-17": {
+"tag": "v2024.03.17-planes-readsb-prod-0",
+"size_bytes": 1850470400
+},
+"2024-03-18": {
+"tag": "v2024.03.18-planes-readsb-prod-0",
+"size_bytes": 1930752000
+},
+"2024-03-19": {
+"tag": "v2024.03.19-planes-readsb-prod-0",
+"size_bytes": 1951037440
+},
+"2024-03-20": {
+"tag": "v2024.03.20-planes-readsb-prod-0",
+"size_bytes": 2003169280
+},
+"2024-03-21": {
+"tag": "v2024.03.21-planes-readsb-prod-0",
+"size_bytes": 2070220800
+},
+"2024-03-22": {
+"tag": "v2024.03.22-planes-readsb-prod-0",
+"size_bytes": 2259947520
+},
+"2024-03-23": {
+"tag": "v2024.03.23-planes-readsb-prod-0",
+"size_bytes": 1727887360
+},
+"2024-03-24": {
+"tag": "v2024.03.24-planes-readsb-prod-0",
+"size_bytes": 1749360640
+},
+"2024-03-25": {
+"tag": "v2024.03.25-planes-readsb-prod-0",
+"size_bytes": 1797652480
+},
+"2024-03-26": {
+"tag": "v2024.03.26-planes-readsb-prod-0",
+"size_bytes": 1741137920
+},
+"2024-03-27": {
+"tag": "v2024.03.27-planes-readsb-prod-0",
+"size_bytes": 1813831680
+},
+"2024-03-28": {
+"tag": "v2024.03.28-planes-readsb-prod-0",
+"size_bytes": 1925888000
+},
+"2024-03-29": {
+"tag": "v2024.03.29-planes-readsb-prod-0",
+"size_bytes": 1940480000
+},
+"2024-03-30": {
+"tag": "v2024.03.30-planes-readsb-prod-0",
+"size_bytes": 1694648320
+},
+"2024-03-31": {
+"tag": "v2024.03.31-planes-readsb-prod-0",
+"size_bytes": 1630382080
+},
+"2024-04-01": {
+"tag": "v2024.04.01-planes-readsb-prod-0",
+"size_bytes": 1819279360
+},
+"2024-04-02": {
+"tag": "v2024.04.02-planes-readsb-prod-0",
+"size_bytes": 1859317760
+},
+"2024-04-03": {
+"tag": "v2024.04.03-planes-readsb-prod-0",
+"size_bytes": 1622763520
+},
+"2024-04-04": {
+"tag": "v2024.04.04-planes-readsb-prod-0",
+"size_bytes": 1891133440
+},
+"2024-04-05": {
+"tag": "v2024.04.05-planes-readsb-prod-0",
+"size_bytes": 1957601280
+},
+"2024-04-06": {
+"tag": "v2024.04.06-planes-readsb-prod-0",
+"size_bytes": 1781166080
+},
+"2024-04-07": {
+"tag": "v2024.04.07-planes-readsb-prod-0",
+"size_bytes": 1900820480
+},
+"2024-04-08": {
+"tag": "v2024.04.08-planes-readsb-prod-0",
+"size_bytes": 2047846400
+},
+"2024-04-09": {
+"tag": "v2024.04.09-planes-readsb-prod-0",
+"size_bytes": 1988648960
+},
+"2024-04-10": {
+"tag": "v2024.04.10-planes-readsb-prod-0",
+"size_bytes": 1966120960
+},
+"2024-04-11": {
+"tag": "v2024.04.11-planes-readsb-prod-0",
+"size_bytes": 1921003520
+},
+"2024-04-12": {
+"tag": "v2024.04.12-planes-readsb-prod-0",
+"size_bytes": 2019594240
+},
+"2024-04-13": {
+"tag": "v2024.04.13-planes-readsb-prod-0",
+"size_bytes": 1829109760
+},
+"2024-04-14": {
+"tag": "v2024.04.14-planes-readsb-prod-0",
+"size_bytes": 1875804160
+},
+"2024-04-15": {
+"tag": "v2024.04.15-planes-readsb-prod-0",
+"size_bytes": 1990154240
+},
+"2024-04-16": {
+"tag": "v2024.04.16-planes-readsb-prod-0",
+"size_bytes": 2013419520
+},
+"2024-04-17": {
+"tag": "v2024.04.17-planes-readsb-prod-0",
+"size_bytes": 1978296320
+},
+"2024-04-18": {
+"tag": "v2024.04.18-planes-readsb-prod-0",
+"size_bytes": 2046177280
+},
+"2024-04-19": {
+"tag": "v2024.04.19-planes-readsb-prod-0",
+"size_bytes": 2032732160
+},
+"2024-04-20": {
+"tag": "v2024.04.20-planes-readsb-prod-0",
+"size_bytes": 1794129920
+},
+"2024-04-21": {
+"tag": "v2024.04.21-planes-readsb-prod-0",
+"size_bytes": 1909585920
+},
+"2024-04-22": {
+"tag": "v2024.04.22-planes-readsb-prod-0",
+"size_bytes": 4017469440
+},
+"2024-04-23": {
+"tag": "v2024.04.23-planes-readsb-prod-0",
+"size_bytes": 2014986240
+},
+"2024-04-24": {
+"tag": "v2024.04.24-planes-readsb-prod-0",
+"size_bytes": 2048993280
+},
+"2024-04-25": {
+"tag": "v2024.04.25-planes-readsb-prod-0",
+"size_bytes": 2060789760
+},
+"2024-04-26": {
+"tag": "v2024.04.26-planes-readsb-prod-0",
+"size_bytes": 2011023360
+},
+"2024-04-27": {
+"tag": "v2024.04.27-planes-readsb-prod-0",
+"size_bytes": 1745827840
+},
+"2024-04-28": {
+"tag": "v2024.04.28-planes-readsb-prod-0",
+"size_bytes": 1814149120
+},
+"2024-04-29": {
+"tag": "v2024.04.29-planes-readsb-prod-0",
+"size_bytes": 1969428480
+},
+"2024-04-30": {
+"tag": "v2024.04.30-planes-readsb-prod-0",
+"size_bytes": 1974466560
+},
+"2024-05-01": {
+"tag": "v2024.05.01-planes-readsb-prod-0",
+"size_bytes": 2060154880
+},
+"2024-05-02": {
+"tag": "v2024.05.02-planes-readsb-prod-0",
+"size_bytes": 2094366720
+},
+"2024-05-03": {
+"tag": "v2024.05.03-planes-readsb-prod-0",
+"size_bytes": 2075596800
+},
+"2024-05-04": {
+"tag": "v2024.05.04-planes-readsb-prod-0",
+"size_bytes": 1778913280
+},
+"2024-05-05": {
+"tag": "v2024.05.05-planes-readsb-prod-0",
+"size_bytes": 1909729280
+},
+"2024-05-06": {
+"tag": "v2024.05.06-planes-readsb-prod-0",
+"size_bytes": 2045122560
+},
+"2024-05-07": {
+"tag": "v2024.05.07-planes-readsb-prod-0",
+"size_bytes": 2175139840
+},
+"2024-05-08": {
+"tag": "v2024.05.08-planes-readsb-prod-0",
+"size_bytes": 2249502720
+},
+"2024-05-09": {
+"tag": "v2024.05.09-planes-readsb-prod-0",
+"size_bytes": 2268794880
+},
+"2024-05-10": {
+"tag": "v2024.05.10-planes-readsb-prod-0",
+"size_bytes": 2295224320
+},
+"2024-05-11": {
+"tag": "v2024.05.11-planes-readsb-prod-0",
+"size_bytes": 2155376640
+},
+"2024-05-12": {
+"tag": "v2024.05.12-planes-readsb-prod-0",
+"size_bytes": 2003292160
+},
+"2024-05-13": {
+"tag": "v2024.05.13-planes-readsb-prod-0",
+"size_bytes": 2117672960
+},
+"2024-05-14": {
+"tag": "v2024.05.14-planes-readsb-prod-0",
+"size_bytes": 2183639040
+},
+"2024-05-15": {
+"tag": "v2024.05.15-planes-readsb-prod-0",
+"size_bytes": 2186393600
+},
+"2024-05-16": {
+"tag": "v2024.05.16-planes-readsb-prod-0",
+"size_bytes": 2276567040
+},
+"2024-05-17": {
+"tag": "v2024.05.17-planes-readsb-prod-0",
+"size_bytes": 2284349440
+},
+"2024-05-18": {
+"tag": "v2024.05.18-planes-readsb-prod-0",
+"size_bytes": 2035281920
+},
+"2024-05-19": {
+"tag": "v2024.05.19-planes-readsb-prod-0",
+"size_bytes": 2095206400
+},
+"2024-05-20": {
+"tag": "v2024.05.20-planes-readsb-prod-0",
+"size_bytes": 2221680640
+},
+"2024-05-21": {
+"tag": "v2024.05.21-planes-readsb-prod-0",
+"size_bytes": 2215290880
+},
+"2024-05-22": {
+"tag": "v2024.05.22-planes-readsb-prod-0",
+"size_bytes": 2243235840
+},
+"2024-05-23": {
+"tag": "v2024.05.23-planes-readsb-prod-0",
+"size_bytes": 2354063360
+},
+"2024-05-24": {
+"tag": "v2024.05.24-planes-readsb-prod-0",
+"size_bytes": 2351749120
+},
+"2024-05-25": {
+"tag": "v2024.05.25-planes-readsb-prod-0",
+"size_bytes": 2060963840
+},
+"2024-05-26": {
+"tag": "v2024.05.26-planes-readsb-prod-0",
+"size_bytes": 1934141440
+},
+"2024-05-27": {
+"tag": "v2024.05.27-planes-readsb-prod-0",
+"size_bytes": 2066145280
+},
+"2024-05-28": {
+"tag": "v2024.05.28-planes-readsb-prod-0",
+"size_bytes": 2155407360
+},
+"2024-05-29": {
+"tag": "v2024.05.29-planes-readsb-prod-0",
+"size_bytes": 2300600320
+},
+"2024-05-30": {
+"tag": "v2024.05.30-planes-readsb-prod-0",
+"size_bytes": 2353827840
+},
+"2024-05-31": {
+"tag": "v2024.05.31-planes-readsb-prod-0",
+"size_bytes": 2361651200
+},
+"2024-06-01": {
+"tag": "v2024.06.01-planes-readsb-prod-0",
+"size_bytes": 2097991680
+},
+"2024-06-02": {
+"tag": "v2024.06.02-planes-readsb-prod-0",
+"size_bytes": 2040207360
+},
+"2024-06-03": {
+"tag": "v2024.06.03-planes-readsb-prod-0",
+"size_bytes": 2138163200
+},
+"2024-06-04": {
+"tag": "v2024.06.04-planes-readsb-prod-0",
+"size_bytes": 2196520960
+},
+"2024-06-05": {
+"tag": "v2024.06.05-planes-readsb-prod-0",
+"size_bytes": 2229288960
+},
+"2024-06-06": {
+"tag": "v2024.06.06-planes-readsb-prod-0",
+"size_bytes": 2341785600
+},
+"2024-06-07": {
+"tag": "v2024.06.07-planes-readsb-prod-0",
+"size_bytes": 2441820160
+},
+"2024-06-08": {
+"tag": "v2024.06.08-planes-readsb-prod-0",
+"size_bytes": 2188800000
+},
+"2024-06-09": {
+"tag": "v2024.06.09-planes-readsb-prod-0",
+"size_bytes": 2134487040
+},
+"2024-06-10": {
+"tag": "v2024.06.10-planes-readsb-prod-0",
+"size_bytes": 2253219840
+},
+"2024-06-11": {
+"tag": "v2024.06.11-planes-readsb-prod-0",
+"size_bytes": 2266316800
+},
+"2024-06-12": {
+"tag": "v2024.06.12-planes-readsb-prod-0",
+"size_bytes": 2349393920
+},
+"2024-06-13": {
+"tag": "v2024.06.13-planes-readsb-prod-0",
+"size_bytes": 2396958720
+},
+"2024-06-14": {
+"tag": "v2024.06.14-planes-readsb-prod-0",
+"size_bytes": 2405376000
+},
+"2024-06-15": {
+"tag": "v2024.06.15-planes-readsb-prod-0",
+"size_bytes": 2175221760
+},
+"2024-06-16": {
+"tag": "v2024.06.16-planes-readsb-prod-0",
+"size_bytes": 2121441280
+},
+"2024-06-17": {
+"tag": "v2024.06.17-planes-readsb-prod-0",
+"size_bytes": 2234081280
+},
+"2024-06-18": {
+"tag": "v2024.06.18-planes-readsb-prod-0",
+"size_bytes": 2292408320
+},
+"2024-06-19": {
+"tag": "v2024.06.19-planes-readsb-prod-0",
+"size_bytes": 2340648960
+},
+"2024-06-20": {
+"tag": "v2024.06.20-planes-readsb-prod-0",
+"size_bytes": 2394306560
+},
+"2024-06-21": {
+"tag": "v2024.06.21-planes-readsb-prod-0",
+"size_bytes": 2381578240
+},
+"2024-06-22": {
+"tag": "v2024.06.22-planes-readsb-prod-0",
+"size_bytes": 2170910720
+},
+"2024-06-23": {
+"tag": "v2024.06.23-planes-readsb-prod-0",
+"size_bytes": 2142095360
+},
+"2024-06-24": {
+"tag": "v2024.06.24-planes-readsb-prod-0",
+"size_bytes": 2340597760
+},
+"2024-06-25": {
+"tag": "v2024.06.25-planes-readsb-prod-0",
+"size_bytes": 2394429440
+},
+"2024-06-26": {
+"tag": "v2024.06.26-planes-readsb-prod-0",
+"size_bytes": 2400337920
+},
+"2024-06-27": {
+"tag": "v2024.06.27-planes-readsb-prod-0",
+"size_bytes": 2450739200
+},
+"2024-06-28": {
+"tag": "v2024.06.28-planes-readsb-prod-0",
+"size_bytes": 2446950400
+},
+"2024-06-29": {
+"tag": "v2024.06.29-planes-readsb-prod-0",
+"size_bytes": 2169630720
+},
+"2024-06-30": {
+"tag": "v2024.06.30-planes-readsb-prod-0",
+"size_bytes": 2098145280
+},
+"2024-07-01": {
+"tag": "v2024.07.01-planes-readsb-prod-0",
+"size_bytes": 2291476480
+},
+"2024-07-02": {
+"tag": "v2024.07.02-planes-readsb-prod-0",
+"size_bytes": 2354165760
+},
+"2024-07-03": {
+"tag": "v2024.07.03-planes-readsb-prod-0",
+"size_bytes": 2389770240
+},
+"2024-07-04": {
+"tag": "v2024.07.04-planes-readsb-prod-0",
+"size_bytes": 2084935680
+},
+"2024-07-05": {
+"tag": "v2024.07.05-planes-readsb-prod-0",
+"size_bytes": 2083399680
+},
+"2024-07-06": {
+"tag": "v2024.07.06-planes-readsb-prod-0",
+"size_bytes": 2113464320
+},
+"2024-07-07": {
+"tag": "v2024.07.07-planes-readsb-prod-0",
+"size_bytes": 2230435840
+},
+"2024-07-08": {
+"tag": "v2024.07.08-planes-readsb-prod-0",
+"size_bytes": 2280273920
+},
+"2024-07-09": {
+"tag": "v2024.07.09-planes-readsb-prod-0",
+"size_bytes": 2311434240
+},
+"2024-07-10": {
+"tag": "v2024.07.10-planes-readsb-prod-0",
+"size_bytes": 2351953920
+},
+"2024-07-11": {
+"tag": "v2024.07.11-planes-readsb-prod-0",
+"size_bytes": 2499543040
+},
+"2024-07-12": {
+"tag": "v2024.07.12-planes-readsb-prod-0",
+"size_bytes": 2448834560
+},
+"2024-07-13": {
+"tag": "v2024.07.13-planes-readsb-prod-0",
+"size_bytes": 2251499520
+},
+"2024-07-14": {
+"tag": "v2024.07.14-planes-readsb-prod-0",
+"size_bytes": 2291404800
+},
+"2024-07-15": {
+"tag": "v2024.07.15-planes-readsb-prod-0",
+"size_bytes": 2398566400
+},
+"2024-07-16": {
+"tag": "v2024.07.16-planes-readsb-prod-0",
+"size_bytes": 2372638720
+},
+"2024-07-17": {
+"tag": "v2024.07.17-planes-readsb-prod-0",
+"size_bytes": 2460057600
+},
+"2024-07-18": {
+"tag": "v2024.07.18-planes-readsb-prod-0",
+"size_bytes": 2579240960
+},
+"2024-07-19": {
+"tag": "v2024.07.19-planes-readsb-prod-0",
+"size_bytes": 2501283840
+},
+"2024-07-20": {
+"tag": "v2024.07.20-planes-readsb-prod-0",
+"size_bytes": 2304194560
+},
+"2024-07-21": {
+"tag": "v2024.07.21-planes-readsb-prod-0",
+"size_bytes": 2237276160
+},
+"2024-07-22": {
+"tag": "v2024.07.22-planes-readsb-prod-0",
+"size_bytes": 2306334720
+},
+"2024-07-23": {
+"tag": "v2024.07.23-planes-readsb-prod-0",
+"size_bytes": 2369863680
+},
+"2024-07-24": {
+"tag": "v2024.07.24-planes-readsb-prod-0",
+"size_bytes": 2430085120
+},
+"2024-07-25": {
+"tag": "v2024.07.25-planes-readsb-prod-0",
+"size_bytes": 2533847040
+},
+"2024-07-26": {
+"tag": "v2024.07.26-planes-readsb-prod-0",
+"size_bytes": 2570844160
+},
+"2024-07-27": {
+"tag": "v2024.07.27-planes-readsb-prod-0",
+"size_bytes": 2354083840
+},
+"2024-07-28": {
+"tag": "v2024.07.28-planes-readsb-prod-0",
+"size_bytes": 2332897280
+},
+"2024-07-29": {
+"tag": "v2024.07.29-planes-readsb-prod-0",
+"size_bytes": 2341283840
+},
+"2024-07-30": {
+"tag": "v2024.07.30-planes-readsb-prod-0",
+"size_bytes": 2396712960
+},
+"2024-07-31": {
+"tag": "v2024.07.31-planes-readsb-prod-0",
+"size_bytes": 2486343680
+},
+"2024-08-01": {
+"tag": "v2024.08.01-planes-readsb-prod-0",
+"size_bytes": 2507550720
+},
+"2024-08-02": {
+"tag": "v2024.08.02-planes-readsb-prod-0",
+"size_bytes": 2458501120
+},
+"2024-08-03": {
+"tag": "v2024.08.03-planes-readsb-prod-0",
+"size_bytes": 2241300480
+},
+"2024-08-04": {
+"tag": "v2024.08.04-planes-readsb-prod-0",
+"size_bytes": 2160650240
+},
+"2024-08-05": {
+"tag": "v2024.08.05-planes-readsb-prod-0",
+"size_bytes": 2274723840
+},
+"2024-08-06": {
+"tag": "v2024.08.06-planes-readsb-prod-0",
+"size_bytes": 2281113600
+},
+"2024-08-07": {
+"tag": "v2024.08.07-planes-readsb-prod-0",
+"size_bytes": 2371051520
+},
+"2024-08-08": {
+"tag": "v2024.08.08-planes-readsb-prod-0",
+"size_bytes": 2397736960
+},
+"2024-08-09": {
+"tag": "v2024.08.09-planes-readsb-prod-0",
+"size_bytes": 2411704320
+},
+"2024-08-10": {
+"tag": "v2024.08.10-planes-readsb-prod-0",
+"size_bytes": 2327326720
+},
+"2024-08-11": {
+"tag": "v2024.08.11-planes-readsb-prod-0",
+"size_bytes": 2304153600
+},
+"2024-08-12": {
+"tag": "v2024.08.12-planes-readsb-prod-0",
+"size_bytes": 2361098240
+},
+"2024-08-13": {
+"tag": "v2024.08.13-planes-readsb-prod-0",
+"size_bytes": 2429327360
+},
+"2024-08-14": {
+"tag": "v2024.08.14-planes-readsb-prod-0",
+"size_bytes": 2476349440
+},
+"2024-08-15": {
+"tag": "v2024.08.15-planes-readsb-prod-0",
+"size_bytes": 2497095680
+},
+"2024-08-16": {
+"tag": "v2024.08.16-planes-readsb-prod-0",
+"size_bytes": 2464030720
+},
+"2024-08-17": {
+"tag": "v2024.08.17-planes-readsb-prod-0",
+"size_bytes": 2222858240
+},
+"2024-08-18": {
+"tag": "v2024.08.18-planes-readsb-prod-0",
+"size_bytes": 2151720960
+},
+"2024-08-19": {
+"tag": "v2024.08.19-planes-readsb-prod-0",
+"size_bytes": 2337935360
+},
+"2024-08-20": {
+"tag": "v2024.08.20-planes-readsb-prod-0",
+"size_bytes": 2415411200
+},
+"2024-08-21": {
+"tag": "v2024.08.21-planes-readsb-prod-0",
+"size_bytes": 2454128640
+},
+"2024-08-22": {
+"tag": "v2024.08.22-planes-readsb-prod-0",
+"size_bytes": 2499942400
+},
+"2024-08-23": {
+"tag": "v2024.08.23-planes-readsb-prod-0",
+"size_bytes": 2533120000
+},
+"2024-08-24": {
+"tag": "v2024.08.24-planes-readsb-prod-0",
+"size_bytes": 2298337280
+},
+"2024-08-25": {
+"tag": "v2024.08.25-planes-readsb-prod-0",
+"size_bytes": 2336696320
+},
+"2024-08-26": {
+"tag": "v2024.08.26-planes-readsb-prod-0",
+"size_bytes": 2398976000
+},
+"2024-08-27": {
+"tag": "v2024.08.27-planes-readsb-prod-0",
+"size_bytes": 2415933440
+},
+"2024-08-28": {
+"tag": "v2024.08.28-planes-readsb-prod-0",
+"size_bytes": 2430576640
+},
+"2024-08-29": {
+"tag": "v2024.08.29-planes-readsb-prod-0",
+"size_bytes": 2487674880
+},
+"2024-08-30": {
+"tag": "v2024.08.30-planes-readsb-prod-0",
+"size_bytes": 2532976640
+},
+"2024-08-31": {
+"tag": "v2024.08.31-planes-readsb-prod-0",
+"size_bytes": 2234849280
+},
+"2024-09-01": {
+"tag": "v2024.09.01-planes-readsb-prod-0",
+"size_bytes": 2084157440
+},
+"2024-09-02": {
+"tag": "v2024.09.02-planes-readsb-prod-0",
+"size_bytes": 2283929600
+},
+"2024-09-03": {
+"tag": "v2024.09.03-planes-readsb-prod-0",
+"size_bytes": 2361210880
+},
+"2024-09-04": {
+"tag": "v2024.09.04-planes-readsb-prod-0",
+"size_bytes": 2412707840
+},
+"2024-09-05": {
+"tag": "v2024.09.05-planes-readsb-prod-0",
+"size_bytes": 2468966400
+},
+"2024-09-06": {
+"tag": "v2024.09.06-planes-readsb-prod-0",
+"size_bytes": 2446837760
+},
+"2024-09-07": {
+"tag": "v2024.09.07-planes-readsb-prod-0",
+"size_bytes": 2208634880
+},
+"2024-09-08": {
+"tag": "v2024.09.08-planes-readsb-prod-0",
+"size_bytes": 2322882560
+},
+"2024-09-09": {
+"tag": "v2024.09.09-planes-readsb-prod-0",
+"size_bytes": 2384373760
+},
+"2024-09-10": {
+"tag": "v2024.09.10-planes-readsb-prod-0",
+"size_bytes": 2428702720
+},
+"2024-09-11": {
+"tag": "v2024.09.11-planes-readsb-prod-0",
+"size_bytes": 2400327680
+},
+"2024-09-12": {
+"tag": "v2024.09.12-planes-readsb-prod-0",
+"size_bytes": 2459555840
+},
+"2024-09-13": {
+"tag": "v2024.09.13-planes-readsb-prod-0",
+"size_bytes": 2546544640
+},
+"2024-09-14": {
+"tag": "v2024.09.14-planes-readsb-prod-0",
+"size_bytes": 2281226240
+},
+"2024-09-15": {
+"tag": "v2024.09.15-planes-readsb-prod-0",
+"size_bytes": 2287923200
+},
+"2024-09-16": {
+"tag": "v2024.09.16-planes-readsb-prod-0",
+"size_bytes": 2336890880
+},
+"2024-09-17": {
+"tag": "v2024.09.17-planes-readsb-prod-0",
+"size_bytes": 2411468800
+},
+"2024-09-18": {
+"tag": "v2024.09.18-planes-readsb-prod-0",
+"size_bytes": 2368204800
+},
+"2024-09-19": {
+"tag": "v2024.09.19-planes-readsb-prod-0",
+"size_bytes": 2462689280
+},
+"2024-09-20": {
+"tag": "v2024.09.20-planes-readsb-prod-0",
+"size_bytes": 2524682240
+},
+"2024-09-21": {
+"tag": "v2024.09.21-planes-readsb-prod-0",
+"size_bytes": 2235340800
+},
+"2024-09-22": {
+"tag": "v2024.09.22-planes-readsb-prod-0",
+"size_bytes": 2206248960
+},
+"2024-09-23": {
+"tag": "v2024.09.23-planes-readsb-prod-0",
+"size_bytes": 2253209600
+},
+"2024-09-24": {
+"tag": "v2024.09.24-planes-readsb-prod-0",
+"size_bytes": 2278656000
+},
+"2024-09-25": {
+"tag": "v2024.09.25-planes-readsb-prod-0",
+"size_bytes": 2254110720
+},
+"2024-09-26": {
+"tag": "v2024.09.26-planes-readsb-prod-0",
+"size_bytes": 2285711360
+},
+"2024-09-27": {
+"tag": "v2024.09.27-planes-readsb-prod-0",
+"size_bytes": 2285926400
+},
+"2024-09-28": {
+"tag": "v2024.09.28-planes-readsb-prod-0",
+"size_bytes": 2133288960
+},
+"2024-09-29": {
+"tag": "v2024.09.29-planes-readsb-prod-0",
+"size_bytes": 2175406080
+},
+"2024-09-30": {
+"tag": "v2024.09.30-planes-readsb-prod-0",
+"size_bytes": 2284175360
+},
+"2024-10-01": {
+"tag": "v2024.10.01-planes-readsb-prod-0",
+"size_bytes": 2236149760
+},
+"2024-10-02": {
+"tag": "v2024.10.02-planes-readsb-prod-0",
+"size_bytes": 2310727680
+},
+"2024-10-03": {
+"tag": "v2024.10.03-planes-readsb-prod-0",
+"size_bytes": 2494412800
+},
+"2024-10-04": {
+"tag": "v2024.10.04-planes-readsb-prod-0",
+"size_bytes": 2548101120
+},
+"2024-10-05": {
+"tag": "v2024.10.05-planes-readsb-prod-0",
+"size_bytes": 2283243520
+},
+"2024-10-06": {
+"tag": "v2024.10.06-planes-readsb-prod-0",
+"size_bytes": 2232750080
+},
+"2024-10-07": {
+"tag": "v2024.10.07-planes-readsb-prod-0",
+"size_bytes": 2391879680
+},
+"2024-10-08": {
+"tag": "v2024.10.08-planes-readsb-prod-0",
+"size_bytes": 2411847680
+},
+"2024-10-09": {
+"tag": "v2024.10.09-planes-readsb-prod-0",
+"size_bytes": 2320384000
+},
+"2024-10-10": {
+"tag": "v2024.10.10-planes-readsb-prod-0",
+"size_bytes": 2386810880
+},
+"2024-10-11": {
+"tag": "v2024.10.11-planes-readsb-prod-0",
+"size_bytes": 2578831360
+},
+"2024-10-12": {
+"tag": "v2024.10.12-planes-readsb-prod-0",
+"size_bytes": 2310809600
+},
+"2024-10-13": {
+"tag": "v2024.10.13-planes-readsb-prod-0",
+"size_bytes": 2274805760
+},
+"2024-10-14": {
+"tag": "v2024.10.14-planes-readsb-prod-0",
+"size_bytes": 2363740160
+},
+"2024-10-15": {
+"tag": "v2024.10.15-planes-readsb-prod-0",
+"size_bytes": 2432286720
+},
+"2024-10-16": {
+"tag": "v2024.10.16-planes-readsb-prod-0",
+"size_bytes": 2424760320
+},
+"2024-10-17": {
+"tag": "v2024.10.17-planes-readsb-prod-0",
+"size_bytes": 2546452480
+},
+"2024-10-18": {
+"tag": "v2024.10.18-planes-readsb-prod-0",
+"size_bytes": 2541127680
+},
+"2024-10-19": {
+"tag": "v2024.10.19-planes-readsb-prod-0",
+"size_bytes": 2364078080
+},
+"2024-10-20": {
+"tag": "v2024.10.20-planes-readsb-prod-0",
+"size_bytes": 2392094720
+},
+"2024-10-21": {
+"tag": "v2024.10.21-planes-readsb-prod-0",
+"size_bytes": 2498928640
+},
+"2024-10-22": {
+"tag": "v2024.10.22-planes-readsb-prod-0",
+"size_bytes": 2536816640
+},
+"2024-10-23": {
+"tag": "v2024.10.23-planes-readsb-prod-0",
+"size_bytes": 2541137920
+},
+"2024-10-24": {
+"tag": "v2024.10.24-planes-readsb-prod-0",
+"size_bytes": 2611752960
+},
+"2024-10-25": {
+"tag": "v2024.10.25-planes-readsb-prod-0",
+"size_bytes": 2623221760
+},
+"2024-10-26": {
+"tag": "v2024.10.26-planes-readsb-prod-0",
+"size_bytes": 2341662720
+},
+"2024-10-27": {
+"tag": "v2024.10.27-planes-readsb-prod-0",
+"size_bytes": 2333624320
+},
+"2024-10-28": {
+"tag": "v2024.10.28-planes-readsb-prod-0",
+"size_bytes": 2228060160
+},
+"2024-10-29": {
+"tag": "v2024.10.29-planes-readsb-prod-0",
+"size_bytes": 2124011520
+},
+"2024-10-30": {
+"tag": "v2024.10.30-planes-readsb-prod-0",
+"size_bytes": 2272583680
+},
+"2024-10-31": {
+"tag": "v2024.10.31-planes-readsb-prod-0",
+"size_bytes": 2298296320
+},
+"2024-11-01": {
+"tag": "v2024.11.01-planes-readsb-prod-0",
+"size_bytes": 2333808640
+},
+"2024-11-02": {
+"tag": "v2024.11.02-planes-readsb-prod-0",
+"size_bytes": 2135080960
+},
+"2024-11-03": {
+"tag": "v2024.11.03-planes-readsb-prod-0",
+"size_bytes": 2101258240
+},
+"2024-11-04": {
+"tag": "v2024.11.04-planes-readsb-prod-0",
+"size_bytes": 2145894400
+},
+"2024-11-05": {
+"tag": "v2024.11.05-planes-readsb-prod-0",
+"size_bytes": 2066391040
+},
+"2024-11-06": {
+"tag": "v2024.11.06-planes-readsb-prod-0",
+"size_bytes": 2065336320
+},
+"2024-11-07": {
+"tag": "v2024.11.07-planes-readsb-prod-0",
+"size_bytes": 2315960320
+},
+"2024-11-08": {
+"tag": "v2024.11.08-planes-readsb-prod-0",
+"size_bytes": 2425968640
+},
+"2024-11-09": {
+"tag": "v2024.11.09-planes-readsb-prod-0",
+"size_bytes": 2150748160
+},
+"2024-11-10": {
+"tag": "v2024.11.10-planes-readsb-prod-0",
+"size_bytes": 2101637120
+},
+"2024-11-11": {
+"tag": "v2024.11.11-planes-readsb-prod-0",
+"size_bytes": 2256343040
+},
+"2024-11-12": {
+"tag": "v2024.11.12-planes-readsb-prod-0",
+"size_bytes": 2266337280
+},
+"2024-11-13": {
+"tag": "v2024.11.13-planes-readsb-prod-0",
+"size_bytes": 2276976640
+},
+"2024-11-14": {
+"tag": "v2024.11.14-planes-readsb-prod-0",
+"size_bytes": 2335610880
+},
+"2024-11-15": {
+"tag": "v2024.11.15-planes-readsb-prod-0",
+"size_bytes": 2439229440
+},
+"2024-11-16": {
+"tag": "v2024.11.16-planes-readsb-prod-0",
+"size_bytes": 2126673920
+},
+"2024-11-17": {
+"tag": "v2024.11.17-planes-readsb-prod-0",
+"size_bytes": 2189854720
+},
+"2024-11-18": {
+"tag": "v2024.11.18-planes-readsb-prod-0",
+"size_bytes": 2284933120
+},
+"2024-11-19": {
+"tag": "v2024.11.19-planes-readsb-prod-0",
+"size_bytes": 2219765760
+},
+"2024-11-20": {
+"tag": "v2024.11.20-planes-readsb-prod-0",
+"size_bytes": 2193418240
+},
+"2024-11-21": {
+"tag": "v2024.11.21-planes-readsb-prod-0",
+"size_bytes": 2246625280
+},
+"2024-11-22": {
+"tag": "v2024.11.22-planes-readsb-prod-0",
+"size_bytes": 2413568000
+},
+"2024-11-23": {
+"tag": "v2024.11.23-planes-readsb-prod-0",
+"size_bytes": 2174146560
+},
+"2024-11-24": {
+"tag": "v2024.11.24-planes-readsb-prod-0",
+"size_bytes": 2180331520
+},
+"2024-11-25": {
+"tag": "v2024.11.25-planes-readsb-prod-0",
+"size_bytes": 2282485760
+},
+"2024-11-26": {
+"tag": "v2024.11.26-planes-readsb-prod-0",
+"size_bytes": 2319206400
+},
+"2024-11-27": {
+"tag": "v2024.11.27-planes-readsb-prod-0",
+"size_bytes": 2315714560
+},
+"2024-11-28": {
+"tag": "v2024.11.28-planes-readsb-prod-0",
+"size_bytes": 1756907520
+},
+"2024-11-29": {
+"tag": "v2024.11.29-planes-readsb-prod-0",
+"size_bytes": 1904865280
+},
+"2024-11-30": {
+"tag": "v2024.11.30-planes-readsb-prod-0",
+"size_bytes": 2115952640
+},
+"2024-12-01": {
+"tag": "v2024.12.01-planes-readsb-prod-0",
+"size_bytes": 2312601600
+},
+"2024-12-02": {
+"tag": "v2024.12.02-planes-readsb-prod-0",
+"size_bytes": 2363279360
+},
+"2024-12-03": {
+"tag": "v2024.12.03-planes-readsb-prod-0",
+"size_bytes": 2290913280
+},
+"2024-12-04": {
+"tag": "v2024.12.04-planes-readsb-prod-0",
+"size_bytes": 2229094400
+},
+"2024-12-05": {
+"tag": "v2024.12.05-planes-readsb-prod-0",
+"size_bytes": 2261053440
+},
+"2024-12-06": {
+"tag": "v2024.12.06-planes-readsb-prod-0",
+"size_bytes": 2346291200
+},
+"2024-12-07": {
+"tag": "v2024.12.07-planes-readsb-prod-0",
+"size_bytes": 2038067200
+},
+"2024-12-08": {
+"tag": "v2024.12.08-planes-readsb-prod-0",
+"size_bytes": 2036623360
+},
+"2024-12-09": {
+"tag": "v2024.12.09-planes-readsb-prod-0",
+"size_bytes": 2139187200
+},
+"2024-12-10": {
+"tag": "v2024.12.10-planes-readsb-prod-0",
+"size_bytes": 2030438400
+},
+"2024-12-11": {
+"tag": "v2024.12.11-planes-readsb-prod-0",
+"size_bytes": 2076385280
+},
+"2024-12-12": {
+"tag": "v2024.12.12-planes-readsb-prod-0",
+"size_bytes": 2272675840
+},
+"2024-12-13": {
+"tag": "v2024.12.13-planes-readsb-prod-0",
+"size_bytes": 2307758080
+},
+"2024-12-14": {
+"tag": "v2024.12.14-planes-readsb-prod-0",
+"size_bytes": 1997271040
+},
+"2024-12-15": {
+"tag": "v2024.12.15-planes-readsb-prod-0",
+"size_bytes": 1926359040
+},
+"2024-12-16": {
+"tag": "v2024.12.16-planes-readsb-prod-0",
+"size_bytes": 2059059200
+},
+"2024-12-17": {
+"tag": "v2024.12.17-planes-readsb-prod-0",
+"size_bytes": 2157547520
+},
+"2024-12-18": {
+"tag": "v2024.12.18-planes-readsb-prod-0",
+"size_bytes": 2179000320
+},
+"2024-12-19": {
+"tag": "v2024.12.19-planes-readsb-prod-0",
+"size_bytes": 2365788160
+},
+"2024-12-20": {
+"tag": "v2024.12.20-planes-readsb-prod-0",
+"size_bytes": 2342768640
+},
+"2024-12-21": {
+"tag": "v2024.12.21-planes-readsb-prod-0",
+"size_bytes": 2197401600
+},
+"2024-12-22": {
+"tag": "v2024.12.22-planes-readsb-prod-0",
+"size_bytes": 2175907840
+},
+"2024-12-23": {
+"tag": "v2024.12.23-planes-readsb-prod-0",
+"size_bytes": 2141276160
+},
+"2024-12-24": {
+"tag": "v2024.12.24-planes-readsb-prod-0",
+"size_bytes": 1673338880
+},
+"2024-12-25": {
+"tag": "v2024.12.25-planes-readsb-prod-0",
+"size_bytes": 1301381120
+},
+"2024-12-26": {
+"tag": "v2024.12.26-planes-readsb-prod-0",
+"size_bytes": 1909975040
+},
+"2024-12-27": {
+"tag": "v2024.12.27-planes-readsb-prod-0",
+"size_bytes": 2146273280
+},
+"2024-12-28": {
+"tag": "v2024.12.28-planes-readsb-prod-0",
+"size_bytes": 1951918080
+},
+"2024-12-29": {
+"tag": "v2024.12.29-planes-readsb-prod-0",
+"size_bytes": 1901588480
+},
+"2024-12-30": {
+"tag": "v2024.12.30-planes-readsb-prod-0",
+"size_bytes": 2069923840
+},
+"2024-12-31": {
+"tag": "v2024.12.31-planes-readsb-prod-0",
+"size_bytes": 1892843520
+},
+"2025-01-01": {
+"tag": "v2025.01.01-planes-readsb-prod-0",
+"size_bytes": 1682749440
+},
+"2025-01-02": {
+"tag": "v2025.01.02-planes-readsb-prod-0",
+"size_bytes": 2171248640
+},
+"2025-01-03": {
+"tag": "v2025.01.03-planes-readsb-prod-0",
+"size_bytes": 2323722240
+},
+"2025-01-04": {
+"tag": "v2025.01.04-planes-readsb-prod-0",
+"size_bytes": 2187345920
+},
+"2025-01-05": {
+"tag": "v2025.01.05-planes-readsb-prod-0",
+"size_bytes": 2121984000
+},
+"2025-01-06": {
+"tag": "v2025.01.06-planes-readsb-prod-0",
+"size_bytes": 2054461440
+},
+"2025-01-07": {
+"tag": "v2025.01.07-planes-readsb-prod-0",
+"size_bytes": 2099558400
+},
+"2025-01-08": {
+"tag": "v2025.01.08-planes-readsb-prod-0",
+"size_bytes": 2103562240
+},
+"2025-01-09": {
+"tag": "v2025.01.09-planes-readsb-prod-0",
+"size_bytes": 2107873280
+},
+"2025-01-10": {
+"tag": "v2025.01.10-planes-readsb-prod-0",
+"size_bytes": 2077112320
+},
+"2025-01-11": {
+"tag": "v2025.01.11-planes-readsb-prod-0",
+"size_bytes": 1877319680
+},
+"2025-01-12": {
+"tag": "v2025.01.12-planes-readsb-prod-0",
+"size_bytes": 2090158080
+},
+"2025-01-13": {
+"tag": "v2025.01.13-planes-readsb-prod-0",
+"size_bytes": 2197299200
+},
+"2025-01-14": {
+"tag": "v2025.01.14-planes-readsb-prod-0",
+"size_bytes": 2104760320
+},
+"2025-01-15": {
+"tag": "v2025.01.15-planes-readsb-prod-0",
+"size_bytes": 2233630720
+},
+"2025-01-16": {
+"tag": "v2025.01.16-planes-readsb-prod-0",
+"size_bytes": 2233692160
+},
+"2025-01-17": {
+"tag": "v2025.01.17-planes-readsb-prod-0",
+"size_bytes": 2445301760
+},
+"2025-01-18": {
+"tag": "v2025.01.18-planes-readsb-prod-0",
+"size_bytes": 1995448320
+},
+"2025-01-19": {
+"tag": "v2025.01.19-planes-readsb-prod-0",
+"size_bytes": 1889423360
+},
+"2025-01-20": {
+"tag": "v2025.01.20-planes-readsb-prod-0",
+"size_bytes": 2096742400
+},
+"2025-01-21": {
+"tag": "v2025.01.21-planes-readsb-prod-0",
+"size_bytes": 1960816640
+},
+"2025-01-22": {
+"tag": "v2025.01.22-planes-readsb-prod-0",
+"size_bytes": 2017054720
+},
+"2025-01-23": {
+"tag": "v2025.01.23-planes-readsb-prod-0",
+"size_bytes": 2202818560
+},
+"2025-01-24": {
+"tag": "v2025.01.24-planes-readsb-prod-0",
+"size_bytes": 2426757120
+},
+"2025-01-25": {
+"tag": "v2025.01.25-planes-readsb-prod-0",
+"size_bytes": 2192035840
+},
+"2025-01-26": {
+"tag": "v2025.01.26-planes-readsb-prod-0",
+"size_bytes": 2113761280
+},
+"2025-01-27": {
+"tag": "v2025.01.27-planes-readsb-prod-0",
+"size_bytes": 2235453440
+},
+"2025-01-28": {
+"tag": "v2025.01.28-planes-readsb-prod-0",
+"size_bytes": 2202132480
+},
+"2025-01-29": {
+"tag": "v2025.01.29-planes-readsb-prod-0",
+"size_bytes": 2224220160
+},
+"2025-01-30": {
+"tag": "v2025.01.30-planes-readsb-prod-0",
+"size_bytes": 2407649280
+},
+"2025-01-31": {
+"tag": "v2025.01.31-planes-readsb-prod-0",
+"size_bytes": 2325043200
+},
+"2025-02-01": {
+"tag": "v2025.02.01-planes-readsb-prod-0",
+"size_bytes": 2126632960
+},
+"2025-02-02": {
+"tag": "v2025.02.02-planes-readsb-prod-0",
+"size_bytes": 2142904320
+},
+"2025-02-03": {
+"tag": "v2025.02.03-planes-readsb-prod-0",
+"size_bytes": 2246256640
+},
+"2025-02-04": {
+"tag": "v2025.02.04-planes-readsb-prod-0",
+"size_bytes": 2178785280
+},
+"2025-02-05": {
+"tag": "v2025.02.05-planes-readsb-prod-0",
+"size_bytes": 2251376640
+},
+"2025-02-06": {
+"tag": "v2025.02.06-planes-readsb-prod-0",
+"size_bytes": 2247485440
+},
+"2025-02-07": {
+"tag": "v2025.02.07-planes-readsb-prod-0",
+"size_bytes": 2453053440
+},
+"2025-02-08": {
+"tag": "v2025.02.08-planes-readsb-prod-0",
+"size_bytes": 2163179520
+},
+"2025-02-09": {
+"tag": "v2025.02.09-planes-readsb-prod-0",
+"size_bytes": 2094684160
+},
+"2025-02-10": {
+"tag": "v2025.02.10-planes-readsb-prod-0",
+"size_bytes": 2386718720
+},
+"2025-02-11": {
+"tag": "v2025.02.11-planes-readsb-prod-0",
+"size_bytes": 2185461760
+},
+"2025-02-12": {
+"tag": "v2025.02.12-planes-readsb-prod-0",
+"size_bytes": 2087014400
+},
+"2025-02-13": {
+"tag": "v2025.02.13-planes-readsb-prod-0",
+"size_bytes": 2270013440
+},
+"2025-02-14": {
+"tag": "v2025.02.14-planes-readsb-prod-0",
+"size_bytes": 2550609920
+},
+"2025-02-15": {
+"tag": "v2025.02.15-planes-readsb-prod-0",
+"size_bytes": 2146856960
+},
+"2025-02-16": {
+"tag": "v2025.02.16-planes-readsb-prod-0",
+"size_bytes": 2065848320
+},
+"2025-02-17": {
+"tag": "v2025.02.17-planes-readsb-prod-0",
+"size_bytes": 2403235840
+},
+"2025-02-18": {
+"tag": "v2025.02.18-planes-readsb-prod-0",
+"size_bytes": 2413107200
+},
+"2025-02-19": {
+"tag": "v2025.02.19-planes-readsb-prod-0",
+"size_bytes": 2275205120
+},
+"2025-02-20": {
+"tag": "v2025.02.20-planes-readsb-prod-0",
+"size_bytes": 2417920000
+},
+"2025-02-21": {
+"tag": "v2025.02.21-planes-readsb-prod-0",
+"size_bytes": 2610319360
+},
+"2025-02-22": {
+"tag": "v2025.02.22-planes-readsb-prod-0",
+"size_bytes": 2498641920
+},
+"2025-02-23": {
+"tag": "v2025.02.23-planes-readsb-prod-0",
+"size_bytes": 2460385280
+},
+"2025-02-24": {
+"tag": "v2025.02.24-planes-readsb-prod-0",
+"size_bytes": 2455818240
+},
+"2025-02-25": {
+"tag": "v2025.02.25-planes-readsb-prod-0",
+"size_bytes": 2485073920
+},
+"2025-02-26": {
+"tag": "v2025.02.26-planes-readsb-prod-0",
+"size_bytes": 2591191040
+},
+"2025-02-27": {
+"tag": "v2025.02.27-planes-readsb-prod-0",
+"size_bytes": 2557880320
+},
+"2025-02-28": {
+"tag": "v2025.02.28-planes-readsb-prod-0",
+"size_bytes": 2681262080
+},
+"2025-03-01": {
+"tag": "v2025.03.01-planes-readsb-prod-0",
+"size_bytes": 2378526720
+},
+"2025-03-02": {
+"tag": "v2025.03.02-planes-readsb-prod-0",
+"size_bytes": 2388142080
+},
+"2025-03-03": {
+"tag": "v2025.03.03-planes-readsb-prod-0",
+"size_bytes": 2489384960
+},
+"2025-03-04": {
+"tag": "v2025.03.04-planes-readsb-prod-0",
+"size_bytes": 2315202560
+},
+"2025-03-05": {
+"tag": "v2025.03.05-planes-readsb-prod-0",
+"size_bytes": 2268006400
+},
+"2025-03-06": {
+"tag": "v2025.03.06-planes-readsb-prod-0",
+"size_bytes": 2456104960
+},
+"2025-03-07": {
+"tag": "v2025.03.07-planes-readsb-prod-0",
+"size_bytes": 2615695360
+},
+"2025-03-08": {
+"tag": "v2025.03.08-planes-readsb-prod-0",
+"size_bytes": 2455009280
+},
+"2025-03-09": {
+"tag": "v2025.03.09-planes-readsb-prod-0",
+"size_bytes": 2544773120
+},
+"2025-03-10": {
+"tag": "v2025.03.10-planes-readsb-prod-0",
+"size_bytes": 2539776000
+},
+"2025-03-11": {
+"tag": "v2025.03.11-planes-readsb-prod-0",
+"size_bytes": 2639534080
+},
+"2025-03-12": {
+"tag": "v2025.03.12-planes-readsb-prod-0",
+"size_bytes": 2634567680
+},
+"2025-03-13": {
+"tag": "v2025.03.13-planes-readsb-prod-0",
+"size_bytes": 2650818560
+},
+"2025-03-14": {
+"tag": "v2025.03.14-planes-readsb-prod-0",
+"size_bytes": 2553098240
+},
+"2025-03-15": {
+"tag": "v2025.03.15-planes-readsb-prod-0",
+"size_bytes": 2216765440
+},
+"2025-03-16": {
+"tag": "v2025.03.16-planes-readsb-prod-0",
+"size_bytes": 2278891520
+},
+"2025-03-17": {
+"tag": "v2025.03.17-planes-readsb-prod-0",
+"size_bytes": 2519920640
+},
+"2025-03-18": {
+"tag": "v2025.03.18-planes-readsb-prod-0",
+"size_bytes": 2643343360
+},
+"2025-03-19": {
+"tag": "v2025.03.19-planes-readsb-prod-0",
+"size_bytes": 2652497920
+},
+"2025-03-20": {
+"tag": "v2025.03.20-planes-readsb-prod-0",
+"size_bytes": 2701916160
+},
+"2025-03-21": {
+"tag": "v2025.03.21-planes-readsb-prod-0",
+"size_bytes": 2768998400
+},
+"2025-03-22": {
+"tag": "v2025.03.22-planes-readsb-prod-0",
+"size_bytes": 2565089280
+},
+"2025-03-23": {
+"tag": "v2025.03.23-planes-readsb-prod-0",
+"size_bytes": 2517227520
+},
+"2025-03-24": {
+"tag": "v2025.03.24-planes-readsb-prod-0",
+"size_bytes": 2501191680
+},
+"2025-03-25": {
+"tag": "v2025.03.25-planes-readsb-prod-0",
+"size_bytes": 2673612800
+},
+"2025-03-26": {
+"tag": "v2025.03.26-planes-readsb-prod-0",
+"size_bytes": 2742466560
+},
+"2025-03-27": {
+"tag": "v2025.03.27-planes-readsb-prod-0",
+"size_bytes": 2819389440
+},
+"2025-03-28": {
+"tag": "v2025.03.28-planes-readsb-prod-0",
+"size_bytes": 2708439040
+},
+"2025-03-29": {
+"tag": "v2025.03.29-planes-readsb-prod-0",
+"size_bytes": 2385244160
+},
+"2025-03-30": {
+"tag": "v2025.03.30-planes-readsb-prod-0",
+"size_bytes": 2287155200
+},
+"2025-03-31": {
+"tag": "v2025.03.31-planes-readsb-prod-0",
+"size_bytes": 2448998400
+},
+"2025-04-01": {
+"tag": "v2025.04.01-planes-readsb-prod-0",
+"size_bytes": 2649968640
+},
+"2025-04-02": {
+"tag": "v2025.04.02-planes-readsb-prod-0",
+"size_bytes": 2564188160
+},
+"2025-04-03": {
+"tag": "v2025.04.03-planes-readsb-prod-0",
+"size_bytes": 2649344000
+},
+"2025-04-04": {
+"tag": "v2025.04.04-planes-readsb-prod-0",
+"size_bytes": 2838609920
+},
+"2025-04-05": {
+"tag": "v2025.04.05-planes-readsb-prod-0",
+"size_bytes": 2482534400
+},
+"2025-04-06": {
+"tag": "v2025.04.06-planes-readsb-prod-0",
+"size_bytes": 2563553280
+},
+"2025-04-07": {
+"tag": "v2025.04.07-planes-readsb-prod-0",
+"size_bytes": 2633605120
+},
+"2025-04-08": {
+"tag": "v2025.04.08-planes-readsb-prod-0",
+"size_bytes": 2800517120
+},
+"2025-04-09": {
+"tag": "v2025.04.09-planes-readsb-prod-0",
+"size_bytes": 2957137920
+},
+"2025-04-10": {
+"tag": "v2025.04.10-planes-readsb-prod-0",
+"size_bytes": 2942238720
+},
+"2025-04-11": {
+"tag": "v2025.04.11-planes-readsb-prod-0",
+"size_bytes": 2920294400
+},
+"2025-04-12": {
+"tag": "v2025.04.12-planes-readsb-prod-0",
+"size_bytes": 2670213120
+},
+"2025-04-13": {
+"tag": "v2025.04.13-planes-readsb-prod-0",
+"size_bytes": 2540195840
+},
+"2025-04-14": {
+"tag": "v2025.04.14-planes-readsb-prod-0",
+"size_bytes": 2758154240
+},
+"2025-04-15": {
+"tag": "v2025.04.15-planes-readsb-prod-0",
+"size_bytes": 2645268480
+},
+"2025-04-16": {
+"tag": "v2025.04.16-planes-readsb-prod-0",
+"size_bytes": 2827816960
+},
+"2025-04-17": {
+"tag": "v2025.04.17-planes-readsb-prod-0",
+"size_bytes": 2928988160
+},
+"2025-04-18": {
+"tag": "v2025.04.18-planes-readsb-prod-0",
+"size_bytes": 2669496320
+},
+"2025-04-19": {
+"tag": "v2025.04.19-planes-readsb-prod-0",
+"size_bytes": 2455541760
+},
+"2025-04-20": {
+"tag": "v2025.04.20-planes-readsb-prod-0",
+"size_bytes": 2318622720
+},
+"2025-04-21": {
+"tag": "v2025.04.21-planes-readsb-prod-0",
+"size_bytes": 2722877440
+},
+"2025-04-22": {
+"tag": "v2025.04.22-planes-readsb-prod-0",
+"size_bytes": 2862469120
+},
+"2025-04-23": {
+"tag": "v2025.04.23-planes-readsb-prod-0",
+"size_bytes": 2873241600
+},
+"2025-04-24": {
+"tag": "v2025.04.24-planes-readsb-prod-0",
+"size_bytes": 2873825280
+},
+"2025-04-25": {
+"tag": "v2025.04.25-planes-readsb-prod-0",
+"size_bytes": 2793789440
+},
+"2025-04-26": {
+"tag": "v2025.04.26-planes-readsb-prod-0",
+"size_bytes": 2469150720
+},
+"2025-04-27": {
+"tag": "v2025.04.27-planes-readsb-prod-0",
+"size_bytes": 2630512640
+},
+"2025-04-28": {
+"tag": "v2025.04.28-planes-readsb-prod-0",
+"size_bytes": 2896855040
+},
+"2025-04-29": {
+"tag": "v2025.04.29-planes-readsb-prod-0",
+"size_bytes": 3079936000
+},
+"2025-04-30": {
+"tag": "v2025.04.30-planes-readsb-prod-0",
+"size_bytes": 3195596800
+},
+"2025-05-01": {
+"tag": "v2025.05.01-planes-readsb-prod-0",
+"size_bytes": 3294863360
+},
+"2025-05-02": {
+"tag": "v2025.05.02-planes-readsb-prod-0",
+"size_bytes": 3170785280
+},
+"2025-05-03": {
+"tag": "v2025.05.03-planes-readsb-prod-0",
+"size_bytes": 2858649600
+},
+"2025-05-04": {
+"tag": "v2025.05.04-planes-readsb-prod-0",
+"size_bytes": 2820300800
+},
+"2025-05-05": {
+"tag": "v2025.05.05-planes-readsb-prod-0",
+"size_bytes": 2937927680
+},
+"2025-05-06": {
+"tag": "v2025.05.06-planes-readsb-prod-0",
+"size_bytes": 2992455680
+},
+"2025-05-07": {
+"tag": "v2025.05.07-planes-readsb-prod-0",
+"size_bytes": 3210178560
+},
+"2025-05-08": {
+"tag": "v2025.05.08-planes-readsb-prod-0",
+"size_bytes": 3350210560
+},
+"2025-05-09": {
+"tag": "v2025.05.09-planes-readsb-prod-0",
+"size_bytes": 3354378240
+},
+"2025-05-10": {
+"tag": "v2025.05.10-planes-readsb-prod-0",
+"size_bytes": 3048069120
+},
+"2025-05-11": {
+"tag": "v2025.05.11-planes-readsb-prod-0",
+"size_bytes": 2893332480
+},
+"2025-05-12": {
+"tag": "v2025.05.12-planes-readsb-prod-0",
+"size_bytes": 3051284480
+},
+"2025-05-13": {
+"tag": "v2025.05.13-planes-readsb-prod-0",
+"size_bytes": 3083868160
+},
+"2025-05-14": {
+"tag": "v2025.05.14-planes-readsb-prod-0",
+"size_bytes": 3174840320
+},
+"2025-05-15": {
+"tag": "v2025.05.15-planes-readsb-prod-0",
+"size_bytes": 3332311040
+},
+"2025-05-16": {
+"tag": "v2025.05.16-planes-readsb-prod-0",
+"size_bytes": 3274106880
+},
+"2025-05-17": {
+"tag": "v2025.05.17-planes-readsb-prod-0",
+"size_bytes": 2841671680
+},
+"2025-05-18": {
+"tag": "v2025.05.18-planes-readsb-prod-0",
+"size_bytes": 2948945920
+},
+"2025-05-19": {
+"tag": "v2025.05.19-planes-readsb-prod-0",
+"size_bytes": 3140229120
+},
+"2025-05-20": {
+"tag": "v2025.05.20-planes-readsb-prod-0",
+"size_bytes": 3275233280
+},
+"2025-05-21": {
+"tag": "v2025.05.21-planes-readsb-prod-0",
+"size_bytes": 3192494080
+},
+"2025-05-22": {
+"tag": "v2025.05.22-planes-readsb-prod-0",
+"size_bytes": 3321569280
+},
+"2025-05-23": {
+"tag": "v2025.05.23-planes-readsb-prod-0",
+"size_bytes": 3450378240
+},
+"2025-05-24": {
+"tag": "v2025.05.24-planes-readsb-prod-0",
+"size_bytes": 2995015680
+},
+"2025-05-25": {
+"tag": "v2025.05.25-planes-readsb-prod-0",
+"size_bytes": 2793390080
+},
+"2025-05-26": {
+"tag": "v2025.05.26-planes-readsb-prod-0",
+"size_bytes": 3029770240
+},
+"2025-05-27": {
+"tag": "v2025.05.27-planes-readsb-prod-0",
+"size_bytes": 3121203200
+},
+"2025-06-11": {
+"tag": "v2025.06.11-planes-readsb-prod-0",
+"size_bytes": 726568960
+},
+"2025-06-12": {
+"tag": "v2025.06.12-planes-readsb-prod-0",
+"size_bytes": 3482808320
+},
+"2025-06-13": {
+"tag": "v2025.06.13-planes-readsb-prod-0",
+"size_bytes": 3508203520
+},
+"2025-06-14": {
+"tag": "v2025.06.14-planes-readsb-prod-0",
+"size_bytes": 3148093440
+},
+"2025-06-15": {
+"tag": "v2025.06.15-planes-readsb-prod-0",
+"size_bytes": 3093094400
+},
+"2025-06-16": {
+"tag": "v2025.06.16-planes-readsb-prod-0",
+"size_bytes": 3436113920
+},
+"2025-06-17": {
+"tag": "v2025.06.17-planes-readsb-prod-0",
+"size_bytes": 3460515840
+},
+"2025-06-18": {
+"tag": "v2025.06.18-planes-readsb-prod-0",
+"size_bytes": 3493355520
+},
+"2025-06-19": {
+"tag": "v2025.06.19-planes-readsb-prod-0",
+"size_bytes": 3602472960
+},
+"2025-06-20": {
+"tag": "v2025.06.20-planes-readsb-prod-0",
+"size_bytes": 3606978560
+},
+"2025-06-21": {
+"tag": "v2025.06.21-planes-readsb-prod-0",
+"size_bytes": 3262504960
+},
+"2025-06-22": {
+"tag": "v2025.06.22-planes-readsb-prod-0",
+"size_bytes": 3228508160
+},
+"2025-06-23": {
+"tag": "v2025.06.23-planes-readsb-prod-0",
+"size_bytes": 3502520320
+},
+"2025-06-24": {
+"tag": "v2025.06.24-planes-readsb-prod-0",
+"size_bytes": 3524638720
+},
+"2025-06-25": {
+"tag": "v2025.06.25-planes-readsb-prod-0",
+"size_bytes": 3510026240
+},
+"2025-06-26": {
+"tag": "v2025.06.26-planes-readsb-prod-0",
+"size_bytes": 3540326400
+},
+"2025-06-27": {
+"tag": "v2025.06.27-planes-readsb-prod-0",
+"size_bytes": 3503185920
+},
+"2025-06-28": {
+"tag": "v2025.06.28-planes-readsb-prod-0",
+"size_bytes": 3237130240
+},
+"2025-06-29": {
+"tag": "v2025.06.29-planes-readsb-prod-0",
+"size_bytes": 3313172480
+},
+"2025-06-30": {
+"tag": "v2025.06.30-planes-readsb-prod-0",
+"size_bytes": 3396454400
+},
+"2025-07-01": {
+"tag": "v2025.07.01-planes-readsb-prod-0",
+"size_bytes": 3422842880
+},
+"2025-07-02": {
+"tag": "v2025.07.02-planes-readsb-prod-0",
+"size_bytes": 3537551360
+},
+"2025-07-03": {
+"tag": "v2025.07.03-planes-readsb-prod-0",
+"size_bytes": 3578839040
+},
+"2025-07-04": {
+"tag": "v2025.07.04-planes-readsb-prod-0",
+"size_bytes": 3146567680
+},
+"2025-07-05": {
+"tag": "v2025.07.05-planes-readsb-prod-0",
+"size_bytes": 3008778240
+},
+"2025-07-06": {
+"tag": "v2025.07.06-planes-readsb-prod-0",
+"size_bytes": 3231037440
+},
+"2025-07-07": {
+"tag": "v2025.07.07-planes-readsb-prod-0",
+"size_bytes": 3407994880
+},
+"2025-07-08": {
+"tag": "v2025.07.08-planes-readsb-prod-0",
+"size_bytes": 3573493760
+},
+"2025-07-09": {
+"tag": "v2025.07.09-planes-readsb-prod-0",
+"size_bytes": 3554775040
+},
+"2025-07-10": {
+"tag": "v2025.07.10-planes-readsb-prod-0",
+"size_bytes": 3653703680
+},
+"2025-07-11": {
+"tag": "v2025.07.11-planes-readsb-prod-0",
+"size_bytes": 3670476800
+},
+"2025-07-12": {
+"tag": "v2025.07.12-planes-readsb-prod-0",
+"size_bytes": 3334758400
+},
+"2025-07-13": {
+"tag": "v2025.07.13-planes-readsb-prod-0",
+"size_bytes": 3288320000
+},
+"2025-07-14": {
+"tag": "v2025.07.14-planes-readsb-prod-0",
+"size_bytes": 3437588480
+},
+"2025-07-15": {
+"tag": "v2025.07.15-planes-readsb-prod-0",
+"size_bytes": 3546716160
+},
+"2025-07-16": {
+"tag": "v2025.07.16-planes-readsb-prod-0",
+"size_bytes": 3540316160
+},
+"2025-07-17": {
+"tag": "v2025.07.17-planes-readsb-prod-0",
+"size_bytes": 3671275520
+},
+"2025-07-18": {
+"tag": "v2025.07.18-planes-readsb-prod-0",
+"size_bytes": 3848663040
+},
+"2025-07-19": {
+"tag": "v2025.07.19-planes-readsb-prod-0",
+"size_bytes": 3388702720
+},
+"2025-07-20": {
+"tag": "v2025.07.20-planes-readsb-prod-0",
+"size_bytes": 3328266240
+},
+"2025-07-21": {
+"tag": "v2025.07.21-planes-readsb-prod-0",
+"size_bytes": 3551692800
+},
+"2025-07-22": {
+"tag": "v2025.07.22-planes-readsb-prod-0",
+"size_bytes": 3607173120
+},
+"2025-07-23": {
+"tag": "v2025.07.23-planes-readsb-prod-0",
+"size_bytes": 3712450560
+},
+"2025-07-24": {
+"tag": "v2025.07.24-planes-readsb-prod-0",
+"size_bytes": 3830835200
+},
+"2025-07-25": {
+"tag": "v2025.07.25-planes-readsb-prod-0",
+"size_bytes": 3722731520
+},
+"2025-07-26": {
+"tag": "v2025.07.26-planes-readsb-prod-0",
+"size_bytes": 3389716480
+},
+"2025-07-27": {
+"tag": "v2025.07.27-planes-readsb-prod-0",
+"size_bytes": 3274024960
+},
+"2025-07-28": {
+"tag": "v2025.07.28-planes-readsb-prod-0",
+"size_bytes": 3573043200
+},
+"2025-07-29": {
+"tag": "v2025.07.29-planes-readsb-prod-0",
+"size_bytes": 3625236480
+},
+"2025-07-30": {
+"tag": "v2025.07.30-planes-readsb-prod-0",
+"size_bytes": 3592929280
+},
+"2025-07-31": {
+"tag": "v2025.07.31-planes-readsb-prod-0",
+"size_bytes": 3519324160
+},
+"2025-08-01": {
+"tag": "v2025.08.01-planes-readsb-prod-0",
+"size_bytes": 3598909440
+},
+"2025-08-02": {
+"tag": "v2025.08.02-planes-readsb-prod-0",
+"size_bytes": 3389470720
+},
+"2025-08-03": {
+"tag": "v2025.08.03-planes-readsb-prod-0",
+"size_bytes": 3339509760
+},
+"2025-08-04": {
+"tag": "v2025.08.04-planes-readsb-prod-0",
+"size_bytes": 3454781440
+},
+"2025-08-05": {
+"tag": "v2025.08.05-planes-readsb-prod-0",
+"size_bytes": 3565957120
+},
+"2025-08-06": {
+"tag": "v2025.08.06-planes-readsb-prod-0",
+"size_bytes": 3583488000
+},
+"2025-08-07": {
+"tag": "v2025.08.07-planes-readsb-prod-0",
+"size_bytes": 3670691840
+},
+"2025-08-08": {
+"tag": "v2025.08.08-planes-readsb-prod-0",
+"size_bytes": 3710720000
+},
+"2025-08-09": {
+"tag": "v2025.08.09-planes-readsb-prod-0",
+"size_bytes": 3378216960
+},
+"2025-08-10": {
+"tag": "v2025.08.10-planes-readsb-prod-0",
+"size_bytes": 3381831680
+},
+"2025-08-11": {
+"tag": "v2025.08.11-planes-readsb-prod-0",
+"size_bytes": 3525826560
+},
+"2025-08-12": {
+"tag": "v2025.08.12-planes-readsb-prod-0",
+"size_bytes": 3508592640
+},
+"2025-08-13": {
+"tag": "v2025.08.13-planes-readsb-prod-0",
+"size_bytes": 3535677440
+},
+"2025-08-14": {
+"tag": "v2025.08.14-planes-readsb-prod-0",
+"size_bytes": 3688642560
+},
+"2025-08-15": {
+"tag": "v2025.08.15-planes-readsb-prod-0",
+"size_bytes": 3721871360
+},
+"2025-08-16": {
+"tag": "v2025.08.16-planes-readsb-prod-0",
+"size_bytes": 3264143360
+},
+"2025-08-17": {
+"tag": "v2025.08.17-planes-readsb-prod-0",
+"size_bytes": 3296061440
+},
+"2025-08-18": {
+"tag": "v2025.08.18-planes-readsb-prod-0",
+"size_bytes": 3491901440
+},
+"2025-08-19": {
+"tag": "v2025.08.19-planes-readsb-prod-0",
+"size_bytes": 3473920000
+},
+"2025-08-20": {
+"tag": "v2025.08.20-planes-readsb-prod-0",
+"size_bytes": 3442288640
+},
+"2025-08-21": {
+"tag": "v2025.08.21-planes-readsb-prod-0",
+"size_bytes": 3604336640
+},
+"2025-08-22": {
+"tag": "v2025.08.22-planes-readsb-prod-0",
+"size_bytes": 3717427200
+},
+"2025-08-23": {
+"tag": "v2025.08.23-planes-readsb-prod-0",
+"size_bytes": 3311831040
+},
+"2025-08-24": {
+"tag": "v2025.08.24-planes-readsb-prod-0",
+"size_bytes": 3356252160
+},
+"2025-08-25": {
+"tag": "v2025.08.25-planes-readsb-prod-0",
+"size_bytes": 3546378240
+},
+"2025-08-26": {
+"tag": "v2025.08.26-planes-readsb-prod-0",
+"size_bytes": 3589591040
+},
+"2025-08-27": {
+"tag": "v2025.08.27-planes-readsb-prod-0",
+"size_bytes": 3658833920
+},
+"2025-08-28": {
+"tag": "v2025.08.28-planes-readsb-prod-0",
+"size_bytes": 3723857920
+},
+"2025-08-29": {
+"tag": "v2025.08.29-planes-readsb-prod-0",
+"size_bytes": 3691468800
+},
+"2025-08-30": {
+"tag": "v2025.08.30-planes-readsb-prod-0",
+"size_bytes": 3290368000
+},
+"2025-08-31": {
+"tag": "v2025.08.31-planes-readsb-prod-0",
+"size_bytes": 3171962880
+},
+"2025-09-01": {
+"tag": "v2025.09.01-planes-readsb-prod-0",
+"size_bytes": 3384750080
+},
+"2025-09-02": {
+"tag": "v2025.09.02-planes-readsb-prod-0",
+"size_bytes": 3464939520
+},
+"2025-09-03": {
+"tag": "v2025.09.03-planes-readsb-prod-0",
+"size_bytes": 3531653120
+},
+"2025-09-04": {
+"tag": "v2025.09.04-planes-readsb-prod-0",
+"size_bytes": 3617146880
+},
+"2025-09-05": {
+"tag": "v2025.09.05-planes-readsb-prod-0",
+"size_bytes": 3621969920
+},
+"2025-09-06": {
+"tag": "v2025.09.06-planes-readsb-prod-0",
+"size_bytes": 3249428480
+},
+"2025-09-07": {
+"tag": "v2025.09.07-planes-readsb-prod-0",
+"size_bytes": 3275192320
+},
+"2025-09-08": {
+"tag": "v2025.09.08-planes-readsb-prod-0",
+"size_bytes": 3579351040
+},
+"2025-09-09": {
+"tag": "v2025.09.09-planes-readsb-prod-0",
+"size_bytes": 3525632000
+},
+"2025-09-10": {
+"tag": "v2025.09.10-planes-readsb-prod-0",
+"size_bytes": 3477626880
+},
+"2025-09-11": {
+"tag": "v2025.09.11-planes-readsb-prod-0",
+"size_bytes": 3684116480
+},
+"2025-09-12": {
+"tag": "v2025.09.12-planes-readsb-prod-0",
+"size_bytes": 3754096640
+},
+"2025-09-13": {
+"tag": "v2025.09.13-planes-readsb-prod-0",
+"size_bytes": 3294894080
+},
+"2025-09-14": {
+"tag": "v2025.09.14-planes-readsb-prod-0",
+"size_bytes": 3367229440
+},
+"2025-09-15": {
+"tag": "v2025.09.15-planes-readsb-prod-0",
+"size_bytes": 3560949760
+},
+"2025-09-16": {
+"tag": "v2025.09.16-planes-readsb-prod-0",
+"size_bytes": 3600261120
+},
+"2025-09-17": {
+"tag": "v2025.09.17-planes-readsb-prod-0",
+"size_bytes": 3532533760
+},
+"2025-09-18": {
+"tag": "v2025.09.18-planes-readsb-prod-0",
+"size_bytes": 3677245440
+},
+"2025-09-19": {
+"tag": "v2025.09.19-planes-readsb-prod-0",
+"size_bytes": 3782768640
+},
+"2025-09-20": {
+"tag": "v2025.09.20-planes-readsb-prod-0",
+"size_bytes": 3324620800
+},
+"2025-09-21": {
+"tag": "v2025.09.21-planes-readsb-prod-0",
+"size_bytes": 3250606080
+},
+"2025-09-22": {
+"tag": "v2025.09.22-planes-readsb-prod-0",
+"size_bytes": 3457669120
+},
+"2025-09-23": {
+"tag": "v2025.09.23-planes-readsb-prod-0",
+"size_bytes": 3430543360
+},
+"2025-09-24": {
+"tag": "v2025.09.24-planes-readsb-prod-0",
+"size_bytes": 3412674560
+},
+"2025-09-25": {
+"tag": "v2025.09.25-planes-readsb-prod-0",
+"size_bytes": 3572582400
+},
+"2025-09-26": {
+"tag": "v2025.09.26-planes-readsb-prod-0",
+"size_bytes": 3707402240
+},
+"2025-09-27": {
+"tag": "v2025.09.27-planes-readsb-prod-0",
+"size_bytes": 3305062400
+},
+"2025-09-28": {
+"tag": "v2025.09.28-planes-readsb-prod-0",
+"size_bytes": 3356620800
+},
+"2025-09-29": {
+"tag": "v2025.09.29-planes-readsb-prod-0",
+"size_bytes": 3501127680
+},
+"2025-09-30": {
+"tag": "v2025.09.30-planes-readsb-prod-0",
+"size_bytes": 3498035200
+},
+"2025-10-01": {
+"tag": "v2025.10.01-planes-readsb-prod-0",
+"size_bytes": 3585310720
+},
+"2025-10-02": {
+"tag": "v2025.10.02-planes-readsb-prod-0",
+"size_bytes": 3672135680
+},
+"2025-10-03": {
+"tag": "v2025.10.03-planes-readsb-prod-0",
+"size_bytes": 3706787840
+},
+"2025-10-04": {
+"tag": "v2025.10.04-planes-readsb-prod-0",
+"size_bytes": 3220391936
+},
+"2025-10-05": {
+"tag": "v2025.10.05-planes-readsb-prod-0",
+"size_bytes": 3286708224
+},
+"2025-10-06": {
+"tag": "v2025.10.06-planes-readsb-prod-0",
+"size_bytes": 3435061760
+},
+"2025-10-07": {
+"tag": "v2025.10.07-planes-readsb-prod-0",
+"size_bytes": 3426633728
+},
+"2025-10-08": {
+"tag": "v2025.10.08-planes-readsb-prod-0",
+"size_bytes": 3587325440
+},
+"2025-10-09": {
+"tag": "v2025.10.09-planes-readsb-prod-0",
+"size_bytes": 3725256704
+},
+"2025-10-10": {
+"tag": "v2025.10.10-planes-readsb-prod-0",
+"size_bytes": 3665457152
+},
+"2025-10-11": {
+"tag": "v2025.10.11-planes-readsb-prod-0",
+"size_bytes": 3141166080
+},
+"2025-10-12": {
+"tag": "v2025.10.12-planes-readsb-prod-0",
+"size_bytes": 3120850944
+},
+"2025-10-13": {
+"tag": "v2025.10.13-planes-readsb-prod-0",
+"size_bytes": 3311872000
+},
+"2025-10-14": {
+"tag": "v2025.10.14-planes-readsb-prod-0",
+"size_bytes": 3381369856
+},
+"2025-10-15": {
+"tag": "v2025.10.15-planes-readsb-prod-0",
+"size_bytes": 3549416448
+},
+"2025-10-16": {
+"tag": "v2025.10.16-planes-readsb-prod-0",
+"size_bytes": 3719129088
+},
+"2025-10-17": {
+"tag": "v2025.10.17-planes-readsb-prod-0",
+"size_bytes": 3809318400
+},
+"2025-10-18": {
+"tag": "v2025.10.18-planes-readsb-prod-0",
+"size_bytes": 3349773824
+},
+"2025-10-19": {
+"tag": "v2025.10.19-planes-readsb-prod-0",
+"size_bytes": 3218768384
+},
+"2025-10-20": {
+"tag": "v2025.10.20-planes-readsb-prod-0",
+"size_bytes": 3394586624
+},
+"2025-10-21": {
+"tag": "v2025.10.21-planes-readsb-prod-0",
+"size_bytes": 3477619200
+},
+"2025-10-22": {
+"tag": "v2025.10.22-planes-readsb-prod-0",
+"size_bytes": 3507800576
+},
+"2025-10-23": {
+"tag": "v2025.10.23-planes-readsb-prod-0",
+"size_bytes": 3729816576
+},
+"2025-10-24": {
+"tag": "v2025.10.24-planes-readsb-prod-0",
+"size_bytes": 3728129024
+},
+"2025-10-25": {
+"tag": "v2025.10.25-planes-readsb-prod-0",
+"size_bytes": 3143069184
+},
+"2025-10-26": {
+"tag": "v2025.10.26-planes-readsb-prod-0",
+"size_bytes": 3061171712
+},
+"2025-10-27": {
+"tag": "v2025.10.27-planes-readsb-prod-0",
+"size_bytes": 3296563712
+},
+"2025-10-28": {
+"tag": "v2025.10.28-planes-readsb-prod-0",
+"size_bytes": 3268400640
+},
+"2025-10-29": {
+"tag": "v2025.10.29-planes-readsb-prod-0",
+"size_bytes": 3336020480
+},
+"2025-10-30": {
+"tag": "v2025.10.30-planes-readsb-prod-0",
+"size_bytes": 3465951232
+},
+"2025-10-31": {
+"tag": "v2025.10.31-planes-readsb-prod-0",
+"size_bytes": 3488003584
+},
+"2025-11-01": {
+"tag": "v2025.11.01-planes-readsb-prod-0",
+"size_bytes": 3006180864
+},
+"2025-11-02": {
+"tag": "v2025.11.02-planes-readsb-prod-0",
+"size_bytes": 3198960640
+},
+"2025-11-03": {
+"tag": "v2025.11.03-planes-readsb-prod-0",
+"size_bytes": 3378658304
+},
+"2025-11-04": {
+"tag": "v2025.11.04-planes-readsb-prod-0",
+"size_bytes": 3386109952
+},
+"2025-11-05": {
+"tag": "v2025.11.05-planes-readsb-prod-0",
+"size_bytes": 3348073472
+},
+"2025-11-06": {
+"tag": "v2025.11.06-planes-readsb-prod-0",
+"size_bytes": 3529485824
+},
+"2025-11-07": {
+"tag": "v2025.11.07-planes-readsb-prod-0",
+"size_bytes": 3484786688
+},
+"2025-11-08": {
+"tag": "v2025.11.08-planes-readsb-prod-0",
+"size_bytes": 3060304384
+},
+"2025-11-09": {
+"tag": "v2025.11.09-planes-readsb-prod-0",
+"size_bytes": 2888766464
+},
+"2025-11-10": {
+"tag": "v2025.11.10-planes-readsb-prod-0",
+"size_bytes": 3137613312
+},
+"2025-11-11": {
+"tag": "v2025.11.11-planes-readsb-prod-0",
+"size_bytes": 3105841152
+},
+"2025-11-12": {
+"tag": "v2025.11.12-planes-readsb-prod-0",
+"size_bytes": 3332606976
+},
+"2025-11-13": {
+"tag": "v2025.11.13-planes-readsb-prod-0",
+"size_bytes": 3524165120
+},
+"2025-11-14": {
+"tag": "v2025.11.14-planes-readsb-prod-0",
+"size_bytes": 3597628416
+},
+"2025-11-15": {
+"tag": "v2025.11.15-planes-readsb-prod-0",
+"size_bytes": 3031536640
+},
+"2025-11-16": {
+"tag": "v2025.11.16-planes-readsb-prod-0",
+"size_bytes": 2978597376
+},
+"2025-11-17": {
+"tag": "v2025.11.17-planes-readsb-prod-0",
+"size_bytes": 3275137536
+},
+"2025-11-18": {
+"tag": "v2025.11.18-planes-readsb-prod-0",
+"size_bytes": 3229966336
+},
+"2025-11-19": {
+"tag": "v2025.11.19-planes-readsb-prod-0",
+"size_bytes": 3239425536
+},
+"2025-11-20": {
+"tag": "v2025.11.20-planes-readsb-prod-0",
+"size_bytes": 3250130432
+},
+"2025-11-21": {
+"tag": "v2025.11.21-planes-readsb-prod-0",
+"size_bytes": 3404118016
+},
+"2025-11-22": {
+"tag": "v2025.11.22-planes-readsb-prod-0",
+"size_bytes": 3147376640
+},
+"2025-11-23": {
+"tag": "v2025.11.23-planes-readsb-prod-0",
+"size_bytes": 3179224064
+},
+"2025-11-24": {
+"tag": "v2025.11.24-planes-readsb-prod-0",
+"size_bytes": 3302264320
+},
+"2025-11-25": {
+"tag": "v2025.11.25-planes-readsb-prod-0",
+"size_bytes": 3268314624
+},
+"2025-11-26": {
+"tag": "v2025.11.26-planes-readsb-prod-0",
+"size_bytes": 3152061952
+},
+"2025-11-27": {
+"tag": "v2025.11.27-planes-readsb-prod-0",
+"size_bytes": 2562191360
+},
+"2025-11-28": {
+"tag": "v2025.11.28-planes-readsb-prod-0",
+"size_bytes": 2758602752
+},
+"2025-11-29": {
+"tag": "v2025.11.29-planes-readsb-prod-0",
+"size_bytes": 2870420480
+},
+"2025-11-30": {
+"tag": "v2025.11.30-planes-readsb-prod-0",
+"size_bytes": 3027323904
+},
+"2025-12-01": {
+"tag": "v2025.12.01-planes-readsb-prod-0",
+"size_bytes": 3280611328
+},
+"2025-12-02": {
+"tag": "v2025.12.02-planes-readsb-prod-0",
+"size_bytes": 2996553728
+},
+"2025-12-03": {
+"tag": "v2025.12.03-planes-readsb-prod-0",
+"size_bytes": 3213631488
+},
+"2025-12-04": {
+"tag": "v2025.12.04-planes-readsb-prod-0",
+"size_bytes": 3241195008
+},
+"2025-12-05": {
+"tag": "v2025.12.05-planes-readsb-prod-0",
+"size_bytes": 3340697088
+},
+"2025-12-06": {
+"tag": "v2025.12.06-planes-readsb-prod-0",
+"size_bytes": 2826473472
+},
+"2025-12-07": {
+"tag": "v2025.12.07-planes-readsb-prod-0",
+"size_bytes": 2844959744
+},
+"2025-12-08": {
+"tag": "v2025.12.08-planes-readsb-prod-0",
+"size_bytes": 3239694848
+},
+"2025-12-09": {
+"tag": "v2025.12.09-planes-readsb-prod-0",
+"size_bytes": 3232872448
+},
+"2025-12-10": {
+"tag": "v2025.12.10-planes-readsb-prod-0",
+"size_bytes": 3218452992
+},
+"2025-12-11": {
+"tag": "v2025.12.11-planes-readsb-prod-0",
+"size_bytes": 3392909824
+},
+"2025-12-12": {
+"tag": "v2025.12.12-planes-readsb-prod-0",
+"size_bytes": 3477732864
+},
+"2025-12-13": {
+"tag": "v2025.12.13-planes-readsb-prod-0",
+"size_bytes": 2974476800
+},
+"2025-12-14": {
+"tag": "v2025.12.14-planes-readsb-prod-0",
+"size_bytes": 2876337152
+},
+"2025-12-15": {
+"tag": "v2025.12.15-planes-readsb-prod-0",
+"size_bytes": 3282886656
+},
+"2025-12-16": {
+"tag": "v2025.12.16-planes-readsb-prod-0",
+"size_bytes": 3365631488
+},
+"2025-12-17": {
+"tag": "v2025.12.17-planes-readsb-prod-0",
+"size_bytes": 3230916096
+},
+"2025-12-18": {
+"tag": "v2025.12.18-planes-readsb-prod-0",
+"size_bytes": 3302870016
+},
+"2025-12-19": {
+"tag": "v2025.12.19-planes-readsb-prod-0",
+"size_bytes": 3413358592
+},
+"2025-12-20": {
+"tag": "v2025.12.20-planes-readsb-prod-0",
+"size_bytes": 3217297920
+},
+"2025-12-21": {
+"tag": "v2025.12.21-planes-readsb-prod-0",
+"size_bytes": 3089254912
+},
+"2025-12-22": {
+"tag": "v2025.12.22-planes-readsb-prod-0",
+"size_bytes": 3181757952
+},
+"2025-12-23": {
+"tag": "v2025.12.23-planes-readsb-prod-0",
+"size_bytes": 3056123392
+},
+"2025-12-24": {
+"tag": "v2025.12.24-planes-readsb-prod-0",
+"size_bytes": 2561734656
+},
+"2025-12-25": {
+"tag": "v2025.12.25-planes-readsb-prod-0",
+"size_bytes": 1989755392
+},
+"2025-12-26": {
+"tag": "v2025.12.26-planes-readsb-prod-0",
+"size_bytes": 2787288576
+},
+"2025-12-27": {
+"tag": "v2025.12.27-planes-readsb-prod-0",
+"size_bytes": 3004917760
+},
+"2025-12-28": {
+"tag": "v2025.12.28-planes-readsb-prod-0",
+"size_bytes": 2991983616
+},
+"2025-12-29": {
+"tag": "v2025.12.29-planes-readsb-prod-0",
+"size_bytes": 2947108352
+},
+"2025-12-30": {
+"tag": "v2025.12.30-planes-readsb-prod-0",
+"size_bytes": 3196860416
+},
+"2026-01-01": {
+"tag": "v2026.01.01-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-02": {
+"tag": "v2026.01.02-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-03": {
+"tag": "v2026.01.03-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-04": {
+"tag": "v2026.01.04-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-05": {
+"tag": "v2026.01.05-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-06": {
+"tag": "v2026.01.06-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-07": {
+"tag": "v2026.01.07-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-08": {
+"tag": "v2026.01.08-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-09": {
+"tag": "v2026.01.09-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-10": {
+"tag": "v2026.01.10-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-11": {
+"tag": "v2026.01.11-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-12": {
+"tag": "v2026.01.12-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-13": {
+"tag": "v2026.01.13-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-14": {
+"tag": "v2026.01.14-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-15": {
+"tag": "v2026.01.15-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-16": {
+"tag": "v2026.01.16-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-17": {
+"tag": "v2026.01.17-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-18": {
+"tag": "v2026.01.18-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-19": {
+"tag": "v2026.01.19-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-20": {
+"tag": "v2026.01.20-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-21": {
+"tag": "v2026.01.21-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-22": {
+"tag": "v2026.01.22-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-23": {
+"tag": "v2026.01.23-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-24": {
+"tag": "v2026.01.24-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-25": {
+"tag": "v2026.01.25-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-26": {
+"tag": "v2026.01.26-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-27": {
+"tag": "v2026.01.27-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-28": {
+"tag": "v2026.01.28-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-29": {
+"tag": "v2026.01.29-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-30": {
+"tag": "v2026.01.30-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-01-31": {
+"tag": "v2026.01.31-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-02-28": {
+"tag": "v2026.02.28-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-01": {
+"tag": "v2026.03.01-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-02": {
+"tag": "v2026.03.02-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-03": {
+"tag": "v2026.03.03-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-04": {
+"tag": "v2026.03.04-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-05": {
+"tag": "v2026.03.05-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-06": {
+"tag": "v2026.03.06-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-07": {
+"tag": "v2026.03.07-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-08": {
+"tag": "v2026.03.08-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-09": {
+"tag": "v2026.03.09-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-10": {
+"tag": "v2026.03.10-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-11": {
+"tag": "v2026.03.11-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-12": {
+"tag": "v2026.03.12-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-13": {
+"tag": "v2026.03.13-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-14": {
+"tag": "v2026.03.14-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-15": {
+"tag": "v2026.03.15-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-16": {
+"tag": "v2026.03.16-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-17": {
+"tag": "v2026.03.17-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-18": {
+"tag": "v2026.03.18-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-19": {
+"tag": "v2026.03.19-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-20": {
+"tag": "v2026.03.20-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-21": {
+"tag": "v2026.03.21-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-22": {
+"tag": "v2026.03.22-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-23": {
+"tag": "v2026.03.23-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-24": {
+"tag": "v2026.03.24-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-25": {
+"tag": "v2026.03.25-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-26": {
+"tag": "v2026.03.26-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-27": {
+"tag": "v2026.03.27-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-28": {
+"tag": "v2026.03.28-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-29": {
+"tag": "v2026.03.29-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-30": {
+"tag": "v2026.03.30-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-03-31": {
+"tag": "v2026.03.31-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-04-01": {
+"tag": "v2026.04.01-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-04-02": {
+"tag": "v2026.04.02-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-04-03": {
+"tag": "v2026.04.03-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-04-04": {
+"tag": "v2026.04.04-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-04-05": {
+"tag": "v2026.04.05-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-04-06": {
+"tag": "v2026.04.06-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-04-07": {
+"tag": "v2026.04.07-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-04-08": {
+"tag": "v2026.04.08-planes-readsb-prod-0",
+"size_bytes": 0,
+"via": "tag_probe"
+},
+"2026-05-19": {
+"tag": "v2026.05.19-planes-readsb-prod-0",
+"size_bytes": 3368789504
+},
+"2026-05-20": {
+"tag": "v2026.05.20-planes-readsb-prod-0",
+"size_bytes": 3491963904
+},
+"2026-05-21": {
+"tag": "v2026.05.21-planes-readsb-prod-0",
+"size_bytes": 3652217344
+},
+"2026-05-22": {
+"tag": "v2026.05.22-planes-readsb-prod-0",
+"size_bytes": 3629134336
+},
+"2026-05-23": {
+"tag": "v2026.05.23-planes-readsb-prod-0",
+"size_bytes": 3214139392
+},
+"2026-05-24": {
+"tag": "v2026.05.24-planes-readsb-prod-0",
+"size_bytes": 3067884032
+},
+"2026-05-25": {
+"tag": "v2026.05.25-planes-readsb-prod-0",
+"size_bytes": 3331941376
+},
+"2026-05-26": {
+"tag": "v2026.05.26-planes-readsb-prod-0",
+"size_bytes": 3436027392
+},
+"2026-05-27": {
+"tag": "v2026.05.27-planes-readsb-prod-0",
+"size_bytes": 3487243264
+},
+"2026-05-28": {
+"tag": "v2026.05.28-planes-readsb-prod-0",
+"size_bytes": 3716825088
+},
+"2026-05-29": {
+"tag": "v2026.05.29-planes-readsb-prod-0",
+"size_bytes": 3731684864
+},
+"2026-05-30": {
+"tag": "v2026.05.30-planes-readsb-prod-0",
+"size_bytes": 3294005760
+},
+"2026-05-31": {
+"tag": "v2026.05.31-planes-readsb-prod-0",
+"size_bytes": 3391905792
+},
+"2026-06-01": {
+"tag": "v2026.06.01-planes-readsb-prod-0",
+"size_bytes": 3501342720
+},
+"2026-06-02": {
+"tag": "v2026.06.02-planes-readsb-prod-0",
+"size_bytes": 3539113472
+},
+"2026-06-03": {
+"tag": "v2026.06.03-planes-readsb-prod-0",
+"size_bytes": 3596472320
+},
+"2026-06-04": {
+"tag": "v2026.06.04-planes-readsb-prod-0",
+"size_bytes": 3738921984
+},
+"2026-06-05": {
+"tag": "v2026.06.05-planes-readsb-prod-0",
+"size_bytes": 3714548224
+},
+"2026-06-06": {
+"tag": "v2026.06.06-planes-readsb-prod-0",
+"size_bytes": 3258386432
+},
+"2026-06-07": {
+"tag": "v2026.06.07-planes-readsb-prod-0",
+"size_bytes": 3342876160
+},
+"2026-06-08": {
+"tag": "v2026.06.08-planes-readsb-prod-0",
+"size_bytes": 3540009472
+},
+"2026-06-09": {
+"tag": "v2026.06.09-planes-readsb-prod-0",
+"size_bytes": 3535683584
+},
+"2026-06-10": {
+"tag": "v2026.06.10-planes-readsb-prod-0",
+"size_bytes": 3265522176
+},
+"2026-06-11": {
+"tag": "v2026.06.11-planes-readsb-prod-0",
+"size_bytes": 1523724288
+},
+"2026-06-12": {
+"tag": "v2026.06.12-planes-readsb-prod-0",
+"size_bytes": 3472525312
+},
+"2026-06-13": {
+"tag": "v2026.06.13-planes-readsb-prod-0",
+"size_bytes": 3514738688
+},
+"2026-06-14": {
+"tag": "v2026.06.14-planes-readsb-prod-0",
+"size_bytes": 3412793344
+},
+"2026-06-15": {
+"tag": "v2026.06.15-planes-readsb-prod-0",
+"size_bytes": 3681451008
+},
+"2026-06-16": {
+"tag": "v2026.06.16-planes-readsb-prod-0",
+"size_bytes": 3716235264
+},
+"2026-06-17": {
+"tag": "v2026.06.17-planes-readsb-prod-0",
+"size_bytes": 3672478720
+},
+"2026-06-18": {
+"tag": "v2026.06.18-planes-readsb-prod-0",
+"size_bytes": 3693973504
+},
+"2026-06-19": {
+"tag": "v2026.06.19-planes-readsb-prod-0",
+"size_bytes": 3759168000
+},
+"2026-06-20": {
+"tag": "v2026.06.20-planes-readsb-prod-0",
+"size_bytes": 3463983616
+},
+"2026-06-21": {
+"tag": "v2026.06.21-planes-readsb-prod-0",
+"size_bytes": 3599183360
+},
+"2026-06-22": {
+"tag": "v2026.06.22-planes-readsb-prod-0",
+"size_bytes": 3868345856
+},
+"2026-06-23": {
+"tag": "v2026.06.23-planes-readsb-prod-0",
+"size_bytes": 3972288512
+},
+"2026-06-24": {
+"tag": "v2026.06.24-planes-readsb-prod-0",
+"size_bytes": 4152005632
+},
+"2026-06-25": {
+"tag": "v2026.06.25-planes-readsb-prod-0",
+"size_bytes": 4174927360
+},
+"2026-06-26": {
+"tag": "v2026.06.26-planes-readsb-prod-0",
+"size_bytes": 4033110528
+},
+"2026-06-27": {
+"tag": "v2026.06.27-planes-readsb-prod-0",
+"size_bytes": 3567699968
+},
+"2026-06-28": {
+"tag": "v2026.06.28-planes-readsb-prod-0",
+"size_bytes": 3638097920
+},
+"2026-06-29": {
+"tag": "v2026.06.29-planes-readsb-prod-0",
+"size_bytes": 3888283136
+},
+"2026-06-30": {
+"tag": "v2026.06.30-planes-readsb-prod-0",
+"size_bytes": 3983005184
+},
+"2026-07-01": {
+"tag": "v2026.07.01-planes-readsb-prod-0",
+"size_bytes": 4061168640
+},
+"2026-07-02": {
+"tag": "v2026.07.02-planes-readsb-prod-0",
+"size_bytes": 4112412160
+},
+"2026-07-03": {
+"tag": "v2026.07.03-planes-readsb-prod-0",
+"size_bytes": 3901994496
+},
+"2026-07-04": {
+"tag": "v2026.07.04-planes-readsb-prod-0",
+"size_bytes": 3248390144
+},
+"2026-07-05": {
+"tag": "v2026.07.05-planes-readsb-prod-0",
+"size_bytes": 3416536064
+},
+"2026-07-06": {
+"tag": "v2026.07.06-planes-readsb-prod-0",
+"size_bytes": 3766347776
+},
+"2026-07-07": {
+"tag": "v2026.07.07-planes-readsb-prod-0",
+"size_bytes": 3895548416
+},
+"2026-07-08": {
+"tag": "v2026.07.08-planes-readsb-prod-0",
+"size_bytes": 4029958656
+},
+"2026-07-09": {
+"tag": "v2026.07.09-planes-readsb-prod-0",
+"size_bytes": 3999672832
+},
+"2026-07-10": {
+"tag": "v2026.07.10-planes-readsb-prod-0",
+"size_bytes": 4082880512
+},
+"2026-07-11": {
+"tag": "v2026.07.11-planes-readsb-prod-0",
+"size_bytes": 3634964480
+},
+"2026-07-12": {
+"tag": "v2026.07.12-planes-readsb-prod-0",
+"size_bytes": 3790707712
+},
+"2026-07-13": {
+"tag": "v2026.07.13-planes-readsb-prod-0",
+"size_bytes": 3963969024
+},
+"2026-07-14": {
+"tag": "v2026.07.14-planes-readsb-prod-0",
+"size_bytes": 3993483776
+},
+"2026-07-15": {
+"tag": "v2026.07.15-planes-readsb-prod-0",
+"size_bytes": 4111694848
+},
+"2026-07-16": {
+"tag": "v2026.07.16-planes-readsb-prod-0",
+"size_bytes": 4098224640
+},
+"2026-07-17": {
+"tag": "v2026.07.17-planes-readsb-prod-0",
+"size_bytes": 4042172416
+},
+"2026-07-18": {
+"tag": "v2026.07.18-planes-readsb-prod-0",
+"size_bytes": 3635431424
+},
+"2026-07-19": {
+"tag": "v2026.07.19-planes-readsb-prod-0",
+"size_bytes": 3688538112
+},
+"2026-07-20": {
+"tag": "v2026.07.20-planes-readsb-prod-0",
+"size_bytes": 4016839168
+},
+"2026-07-21": {
+"tag": "v2026.07.21-planes-readsb-prod-0",
+"size_bytes": 3868503040
+},
+"2026-07-22": {
+"tag": "v2026.07.22-planes-readsb-prod-0",
+"size_bytes": 4028814336
+},
+"2026-07-23": {
+"tag": "v2026.07.23-planes-readsb-prod-0",
+"size_bytes": 4279096320
+},
+"2026-07-24": {
+"tag": "v2026.07.24-planes-readsb-prod-0",
+"size_bytes": 4186181120
+},
+"2026-07-25": {
+"tag": "v2026.07.25-planes-readsb-prod-0",
+"size_bytes": 3769472000
+},
+"2026-07-26": {
+"tag": "v2026.07.26-planes-readsb-prod-0",
+"size_bytes": 3725839872
+},
+"2026-07-27": {
+"tag": "v2026.07.27-planes-readsb-prod-0",
+"size_bytes": 3856857600
+},
+"2026-07-28": {
+"tag": "v2026.07.28-planes-readsb-prod-0",
+"size_bytes": 3863119360
+},
+"2026-07-29": {
+"tag": "v2026.07.29-planes-readsb-prod-0",
+"size_bytes": 4069554176
+},
+"2026-07-30": {
+"tag": "v2026.07.30-planes-readsb-prod-0",
+"size_bytes": 4190610432
+},
+"2026-07-31": {
+"tag": "v2026.07.31-planes-readsb-prod-0",
+"size_bytes": 4182084096
+},
+"2026-08-01": {
+"tag": "v2026.08.01-planes-readsb-prod-0",
+"size_bytes": 2170172928
+},
+"2026-08-02": {
+"tag": "v2026.08.02-planes-readsb-prod-0",
+"size_bytes": 3336423936
+},
+"2026-08-03": {
+"tag": "v2026.08.03-planes-readsb-prod-0",
+"size_bytes": 3850736640
+},
+"2026-08-04": {
+"tag": "v2026.08.04-planes-readsb-prod-0",
+"size_bytes": 4046559744
+},
+"2026-08-05": {
+"tag": "v2026.08.05-planes-readsb-prod-0",
+"size_bytes": 3980952576
+},
+"2026-08-06": {
+"tag": "v2026.08.06-planes-readsb-prod-0",
+"size_bytes": 4036545024
+},
+"2026-08-07": {
+"tag": "v2026.08.07-planes-readsb-prod-0",
+"size_bytes": 4062955008
+},
+"2026-08-08": {
+"tag": "v2026.08.08-planes-readsb-prod-0",
+"size_bytes": 3742754816
+},
+"2026-08-09": {
+"tag": "v2026.08.09-planes-readsb-prod-0",
+"size_bytes": 2373171712
+},
+"2026-08-10": {
+"tag": "v2026.08.10-planes-readsb-prod-0",
+"size_bytes": 3813343744
+},
+"2026-08-11": {
+"tag": "v2026.08.11-planes-readsb-prod-0",
+"size_bytes": 3936918016
+},
+"2026-08-12": {
+"tag": "v2026.08.12-planes-readsb-prod-0",
+"size_bytes": 2932063232
+},
+"2026-08-13": {
+"tag": "v2026.08.13-planes-readsb-prod-0",
+"size_bytes": 3173018624
+},
+"2026-08-14": {
+"tag": "v2026.08.14-planes-readsb-prod-0",
+"size_bytes": 4116825600
+},
+"2026-08-15": {
+"tag": "v2026.08.15-planes-readsb-prod-0",
+"size_bytes": 3749470208
+},
+"2026-08-16": {
+"tag": "v2026.08.16-planes-readsb-prod-0",
+"size_bytes": 3660045824
+},
+"2026-08-17": {
+"tag": "v2026.08.17-planes-readsb-prod-0",
+"size_bytes": 3915326464
+},
+"2026-08-18": {
+"tag": "v2026.08.18-planes-readsb-prod-0",
+"size_bytes": 3995965952
+},
+"2026-08-19": {
+"tag": "v2026.08.19-planes-readsb-prod-0",
+"size_bytes": 3676297216
+},
+"2026-08-20": {
+"tag": "v2026.08.20-planes-readsb-prod-0",
+"size_bytes": 4072922112
+},
+"2026-08-21": {
+"tag": "v2026.08.21-planes-readsb-prod-0",
+"size_bytes": 4113453056
+},
+"2026-08-22": {
+"tag": "v2026.08.22-planes-readsb-prod-0",
+"size_bytes": 3603024896
+},
+"2026-08-23": {
+"tag": "v2026.08.23-planes-readsb-prod-0",
+"size_bytes": 3742451712
+},
+"2026-08-24": {
+"tag": "v2026.08.24-planes-readsb-prod-0",
+"size_bytes": 4005745664
+},
+"2026-08-25": {
+"tag": "v2026.08.25-planes-readsb-prod-0",
+"size_bytes": 4022100480
+},
+"2026-08-26": {
+"tag": "v2026.08.26-planes-readsb-prod-0",
+"size_bytes": 4039136256
+},
+"2026-08-27": {
+"tag": "v2026.08.27-planes-readsb-prod-0",
+"size_bytes": 4092331520
+},
+"2026-08-28": {
+"tag": "v2026.08.28-planes-readsb-prod-0",
+"size_bytes": 4149212672
+},
+"2026-08-29": {
+"tag": "v2026.08.29-planes-readsb-prod-0",
+"size_bytes": 3774896128
+},
+"2026-08-30": {
+"tag": "v2026.08.30-planes-readsb-prod-0",
+"size_bytes": 3654546432
+},
+"2026-08-31": {
+"tag": "v2026.08.31-planes-readsb-prod-0",
+"size_bytes": 3845704192
+},
+"2026-09-01": {
+"tag": "v2026.09.01-planes-readsb-prod-0",
+"size_bytes": 3871852032
+},
+"2026-09-02": {
+"tag": "v2026.09.02-planes-readsb-prod-0",
+"size_bytes": 3907969536
+},
+"2026-09-03": {
+"tag": "v2026.09.03-planes-readsb-prod-0",
+"size_bytes": 4019466240
+},
+"2026-09-04": {
+"tag": "v2026.09.04-planes-readsb-prod-0",
+"size_bytes": 4105312256
+},
+"2026-09-05": {
+"tag": "v2026.09.05-planes-readsb-prod-0",
+"size_bytes": 3671106560
+},
+"2026-09-06": {
+"tag": "v2026.09.06-planes-readsb-prod-0",
+"size_bytes": 3511347200
+},
+"2026-09-07": {
+"tag": "v2026.09.07-planes-readsb-prod-0",
+"size_bytes": 3858968576
+},
+"2026-09-08": {
+"tag": "v2026.09.08-planes-readsb-prod-0",
+"size_bytes": 3874165248
+},
+"2026-09-09": {
+"tag": "v2026.09.09-planes-readsb-prod-0",
+"size_bytes": 3999129600
+},
+"2026-09-10": {
+"tag": "v2026.09.10-planes-readsb-prod-0",
+"size_bytes": 4125689856
+},
+"2026-09-11": {
+"tag": "v2026.09.11-planes-readsb-prod-0",
+"size_bytes": 4203701760
+},
+"2026-09-12": {
+"tag": "v2026.09.12-planes-readsb-prod-0",
+"size_bytes": 3676321280
+},
+"2026-09-13": {
+"tag": "v2026.09.13-planes-readsb-prod-0",
+"size_bytes": 3602902528
+},
+"2026-09-14": {
+"tag": "v2026.09.14-planes-readsb-prod-0",
+"size_bytes": 3988559360
+},
+"2026-09-15": {
+"tag": "v2026.09.15-planes-readsb-prod-0",
+"size_bytes": 4014355968
+},
+"2026-09-16": {
+"tag": "v2026.09.16-planes-readsb-prod-0",
+"size_bytes": 4023462912
+},
+"2026-09-17": {
+"tag": "v2026.09.17-planes-readsb-prod-0",
+"size_bytes": 4055211520
+},
+"2026-09-18": {
+"tag": "v2026.09.18-planes-readsb-prod-0",
+"size_bytes": 4182962176
+},
+"2026-09-19": {
+"tag": "v2026.09.19-planes-readsb-prod-0",
+"size_bytes": 3592569856
+},
+"2026-09-20": {
+"tag": "v2026.09.20-planes-readsb-prod-0",
+"size_bytes": 3574102016
+},
+"2026-09-21": {
+"tag": "v2026.09.21-planes-readsb-prod-0",
+"size_bytes": 3751099392
+},
+"2026-09-22": {
+"tag": "v2026.09.22-planes-readsb-prod-0",
+"size_bytes": 3841208832
+},
+"2026-09-23": {
+"tag": "v2026.09.23-planes-readsb-prod-0",
+"size_bytes": 3941479424
+},
+"2026-09-24": {
+"tag": "v2026.09.24-planes-readsb-prod-0",
+"size_bytes": 4064798720
+},
+"2026-09-25": {
+"tag": "v2026.09.25-planes-readsb-prod-0",
+"size_bytes": 3793626624
+},
+"2026-09-26": {
+"tag": "v2026.09.26-planes-readsb-prod-0",
+"size_bytes": 3731572224
+},
+"2026-09-27": {
+"tag": "v2026.09.27-planes-readsb-prod-0",
+"size_bytes": 3671454208
+},
+"2026-09-28": {
+"tag": "v2026.09.28-planes-readsb-prod-0",
+"size_bytes": 3913133568
+},
+"2026-09-29": {
+"tag": "v2026.09.29-planes-readsb-prod-0",
+"size_bytes": 3952184832
+},
+"2026-09-30": {
+"tag": "v2026.09.30-planes-readsb-prod-0",
+"size_bytes": 3978338304
+},
+"2026-10-01": {
+"tag": "v2026.10.01-planes-readsb-prod-0",
+"size_bytes": 3961814016
+},
+"2026-10-02": {
+"tag": "v2026.10.02-planes-readsb-prod-0",
+"size_bytes": 3996716544
+},
+"2026-10-03": {
+"tag": "v2026.10.03-planes-readsb-prod-0",
+"size_bytes": 3625632256
+},
+"2026-10-04": {
+"tag": "v2026.10.04-planes-readsb-prod-0",
+"size_bytes": 3624026112
+},
+"2026-10-05": {
+"tag": "v2026.10.05-planes-readsb-prod-0",
+"size_bytes": 3905034240
+},
+"2026-10-06": {
+"tag": "v2026.10.06-planes-readsb-prod-0",
+"size_bytes": 4000298496
+},
+"2026-10-07": {
+"tag": "v2026.10.07-planes-readsb-prod-0",
+"size_bytes": 4076847616
+},
+"2026-10-08": {
+"tag": "v2026.10.08-planes-readsb-prod-0",
+"size_bytes": 4190445056
+},
+"2026-10-09": {
+"tag": "v2026.10.09-planes-readsb-prod-0",
+"size_bytes": 4146533376
+},
+"2026-10-10": {
+"tag": "v2026.10.10-planes-readsb-prod-0",
+"size_bytes": 3550429696
+},
+"2026-10-11": {
+"tag": "v2026.10.11-planes-readsb-prod-0",
+"size_bytes": 3392164864
+},
+"2026-10-12": {
+"tag": "v2026.10.12-planes-readsb-prod-0",
+"size_bytes": 3764759040
+},
+"2026-10-13": {
+"tag": "v2026.10.13-planes-readsb-prod-0",
+"size_bytes": 3836759040
+},
+"2026-10-14": {
+"tag": "v2026.10.14-planes-readsb-prod-0",
+"size_bytes": 3947779072
+},
+"2026-10-15": {
+"tag": "v2026.10.15-planes-readsb-prod-0",
+"size_bytes": 4040928256
+},
+"2026-10-16": {
+"tag": "v2026.10.16-planes-readsb-prod-0",
+"size_bytes": 3825404416
+},
+"2026-10-17": {
+"tag": "v2026.10.17-planes-readsb-prod-0",
+"size_bytes": 3554607104
+},
+"2026-10-18": {
+"tag": "v2026.10.18-planes-readsb-prod-0",
+"size_bytes": 3701467136
+},
+"2026-10-19": {
+"tag": "v2026.10.19-planes-readsb-prod-0",
+"size_bytes": 4004710912
+},
+"2026-10-20": {
+"tag": "v2026.10.20-planes-readsb-prod-0",
+"size_bytes": 4021636096
+},
+"2026-10-21": {
+"tag": "v2026.10.21-planes-readsb-prod-0",
+"size_bytes": 3977106944
+},
+"2026-10-22": {
+"tag": "v2026.10.22-planes-readsb-prod-0",
+"size_bytes": 4061022208
+},
+"2026-10-23": {
+"tag": "v2026.10.23-planes-readsb-prod-0",
+"size_bytes": 4095207936
+},
+"2026-10-24": {
+"tag": "v2026.10.24-planes-readsb-prod-0",
+"size_bytes": 3684580864
+},
+"2026-10-25": {
+"tag": "v2026.10.25-planes-readsb-prod-0",
+"size_bytes": 3550443520
+},
+"2026-10-26": {
+"tag": "v2026.10.26-planes-readsb-prod-0",
+"size_bytes": 3776526336
+},
+"2026-10-27": {
+"tag": "v2026.10.27-planes-readsb-prod-0",
+"size_bytes": 3819541504
+},
+"2026-10-28": {
+"tag": "v2026.10.28-planes-readsb-prod-0",
+"size_bytes": 3863223808
+},
+"2026-10-29": {
+"tag": "v2026.10.29-planes-readsb-prod-0",
+"size_bytes": 3964860928
+},
+"2026-10-30": {
+"tag": "v2026.10.30-planes-readsb-prod-0",
+"size_bytes": 3813262336
+},
+"2026-10-31": {
+"tag": "v2026.10.31-planes-readsb-prod-0",
+"size_bytes": 3291264512
+},
+"2026-11-01": {
+"tag": "v2026.11.01-planes-readsb-prod-0",
+"size_bytes": 3118588416
+},
+"2026-11-02": {
+"tag": "v2026.11.02-planes-readsb-prod-0",
+"size_bytes": 3501931008
+},
+"2026-11-03": {
+"tag": "v2026.11.03-planes-readsb-prod-0",
+"size_bytes": 3531563008
+},
+"2026-11-04": {
+"tag": "v2026.11.04-planes-readsb-prod-0",
+"size_bytes": 3618676224
+},
+"2026-11-05": {
+"tag": "v2026.11.05-planes-readsb-prod-0",
+"size_bytes": 3803473920
+},
+"2026-11-06": {
+"tag": "v2026.11.06-planes-readsb-prod-0",
+"size_bytes": 3824818688
+},
+"2026-11-07": {
+"tag": "v2026.11.07-planes-readsb-prod-0",
+"size_bytes": 3404765184
+},
+"2026-11-08": {
+"tag": "v2026.11.08-planes-readsb-prod-0",
+"size_bytes": 3459915264
+},
+"2026-11-09": {
+"tag": "v2026.11.09-planes-readsb-prod-0",
+"size_bytes": 3723313664
+},
+"2026-11-10": {
+"tag": "v2026.11.10-planes-readsb-prod-0",
+"size_bytes": 3689415168
+},
+"2026-11-11": {
+"tag": "v2026.11.11-planes-readsb-prod-0",
+"size_bytes": 3638810624
+},
+"2026-11-12": {
+"tag": "v2026.11.12-planes-readsb-prod-0",
+"size_bytes": 3753615872
+},
+"2026-11-13": {
+"tag": "v2026.11.13-planes-readsb-prod-0",
+"size_bytes": 3527801344
+},
+"2026-11-14": {
+"tag": "v2026.11.14-planes-readsb-prod-0",
+"size_bytes": 2948235776
+},
+"2026-11-15": {
+"tag": "v2026.11.15-planes-readsb-prod-0",
+"size_bytes": 3272031744
+},
+"2026-11-16": {
+"tag": "v2026.11.16-planes-readsb-prod-0",
+"size_bytes": 3635199488
+},
+"2026-11-17": {
+"tag": "v2026.11.17-planes-readsb-prod-0",
+"size_bytes": 3530009088
+},
+"2026-11-18": {
+"tag": "v2026.11.18-planes-readsb-prod-0",
+"size_bytes": 3570406912
+},
+"2026-11-19": {
+"tag": "v2026.11.19-planes-readsb-prod-0",
+"size_bytes": 3631903232
+},
+"2026-11-20": {
+"tag": "v2026.11.20-planes-readsb-prod-0",
+"size_bytes": 3791391744
+},
+"2026-11-21": {
+"tag": "v2026.11.21-planes-readsb-prod-0",
+"size_bytes": 3385336320
+},
+"2026-11-22": {
+"tag": "v2026.11.22-planes-readsb-prod-0",
+"size_bytes": 3281858048
+},
+"2026-11-23": {
+"tag": "v2026.11.23-planes-readsb-prod-0",
+"size_bytes": 3568197120
+},
+"2026-11-24": {
+"tag": "v2026.11.24-planes-readsb-prod-0",
+"size_bytes": 3622845440
+},
+"2026-11-25": {
+"tag": "v2026.11.25-planes-readsb-prod-0",
+"size_bytes": 3520488448
+},
+"2026-11-26": {
+"tag": "v2026.11.26-planes-readsb-prod-0",
+"size_bytes": 2790391296
+},
+"2026-11-27": {
+"tag": "v2026.11.27-planes-readsb-prod-0",
+"size_bytes": 2981578240
+},
+"2026-11-28": {
+"tag": "v2026.11.28-planes-readsb-prod-0",
+"size_bytes": 3250453504
+},
+"2026-11-29": {
+"tag": "v2026.11.29-planes-readsb-prod-0",
+"size_bytes": 3412696576
+},
+"2026-11-30": {
+"tag": "v2026.11.30-planes-readsb-prod-0",
+"size_bytes": 3476247552
+},
+"2026-12-01": {
+"tag": "v2026.12.01-planes-readsb-prod-0",
+"size_bytes": 3519665152
+},
+"2026-12-02": {
+"tag": "v2026.12.02-planes-readsb-prod-0",
+"size_bytes": 3571304448
+},
+"2026-12-03": {
+"tag": "v2026.12.03-planes-readsb-prod-0",
+"size_bytes": 3537341952
+},
+"2026-12-04": {
+"tag": "v2026.12.04-planes-readsb-prod-0",
+"size_bytes": 3495321088
+},
+"2026-12-05": {
+"tag": "v2026.12.05-planes-readsb-prod-0",
+"size_bytes": 3046203392
+},
+"2026-12-06": {
+"tag": "v2026.12.06-planes-readsb-prod-0",
+"size_bytes": 3095982592
+}
+}

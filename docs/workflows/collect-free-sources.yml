@@ -1,0 +1,92 @@
+# Free-source collectors (explanatory signals, weight 0). Runs on GitHub-hosted runners (no Iran IP blocks).
+# Every step is graceful: a missing secret makes that collector log "skipped: no credentials" and continue.
+# Does not touch any existing workflow.
+name: collect-free-sources
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-free-sources
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUNBUFFERED: "1"
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      FAA_NOTAM_CLIENT_ID: ${{ secrets.FAA_NOTAM_CLIENT_ID }}
+      FAA_NOTAM_CLIENT_SECRET: ${{ secrets.FAA_NOTAM_CLIENT_SECRET }}
+      OPENSKY_USER: ${{ secrets.OPENSKY_USER }}
+      OPENSKY_PASS: ${{ secrets.OPENSKY_PASS }}
+      OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
+      OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
+      ACLED_KEY: ${{ secrets.ACLED_KEY }}
+      ACLED_EMAIL: ${{ secrets.ACLED_EMAIL }}
+      GOOGLE_TRENDS_ENABLED: ${{ vars.GOOGLE_TRENDS_ENABLED || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          if [ "${GOOGLE_TRENDS_ENABLED}" = "true" ]; then pip install pytrends || true; fi
+
+      - name: Restore raw-response cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache/free_sources
+          key: free-sources-cache-${{ github.run_id }}
+          restore-keys: free-sources-cache-
+
+      - name: Registry guard (eval-only data must never be a signal)
+        run: python -c "import json; from free_sources.eval_only import assert_not_in_signal_pipeline as a; a(json.load(open('config.json')))"
+
+      - name: Internet (IODA, Cloudflare Radar)
+        continue-on-error: true
+        run: python scripts/collect_free_sources.py --group internet
+
+      - name: Maritime (NGA NAVAREA IX, MARAD)
+        continue-on-error: true
+        run: python scripts/collect_free_sources.py --group maritime
+
+      - name: Aviation (FAA NOTAM, OpenSky)
+        continue-on-error: true
+        run: python scripts/collect_free_sources.py --group aviation
+
+      - name: Diplomatic (travel advisories, official statements)
+        continue-on-error: true
+        run: python scripts/collect_free_sources.py --group diplomatic
+
+      - name: Market (Yahoo, Tehran open-market rates)
+        continue-on-error: true
+        run: python scripts/collect_free_sources.py --group market
+
+      - name: Media (Telegram previews, Google Trends opt-in)
+        continue-on-error: true
+        run: python scripts/collect_free_sources.py --group media
+
+      - name: Eval-only (ACLED, Polymarket) -> data/acled, data/polymarket
+        continue-on-error: true
+        run: python scripts/collect_free_sources.py --eval-only
+
+      - name: US military airlift (poll + daily sub-signals)
+        continue-on-error: true
+        run: |
+          python adsb_airlift.py --poll --loop 3 --interval 120
+          python adsb_airlift.py --summarize
+
+      - name: Commit data
+        run: bash scripts/ci_commit.sh "free sources update"

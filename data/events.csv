@@ -5,3 +5,4 @@
 # هر رویداد ۱۴ روز اثر می‌ماند (window در config.json). برای مقایسه با دو جنگ قبلی، رویدادهای آن روزها را هم از خبرها پر کن
 # و بعد history را برای civil_events در config.json روی true بگذار؛ تا آن موقع روی false بماند.
 date,category,level,note
+2025-03-15,exercise,0,Juniper Oak 25 US-Israel bilateral exercise (context only; level 0 by convention) source:centcom.mil

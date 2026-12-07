@@ -1,0 +1,8 @@
+New-source report: ovx_level (group market, has_history=True)
+============================================================
+             days: 1823
+         coverage: 0.687
+      missingness: 0.313
+ false_alarm_rate: 0.151
+         lead_lag: جنگ دوازده‌روزه: 2025-04-14 (gap 60); جنگ چهل‌روزه: 2026-01-08 (gap 51)
+Descriptive only. Weight stays 0 (explanatory); do not tune weights on these numbers.

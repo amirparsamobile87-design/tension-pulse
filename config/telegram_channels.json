@@ -1,0 +1,13 @@
+{
+  "_note": "Public Telegram channels read via the public web preview https://t.me/s/<channel> (no login, no API key). Channel list and keywords are editable without code changes. Verified reachable 2026-12-08. Signal = number of posts on the previous UTC day containing any keyword of that language (each post counted once). Explanatory only: media volume is narrative, not behavior.",
+  "max_pages_per_channel": 15,
+  "pause_seconds": 2.0,
+  "channels": {
+    "fa": ["bbcpersian", "iranintltv", "radiofarda", "manototv"],
+    "he": ["kann_news", "idf_telegram", "amitsegal"]
+  },
+  "keywords": {
+    "fa": ["حمله", "موشک", "پهپاد", "انفجار", "پدافند", "جنگ", "اسرائیل", "سپاه", "حریم هوایی", "تخلیه"],
+    "he": ["איראן", "טיל", "טילים", "כטב\"ם", "יירוט", "אזעקה", "פיקוד העורף", "תקיפה", "מרחב אווירי", "מלחמה"]
+  }
+}
