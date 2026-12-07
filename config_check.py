@@ -13,7 +13,7 @@ KNOWN_STREAM_KEYS = {
     "symbol", "vs_symbol", "transform", "article", "project", "smooth", "mode",
     "query", "timespan", "use_startdatetime", "country", "datasource", "path",
     "min_scale", "window", "bbox", "days", "key_env", "baseline",
-    "market_id", "api_url", "_spread_precomputed", "notes", "description",
+    "market_id", "api_url", "_spread_precomputed", "notes", "description", "calendar", "weekmask", "role",
 }
 AUTO_LOGGER_CSVS = {
     "data/adsb_logistics.csv", "data/adsb_combat.csv", "data/adsb_tanker_orbit.csv",

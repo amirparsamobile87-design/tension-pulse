@@ -454,7 +454,9 @@
   ],
   "health": {
     "stale_days": 3,
-    "min_coverage": 0.5
+    "min_coverage": 0.5,
+    "weekmask": "Mon Tue Wed Thu Fri",
+    "market_holidays": []
   },
   "cache": {
     "enabled": true,
@@ -483,5 +485,39 @@
     "horizon_days": 3,
     "conflict_calm_days": 14,
     "definition": "فقط تبادل مستقیم آتش تأییدشده؛ هشدار در روز t فقط با رویداد در [t+1, t+3] اصابت است"
+  },
+  "missing_data": {
+    "failed_source_policy": "keep_in_denominator",
+    "notes": "keep_in_denominator: منبع ناموفق در مخرج امتیاز و پوشش می‌ماند (مثل روز گمشده). legacy_drop: رفتار v13 برای امتیاز (پوشش در هر حال منبع ناموفق را در مخرج نگه می‌دارد)."
+  },
+  "snapshots": {
+    "enabled": true,
+    "store_content": true,
+    "dir": "snapshots"
+  },
+  "lifecycle": {},
+  "narrative_gap": {
+    "enabled": true,
+    "narrative_groups": [
+      "media",
+      "attention"
+    ],
+    "behavioral_groups": null
+  },
+  "evidence": {
+    "similarity": 0.6,
+    "max_day_gap": 1,
+    "min_tokens": 3,
+    "provider_dependencies": {}
+  },
+  "interpretation": {
+    "group_share": 0.6,
+    "source_share": 0.5
+  },
+  "review": {
+    "reviews_file": "data/reviews.csv",
+    "notes_file": "data/analyst_notes.csv",
+    "dossier_dir": "dossiers",
+    "public_dossier_dir": "dossiers_public"
   }
 }

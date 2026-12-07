@@ -6,12 +6,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import alerts
 import collectors
 import config_check
+import decompose
+import dossier
+import evidence
 import features
+import interpretation
+import lifecycle
+import narrative_gap
 import provenance
 import scoring
+import snapshots
 import target
+import timeutil
 
 BASE = Path(__file__).parent
 
@@ -33,11 +42,87 @@ def _event_start(ev):
     return pd.Timestamp(ev.get("start") or ev.get("date")).normalize()
 
 
-def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=None):
+MISSING_POLICIES = ("keep_in_denominator", "legacy_drop")
+STATE_LABELS = {
+    "ok": "سالم", "fetch_error": "خطای دریافت", "stale": "کهنه", "insufficient_history": "سابقه‌ی ناکافی",
+    "incomplete_day": "روز ناقص (امروز هنوز تمام نشده)",
+}
+
+
+def active_sources(cfg):
+    """فهرست کامل منابع فعال (با وزن، گروه، سابقه و تقویم) پیش از هر دریافت داده."""
+    out = []
+    for st in cfg["streams"]:
+        if not st.get("enabled", True):
+            continue
+        out.append({"name": st["name"], "group": st.get("group", st["name"]),
+                    "weight": float(st.get("weight", 1.0)), "history": bool(st.get("history", True)),
+                    "calendar": timeutil.stream_calendar(st)})
+    return out
+
+
+def missing_data_policy(cfg):
+    pol = str((cfg.get("missing_data") or {}).get("failed_source_policy", "keep_in_denominator"))
+    if pol not in MISSING_POLICIES:
+        raise ValueError(f"missing_data.failed_source_policy باید یکی از {MISSING_POLICIES} باشد")
+    return pol
+
+
+class SnapshotRecorder:
+    """ثبت داده‌ی ورودی هر منبع با هش محتوا و زمان دریافت (UTC)؛ داده‌ی یکسان دوباره ذخیره نمی‌شود."""
+
+    def __init__(self, cfg, snapshot_dir, enabled=True):
+        st = snapshots.settings(cfg)
+        self.enabled = bool(enabled and snapshot_dir is not None and st.get("enabled", True))
+        self.store_content = bool(st.get("store_content", True))
+        self.store = snapshots.SnapshotStore(snapshot_dir) if self.enabled else None
+        self.inputs = {}
+
+    def ok(self, stream, s, fetched_utc):
+        e = {"status": "ok", "fetched_utc": timeutil.iso_utc(fetched_utc),
+             "spread_precomputed": bool(stream.get("_spread_precomputed"))}
+        if self.enabled:
+            e.update(self.store.put_series(s, store_content=self.store_content))
+        else:
+            e["content_hash"] = snapshots.content_hash(s)
+        self.inputs[stream["name"]] = e
+
+    def error(self, stream, exc, fetched_utc):
+        self.inputs[stream["name"]] = {"status": "fetch_error", "error": str(exc)[:300],
+                                       "fetched_utc": timeutil.iso_utc(fetched_utc)}
+
+
+def _num(x):
+    try:
+        x = float(x)
+    except (TypeError, ValueError):
+        return None
+    return None if np.isnan(x) else x
+
+
+def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=None,
+        snapshot_dir=None, record=True, mode=None, data_dir=None, notify_cfg=None, prev_summary=None):
+    """اجرای کامل. پارامترهای v14:
+    snapshot_dir : محل ذخیره‌ی داده‌ی ورودی (پیش‌فرض: فقط در اجرای واقعی، config.snapshots.dir)
+    record       : False برای بازپخش (هیچ snapshot جدیدی ثبت نمی‌شود)
+    mode         : برچسب حالت داده (REAL_DATA / SYNTHETIC_TEST / REPLAY)؛ پیش‌فرض از روی fetcher
+    data_dir     : پوشه‌ی داده‌های انسانی (events/target/reviews/notes)؛ پیش‌فرض data/
+    """
+    run_started_utc = timeutil.utc_now()
     today = pd.Timestamp(today).normalize() if today is not None else pd.Timestamp.today().normalize()
     out = Path(outdir) if outdir else BASE / "output"
     out.mkdir(exist_ok=True)
     logs_path = Path(logdir) if logdir else BASE / "logs"
+    data_path = Path(data_dir) if data_dir else BASE / "data"
+    real = fetcher is collectors.fetch_stream
+    if snapshot_dir is None and real:
+        snapshot_dir = snapshots.settings(cfg)["dir"]
+    prev_summary_path = out / "summary.json"
+    if prev_summary is None and prev_summary_path.exists():
+        try:
+            prev_summary = json.loads(prev_summary_path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            prev_summary = None
 
     cfg_warnings = config_check.assert_valid_config(
         cfg,
@@ -69,18 +154,35 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
     zs, z_peace, raws, weights, has_hist, groups, warnings = {}, {}, {}, {}, {}, {}, list(cfg_warnings)
     health_rows = []
 
+    # v14 (§1): full list of active sources BEFORE fetching. A failed source keeps its weight in
+    # every denominator (coverage and, by default, the composite) — cutting a source can never improve coverage.
+    active = active_sources(cfg)
+    for a in active:
+        weights[a["name"]], has_hist[a["name"]], groups[a["name"]] = a["weight"], a["history"], a["group"]
+    active_names = [a["name"] for a in active]
+    md_policy = missing_data_policy(cfg)
+    weekmask = str(health_cfg.get("weekmask", timeutil.DEFAULT_WEEKMASK))
+    holidays = list(health_cfg.get("market_holidays") or [])
+    min_hist_obs = int(cfg["min_baseline_days"])
+    recorder = SnapshotRecorder(cfg, snapshot_dir, enabled=record)
+
     for st in cfg["streams"]:
         if not st.get("enabled", True):
             continue
         st_run = dict(st)
         is_hist = bool(st_run.get("history", True))
         grp = st_run.get("group", st_run["name"])
+        cal = timeutil.stream_calendar(st_run)
+        wm = str(st_run.get("weekmask", weekmask))
+        fetched_utc = timeutil.utc_now()
         try:
             s = collectors.fetch_with_cache(
                 st_run, start, today, fetcher=fetcher, cache_dir=cache_dir, refresh_days=refresh_days
             )
             s = s.copy()
             s.index = pd.DatetimeIndex(s.index).normalize()
+            s = s[~s.index.duplicated(keep="last")].sort_index()
+            recorder.ok(st_run, s, fetched_utc)
             s.to_csv(out / f"raw_{st_run['name']}.csv", header=["value"], index_label="date")
             zs[st_run["name"]] = features.directed_z(s, st_run, cfg["baseline_days"], cfg["min_baseline_days"])
             z_peace[st_run["name"]] = scoring.peacetime_directed_z(
@@ -91,15 +193,13 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
                 aftermath_days=int(bt_cfg.get("control_aftermath_days", 14)),
             )
             raws[st_run["name"]] = (s, st_run)
-            weights[st_run["name"]] = st_run.get("weight", 1.0)
-            has_hist[st_run["name"]] = is_hist
-            groups[st_run["name"]] = grp
 
             valid_s = s.dropna()
             n_obs = int(len(valid_s))
             last_dt = valid_s.index.max() if n_obs > 0 else None
             stale_days = int((today - last_dt).days) if last_dt is not None else None
-            is_stale = bool(stale_days is not None and stale_days > stale_limit)
+            stale_u = timeutil.stale_units(last_dt, today, cal, wm, holidays)
+            is_stale = bool(stale_u is not None and stale_u > stale_limit)
             if is_stale:
                 warnings.append(
                     f"⚠️ منبع {st_run['name']} کهنه است (آخرین داده: {last_dt:%Y-%m-%d}، {stale_days} روز تأخیر)"
@@ -109,6 +209,17 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
                     f"منبع دارای سابقه‌ی {st_run['name']} داده‌ی دوره‌ی extra_events را ندارد "
                     f"(شروع داده: {valid_s.index.min():%Y-%m-%d})."
                 )
+            obs = timeutil.observation_stats(s, today - pd.Timedelta(days=int(cfg["baseline_days"]) - 1), today,
+                                             cal, wm, holidays)
+            last_complete = bool(last_dt is not None and last_dt < today)
+            if n_obs < min_hist_obs:
+                state = "insufficient_history"
+            elif is_stale:
+                state = "stale"
+            elif not last_complete:
+                state = "incomplete_day"
+            else:
+                state = "ok"
             health_rows.append({
                 "name": st_run["name"],
                 "group": grp,
@@ -119,8 +230,15 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
                 "n_obs": n_obs,
                 "stale": is_stale,
                 "reason": "",
+                "state": state,
+                "calendar": cal,
+                "stale_units": stale_u,
+                "last_day_complete": last_complete,
+                "baseline_window": obs,
+                "fetched_utc": timeutil.iso_utc(fetched_utc),
             })
         except Exception as e:  # noqa: BLE001
+            recorder.error(st_run, e, fetched_utc)
             warnings.append(f"منبع {st_run['name']} رد شد: {e}")
             health_rows.append({
                 "name": st_run["name"],
@@ -132,6 +250,12 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
                 "n_obs": 0,
                 "stale": False,
                 "reason": str(e),
+                "state": "fetch_error",
+                "calendar": cal,
+                "stale_units": None,
+                "last_day_complete": False,
+                "baseline_window": None,
+                "fetched_utc": timeutil.iso_utc(fetched_utc),
             })
 
     adsb_q = logs_path / "adsb_quality.csv"
@@ -152,9 +276,14 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
 
     Z = pd.DataFrame(zs).sort_index()
     Zp = pd.DataFrame(z_peace).reindex(Z.index)
+    if md_policy == "keep_in_denominator":
+        # failed sources become all-NaN columns: same treatment as a missing day of a working source
+        Z, Zp = Z.reindex(columns=active_names), Zp.reindex(columns=active_names)
     hist_cols = [c for c in Z.columns if has_hist[c]]
-    if not hist_cols:
-        raise RuntimeError("هیچ منبع دارای سابقه‌ای در دسترس نیست؛ مقایسه با جنگ‌های قبلی ممکن نیست.")
+    hist_fetched = [c for c in hist_cols if c in zs]
+    hist_available = bool(hist_fetched)
+    if not hist_available:
+        warnings.append("هیچ منبع دارای سابقه‌ای داده نداد؛ فقط بخش مقایسه‌ی تاریخی غیرفعال شد.")
 
     comp_hist = scoring.composite(Z[hist_cols], weights)
     comp_all = scoring.composite(Z, weights)
@@ -178,7 +307,9 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
     for g in G_all.columns:
         table[f"grp_{g}"] = G_all[g]
 
-    cov_all, cov_hist = scoring.coverage(Z, weights), scoring.coverage(Z[hist_cols], weights)
+    hist_active = [n for n in active_names if has_hist[n]]
+    cov_all = scoring.coverage(Z, weights, active=active_names)
+    cov_hist = scoring.coverage(Z, weights, active=hist_active) if hist_active else pd.Series(np.nan, index=Z.index)
     table["coverage_hist"], table["coverage_all"] = cov_hist, cov_all
     pc = cfg.get("percentile", {})
     pw, pm = int(pc.get("window", 365)), int(pc.get("min_obs", 90))
@@ -197,31 +328,35 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
     table["score_group_mean_cal"] = scoring.to_score(c_gmean, gm_c, gm_s)
     table["score_group_topk_cal"] = scoring.to_score(c_gtop, gt_c, gt_s)
 
-    Zl = pd.DataFrame({c: features.directed_z(raws[c][0], raws[c][1], long_days, min_long) for c in hist_cols})
-    Zl = Zl.reindex(Z.index)
+    Zl = pd.DataFrame({c: features.directed_z(raws[c][0], raws[c][1], long_days, min_long) for c in hist_fetched})
+    Zl = Zl.reindex(index=Z.index, columns=hist_cols if md_policy == "keep_in_denominator" else hist_fetched)
     comp_hist_long = scoring.composite(Zl, weights)
     table["composite_hist_long"] = comp_hist_long
     table["accel_3d"] = comp_hist - comp_hist.shift(3)
+    table["day_complete"] = timeutil.day_complete_flags(table.index, today).values
     table.to_csv(out / "scores.csv", index_label="date")
 
+    if comp_all.notna().sum() == 0:
+        raise RuntimeError("هیچ روزی امتیاز ترکیبی ندارد (پوشش صفر). وضعیت: نامشخص.")
     last_day = comp_all.dropna().index[-1]
-    last_hist_day = comp_hist.dropna().index[-1]
+    last_hist_day = comp_hist.dropna().index[-1] if comp_hist.notna().any() else last_day
 
+    # v14 (§6): a reference day requires sufficient coverage; without it there is NO reference day
     cov_valid = cov_all.dropna()
     cov_ok = cov_valid[cov_valid >= min_cov]
-    reference_day = cov_ok.index[-1] if len(cov_ok) else last_day
+    reference_day = cov_ok.index[-1] if len(cov_ok) else None
 
-    today_hist = float(comp_hist[last_hist_day])
+    today_hist = float(comp_hist[last_hist_day]) if hist_available else np.nan
     score_hist = float(table.loc[last_hist_day, "score_hist"])
     score_all = float(table.loc[last_day, "score_all"])
-    score_ref = float(table.loc[reference_day, "score_all"])
-    cov_ref = float(cov_all[reference_day])
+    score_ref = float(table.loc[reference_day, "score_all"]) if reference_day is not None else None
+    cov_ref = float(cov_all[reference_day]) if reference_day is not None else None
     score_peace_last = table.loc[last_day, "score_peacetime"]
     episodes = scoring.episode_table(comp_hist, cfg["episodes"], cfg["lead_days"])
 
     low_thr = float(cfg.get("coverage", {}).get("low_threshold", 0.6))
-    cov_all_last, cov_hist_last = float(cov_all[last_day]), float(cov_hist[last_hist_day])
-    low_all, low_hist = cov_all_last < low_thr, cov_hist_last < low_thr
+    cov_all_last, cov_hist_last = float(cov_all[last_day]), float(cov_hist.get(last_hist_day, np.nan))
+    low_all, low_hist = cov_all_last < low_thr, bool(not cov_hist_last >= low_thr)
     pct_all_last, pct_hist_last = table.loc[last_day, "pct_all"], table.loc[last_hist_day, "pct_hist"]
     rb = cfg.get("robustness", {})
     band = scoring.robustness_band(
@@ -238,11 +373,128 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
                       "فقط نسبت به سال بالا" if b else "پایین نسبت به هر دو خط پایه")
     accel_now = table.loc[last_hist_day, "accel_3d"]
     prov = provenance.provenance(cfg)
-    data_mode = "REAL_DATA" if fetcher is collectors.fetch_stream else "SYNTHETIC_TEST"
+    data_mode = mode or ("REAL_DATA" if real else "SYNTHETIC_TEST")
     tcfg = cfg.get("target") or {}
-    conflict = target.active_conflict(
-        target.load_dates(BASE / tcfg.get("file", target.DEFAULT_PATH)), today,
-        int(tcfg.get("conflict_calm_days", 14)))
+    target_file = (data_path / Path(tcfg.get("file", target.DEFAULT_PATH)).name) if data_dir else \
+        BASE / tcfg.get("file", target.DEFAULT_PATH)
+    target_dates = target.load_dates(target_file)
+    conflict = target.active_conflict(target_dates, today, int(tcfg.get("conflict_calm_days", 14)))
+
+    # ---------------- v14 explanatory analytics (official score unchanged) ----------------
+    data_lag = int((today - last_day).days)
+    if cov_all_last < min_cov or data_lag > stale_limit:
+        score_status = "unknown"
+    elif low_all:
+        score_status = "low_confidence"
+    else:
+        score_status = "ok"
+    status = {
+        "state": score_status,
+        "label": {"unknown": "نامشخص — پوشش/تازگی ناکافی (به معنای آرامش نیست)",
+                  "low_confidence": "کم‌اعتماد", "ok": "قابل‌استفاده"}[score_status],
+        "coverage_last_day": _num(cov_all_last), "min_coverage": min_cov,
+        "data_lag_days": data_lag, "last_day_complete": bool(last_day < today),
+        "failed_sources": [h["name"] for h in health_rows if h["state"] == "fetch_error"],
+        "stale_sources": [h["name"] for h in health_rows if h["state"] == "stale"],
+        "insufficient_history": [h["name"] for h in health_rows if h["state"] == "insufficient_history"],
+        "historical_section": "enabled" if hist_available else "disabled",
+        "missing_data_policy": md_policy,
+    }
+    contrib = scoring.contributions(Z, weights, last_day)
+    contrib_sum = sum(v for v in contrib["contrib"].values() if v is not None)
+    streams_by_name = {st["name"]: st for st in cfg["streams"]}
+    ngap = narrative_gap.narrative_gap(Z, weights, groups, last_day, cfg, streams_by_name, active_names)
+
+    lc_st = lifecycle.settings(cfg, notify_cfg)
+    lc_rows = lifecycle.run_lifecycle(table["score_all"], table["breadth_all"], cov_all, lc_st)
+    lc_last = lc_rows[-1] if lc_rows else None
+    lc_prev = lc_rows[-2] if len(lc_rows) > 1 else None
+    lc_eps = lifecycle.episodes_from_rows(lc_rows)
+
+    horizon = int(tcfg.get("horizon_days", 3))
+    issued_dates = alerts.issued_alert_dates(logs_path / "alerts_ledger.csv")
+    recon_dates = alerts.reconstruct_alerts(table["score_all"], lc_st["enter"], lc_st["exit"])
+    eval_start = table["score_all"].dropna().index.min()
+    tw = {
+        "issued": alerts.evaluate(issued_dates, target_dates, today, "issued", horizon, horizon,
+                                  eval_start=min(issued_dates) if issued_dates else None),
+        "reconstructed": alerts.evaluate(recon_dates, target_dates, today, "reconstructed", horizon, horizon,
+                                         eval_start=eval_start),
+    }
+
+    prev_day_idx = comp_all.dropna().index
+    dec_day = None
+    if len(prev_day_idx) >= 2:
+        pday = prev_day_idx[-2]
+        cprev = scoring.contributions(Z, weights, pday)
+        dec_day = decompose.decompose(
+            {"composite": comp_all[pday], "contrib": cprev["contrib"], "weights": cprev["weights"]},
+            {"composite": comp_all[last_day], "contrib": contrib["contrib"], "weights": contrib["weights"]})
+        dec_day["from"], dec_day["to"] = f"{pday:%Y-%m-%d}", f"{last_day:%Y-%m-%d}"
+    dec_run = None
+    if prev_summary and isinstance(prev_summary.get("contrib_all"), dict):
+        dec_run = decompose.decompose(
+            {"composite": prev_summary.get("composite_all"), "contrib": prev_summary["contrib_all"],
+             "weights": prev_summary.get("weights") or {}},
+            {"composite": comp_all[last_day], "contrib": contrib["contrib"], "weights": contrib["weights"]},
+            prev_summary.get("provenance") or {}, prov)
+        dec_run["from"], dec_run["to"] = prev_summary.get("last_day"), f"{last_day:%Y-%m-%d}"
+
+    ev_window_start = (pd.Timestamp(lc_eps[-1]["start"]) if lc_eps else last_day) - pd.Timedelta(days=2)
+    ev_items = dossier.load_evidence(data_path / "events.csv", data_path / "pending_events.csv",
+                                     ev_window_start, today)
+    ev_cluster = evidence.cluster(ev_items, cfg)
+    lc_cur_id = lc_last["episode_id"] if lc_last and lc_last["episode_id"] else None
+    rv_cfg = cfg.get("review") or {}
+    reviews_path = data_path / Path(rv_cfg.get("reviews_file", "data/reviews.csv")).name
+    notes_path = data_path / Path(rv_cfg.get("notes_file", "data/analyst_notes.csv")).name
+    cur_notes = dossier.notes_for(notes_path, lc_cur_id) if lc_cur_id else []
+    limits = interpretation.limits(contrib["contrib"], groups, _num(b_all.get(last_day)), _num(cov_all_last),
+                                   low_thr, health_rows, band, ev_cluster, cur_notes, cfg)
+
+    dossier_dir = out / Path(rv_cfg.get("dossier_dir", "dossiers")).name
+    dossier_public_dir = out / Path(rv_cfg.get("public_dossier_dir", "dossiers_public")).name
+    written = []
+    for ep in lc_eps:
+        days = ep["days"]
+        valid_scores = [d["score"] for d in days if d["score"] is not None]
+        e_start, e_end = pd.Timestamp(ep["start"]), pd.Timestamp(ep["end"] or f"{last_day:%Y-%m-%d}")
+        peak_day = max((d for d in days if d["score"] is not None), key=lambda d: d["score"], default=None)
+        pc = scoring.contributions(Z, weights, pd.Timestamp(peak_day["date"])) if peak_day else None
+        ep_items = dossier.load_evidence(data_path / "events.csv", data_path / "pending_events.csv",
+                                         e_start - pd.Timedelta(days=2), e_end)
+        linked = [f"{d:%Y-%m-%d}" for d in target_dates
+                  if e_start <= d <= e_end + pd.Timedelta(days=horizon)]
+        trend = ("rising" if len(valid_scores) >= 2 and valid_scores[-1] > valid_scores[0] else
+                 "falling" if len(valid_scores) >= 2 and valid_scores[-1] < valid_scores[0] else "flat")
+        computed = {
+            "trend": trend, "daily": days,
+            "peak": peak_day,
+            "contributing_sources": sorted(
+                [{"name": k, "contribution": v, "group": groups[k]} for k, v in (pc or {"contrib": {}})["contrib"].items()
+                 if v is not None and v > 0], key=lambda r: (-r["contribution"], r["name"]))[:10],
+            "coverage_min": min((d["coverage"] for d in days if d["coverage"] is not None), default=None),
+            "evidence": ep_items, "evidence_clusters": evidence.cluster(ep_items, cfg),
+            "linked_target_events": linked,
+            "linked_target_note": "پیوند فقط با data/target_events.csv (ثبت انسانی /target)؛ هیچ پیوندی خودکار ساخته نمی‌شود",
+            "config_hash": prov.get("config_hash"),
+        }
+        d = dossier.build(ep, computed, {"reviews": reviews_path, "notes": notes_path})
+        if record or data_mode != "REPLAY":
+            _, changed = dossier.write(d, dossier_dir)
+            dossier.write(dossier.public_view(d), dossier_public_dir)
+            if changed:
+                written.append(ep["episode_id"])
+
+    entries = recorder.inputs
+    in_hash = snapshots.input_hash(entries, prov.get("config_hash", ""))
+    run_id = snapshots.new_run_id(run_started_utc)
+    manifest_path = None
+    if recorder.enabled:
+        manifest_path = recorder.store.write_manifest(run_id, {
+            "run_id": run_id, "created_utc": timeutil.iso_utc(run_started_utc), "today": f"{today:%Y-%m-%d}",
+            "mode": data_mode, "provenance": prov, "input_hash": in_hash, "inputs": entries,
+            "config": cfg, "published": data_mode == "REAL_DATA"})
 
     L = []
     L.append(f"شاخص تنش ایران–آمریکا–اسرائیل — گزارش {today:%Y-%m-%d}")
@@ -250,17 +502,26 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
     L.append("این یک شاخص «غیرعادی بودن فعالیت» است، نه احتمال جنگ.")
     L.append(f"MODE: {data_mode}" + ("  ← داده‌ی ساختگی؛ هیچ عددی را واقعی نخوان" if data_mode != "REAL_DATA" else ""))
     L.append(f"وضعیت درگیری (فقط برچسب): {target.describe(conflict)}")
+    L.append(f"زمان تولید: {timeutil.fmt_tehran(run_started_utc)} — {timeutil.iso_utc(run_started_utc)}")
+    L.append(f"وضعیت داده: {status['label']} (پوشش آخرین روز {100 * cov_all_last:.0f}٪، تأخیر {data_lag} روز"
+             + ("، روز آخر هنوز کامل نشده" if not status["last_day_complete"] else "") + ")")
     L.append("")
-    L.append(f"روز مرجع (پوشش ≥ {100 * min_cov:.0f}٪): {reference_day:%Y-%m-%d} — امتیاز {score_ref:.0f}/100 (پوشش {100 * cov_ref:.0f}٪)")
-    L.append(f"امتیاز منابع دارای سابقه ({last_hist_day:%Y-%m-%d}): {score_hist:.0f}/100 — {scoring.level(score_hist)}"
-             + ("  [کم‌اعتماد]" if low_hist else ""))
+    if reference_day is not None:
+        L.append(f"روز مرجع (پوشش ≥ {100 * min_cov:.0f}٪): {reference_day:%Y-%m-%d} — امتیاز {score_ref:.0f}/100 (پوشش {100 * cov_ref:.0f}٪)")
+    else:
+        L.append(f"روز مرجع: هیچ روزی پوشش ≥ {100 * min_cov:.0f}٪ ندارد — نامشخص")
+    if hist_available:
+        L.append(f"امتیاز منابع دارای سابقه ({last_hist_day:%Y-%m-%d}): {score_hist:.0f}/100 — {scoring.level(score_hist)}"
+                 + ("  [کم‌اعتماد]" if low_hist else ""))
+    else:
+        L.append("امتیاز منابع دارای سابقه: نامشخص (هیچ منبع دارای سابقه‌ای داده نداد)")
     L.append(f"امتیاز همه‌ی منابع، شامل GDELT ({last_day:%Y-%m-%d}): {score_all:.0f}/100 — {scoring.level(score_all)}"
              + ("  [کم‌اعتماد]" if low_all else ""))
     if not pd.isna(score_peace_last):
         L.append(f"امتیاز لنگر صلح منجمد ({last_day:%Y-%m-%d}): {score_peace_last:.0f}/100")
-    L.append(f"  پوشش داده: {100 * cov_hist_last:.0f}٪ از وزن (منابع دارای سابقه)، {100 * cov_all_last:.0f}٪ (همه‌ی منابع)"
+    L.append(f"  پوشش داده: {fmt_int(100 * cov_hist_last)}٪ از وزن (منابع دارای سابقه)، {100 * cov_all_last:.0f}٪ (همه‌ی منابع)"
              + (f" — زیر حد {100 * low_thr:.0f}٪؛ امتیاز را با احتیاط بخوان" if (low_hist or low_all) else ""))
-    L.append(f"  باند استحکام (وزن‌ها ±{100 * float(rb.get('spread', 0.5)):.0f}٪): "
+    L.append(f"  {scoring.SENSITIVITY_LABEL} (وزن‌ها ±{100 * float(rb.get('spread', 0.5)):.0f}٪؛ بازه‌ی اطمینان نیست): "
              f"{score_all:.0f} (بازه‌ی {band['lo']:.0f} تا {band['hi']:.0f})")
     for g in band["dependent_groups"]:
         L.append(f"  هشدار: با حذف گروه «{g}» امتیاز به {band['drop_group'][g]:.0f} می‌رسد؛ امتیاز به این گروه وابسته است")
@@ -276,8 +537,10 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
              f"میانگین {top_k} گروه بالا {fmt_int(gt)}/100 (کالیبره {fmt_int(gtc)}/100)")
     L.append(f"  خط پایه: {long_state}  (۶۰ روزه {fmt(today_hist)}، {long_days} روزه {fmt(long_now)}، شتاب ۳ روزه {fmt(accel_now)})")
     L.append("")
-    L.append("مقایسه با روزهای قبل از شروع جنگ‌ها")
+    L.append("مقایسه با روزهای قبل از شروع جنگ‌ها — " + alerts.HISTORICAL_COMPARISON_LABEL)
     L.append("(شاخص ترکیبی فقط منابع دارای سابقه؛ عدد بزرگ‌تر یعنی غیرعادی‌تر)")
+    if not hist_available:
+        L.append("  این بخش غیرفعال است: هیچ منبع دارای سابقه‌ای داده نداد.")
     L.append(f"  امروز: {fmt(today_hist)}")
     for ep in episodes:
         L.append(f"  {ep['name']} (شروع {ep['start']}):")
@@ -285,7 +548,7 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
             L.append(f"    {lead:>2} روز قبل از شروع: {fmt(v)}")
         peak = ep["peak30"]
         line = f"    اوج ۳۰ روز قبل از شروع: {fmt(peak)}"
-        if peak is not None and not np.isnan(peak) and peak > 0:
+        if hist_available and peak is not None and not np.isnan(peak) and peak > 0:
             line += f"  ← امروز {100 * today_hist / peak:.0f}٪ این اوج است"
         L.append(line)
     L.append("")
@@ -325,6 +588,23 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
     for name, z in latest.items():
         L.append(f"  {name:<28} {z:+.2f}   (وزن {weights[name]}، گروه {groups[name]})")
     L.append("")
+    L.append(f"ارزیابی پنجره‌ی هدف {horizon} روزه (هشدار روز t فقط با رویداد در [t+1, t+{horizon}] اصابت است):")
+    L.extend(alerts.describe(tw["issued"]))
+    L.extend(alerts.describe(tw["reconstructed"]))
+    L.append("")
+    if lc_last:
+        L.append(lifecycle.explain(lc_last, lc_prev))
+    L.append(f"شکاف روایت/رفتار: {ngap['label']}")
+    if limits:
+        L.append("محدودیت‌های تفسیر (قاعده‌محور):")
+        L.extend("  - " + x["text"] for x in limits)
+    if dec_day:
+        L.append(f"تجزیه‌ی تغییر composite ({dec_day['from']} → {dec_day['to']}، سهم محاسباتی واقعی):")
+        L.extend(decompose.describe(dec_day))
+    if dec_run and dec_run.get("delta_composite") is not None:
+        L.append(f"تجزیه‌ی تغییر نسبت به اجرای قبلی ({dec_run['from']} → {dec_run['to']}):")
+        L.extend(decompose.describe(dec_run))
+    L.append("")
     L.append("سلامت منابع فعال:")
     for h in health_rows:
         if h["status"] == "rejected":
@@ -333,7 +613,8 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
             flag = " ⚠️ کهنه" if h["stale"] else ""
             ld_str = h["last_date"] or "—"
             st_str = f"{h['stale_days']} روز" if h["stale_days"] is not None else "—"
-            L.append(f"  {'⚠️' if h['stale'] else '✓ '} {h['name']:<26} آخرین: {ld_str} | تأخیر: {st_str:<7} | مشاهده: {h['n_obs']}{flag}")
+            L.append(f"  {'⚠️' if h['stale'] else '✓ '} {h['name']:<26} آخرین: {ld_str} | تأخیر: {st_str:<7} | مشاهده: {h['n_obs']}{flag}"
+                     + (f" | {STATE_LABELS[h['state']]}" if h["state"] not in ("ok", "stale") else ""))
     L.append("")
     L.append("توجه: «غیرعادی» نسبت به %d روز اخیر سنجیده می‌شود؛ تنش طولانی‌مدت کم‌کم «عادی» می‌شود." % cfg["baseline_days"])
     if warnings:
@@ -344,18 +625,13 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
     report = "\n".join(L)
     (out / "report.txt").write_text(report, encoding="utf-8")
 
-    def num(x):
-        try:
-            x = float(x)
-        except (TypeError, ValueError):
-            return None
-        return None if np.isnan(x) else x
+    num = _num
 
     ep_summary = []
     for ep in episodes:
         peak = num(ep["peak30"])
         ep_summary.append({"name": ep["name"], "peak30": peak,
-                           "pct_of_peak": (100 * today_hist / peak) if peak and peak > 0 else None})
+                           "pct_of_peak": (100 * today_hist / peak) if peak and peak > 0 and hist_available else None})
     summary = {
         "date": f"{today:%Y-%m-%d}", "last_day": f"{last_day:%Y-%m-%d}", "last_hist_day": f"{last_hist_day:%Y-%m-%d}",
         "score_all": num(score_all), "level_all": scoring.level(score_all),
@@ -380,7 +656,7 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
                      "dependent_groups": band["dependent_groups"]},
         "baseline_state": long_state,
         "composite_hist_long": num(long_now), "accel_3d": num(accel_now),
-        "reference_day": f"{reference_day:%Y-%m-%d}",
+        "reference_day": f"{reference_day:%Y-%m-%d}" if reference_day is not None else None,
         "score_reference_day": num(score_ref),
         "coverage_reference_day": num(cov_ref),
         "health": health_rows,
@@ -388,6 +664,30 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
     }
     summary["data_mode"] = data_mode
     summary["active_conflict"] = conflict
+    # ---- v14 additive keys (old keys keep their meaning; see CHANGES_v14.md) ----
+    summary["band_all"].update({"base": num(band["base"]), "label": band["label"], "kind": band["kind"]})
+    summary.update({
+        "schema_version": 14,
+        "generated_utc": timeutil.iso_utc(run_started_utc),
+        "generated_tehran": timeutil.fmt_tehran(run_started_utc),
+        "status": status,
+        "active_sources": active,
+        "composite_all": num(comp_all[last_day]),
+        "contrib_all": contrib["contrib"], "contrib_sum": num(contrib_sum),
+        "weights": contrib["weights"],
+        "narrative_gap": ngap,
+        "lifecycle": ({**lc_last, "explanation": lifecycle.explain(lc_last, lc_prev),
+                       "notification_key": lifecycle.notification_key(lc_last),
+                       "thresholds": lc_st} if lc_last else None),
+        "target_window": tw,
+        "historical_comparison_label": alerts.HISTORICAL_COMPARISON_LABEL,
+        "decomposition_day": dec_day, "decomposition_run": dec_run,
+        "evidence": ev_cluster,
+        "interpretation_limits": limits,
+        "dossiers_written": written,
+        "input_hash": in_hash, "run_id": run_id,
+        "snapshot_manifest": str(manifest_path.relative_to(manifest_path.parents[2])) if manifest_path else None,
+    })
     (out / "run_meta.json").write_text(json.dumps(
         {"mode": data_mode, "date": f"{today:%Y-%m-%d}"}, ensure_ascii=False), encoding="utf-8")
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")

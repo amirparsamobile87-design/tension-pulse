@@ -24,20 +24,53 @@ def _dampen_tone_series(Z):
     return Z_adj
 
 
+def weighted_core(zadj, W, fixed_denominator=True):
+    """هسته‌ی مشترک محاسبه (shared path) برای امتیاز اصلی و تحلیل حساسیت.
+
+    zadj: آرایه‌ی (r, c) از z-score های «تضعیف‌شده‌ی لحن»؛ W: آرایه‌ی (k, c) یا (c,) وزن‌ها.
+    یکی از r یا k می‌تواند ۱ باشد (broadcast). سیاست داده‌ی گمشده (صریح):
+      - fixed_denominator=True  : مخرج = مجموع وزن همه‌ی ستون‌ها (منابع فعال، شامل منبع ناموفق)؛
+                                  مقدار گمشده سهمی در صورت ندارد و در «پوشش» کسر می‌شود.
+      - fixed_denominator=False : مخرج = مجموع وزن ستون‌های دارای مقدار.
+    اگر در یک ردیف هیچ مقداری نباشد، نتیجه NaN است (نه صفر)."""
+    zadj = np.atleast_2d(np.asarray(zadj, dtype=float))
+    W = np.atleast_2d(np.asarray(W, dtype=float))
+    avail = ~np.isnan(zadj)
+    zp = np.where(avail, np.clip(np.nan_to_num(zadj, nan=0.0), 0, None), 0.0)
+    num = (zp * W).sum(axis=1)
+    any_valid = avail.any(axis=1)
+    den = W.sum(axis=1) if fixed_denominator else (avail * W).sum(axis=1)
+    num, den = np.broadcast_arrays(num, den)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        res = np.where(den > 0, num / np.where(den > 0, den, 1.0), np.nan)
+    return np.where(np.broadcast_to(any_valid, res.shape), res, np.nan)
+
+
 def composite(Z, weights, fixed_denominator=True):
     """میانگین وزنی z-score ها با تضعیف لحن روی حجم کم و مخرج پایدار برای جلوگیری از پرش کاذب."""
+    if Z.shape[1] == 0:
+        return pd.Series(np.nan, index=Z.index, dtype=float)
     Z_adj = _dampen_tone_series(Z)
-    w = pd.Series({c: float(weights[c]) for c in Z_adj.columns})
-    num = (Z_adj.clip(lower=0) * w).sum(axis=1, skipna=True)
-    any_valid = Z_adj.notna().any(axis=1)
-    if fixed_denominator:
-        total_w = float(w.sum())
-        if total_w <= 0:
-            return pd.Series(np.nan, index=Z.index)
-        res = num / total_w
-        return res.where(any_valid, np.nan)
-    den = (Z_adj.notna() * w).sum(axis=1)
-    return num / den.replace(0, np.nan)
+    w = np.array([float(weights[c]) for c in Z_adj.columns])
+    if fixed_denominator and float(w.sum()) <= 0:
+        return pd.Series(np.nan, index=Z.index, dtype=float)
+    vals = weighted_core(Z_adj.values.astype(float), w[None, :], fixed_denominator)
+    return pd.Series(vals, index=Z.index, dtype=float)
+
+
+def contributions(Z, weights, day, fixed_denominator=True):
+    """سهم محاسباتی واقعی هر منبع در شاخص ترکیبی روز `day` (به واحد composite، نه z خام و نه وزن).
+    جمع سهم‌ها دقیقاً برابر composite همان روز است (با سیاست مخرج ثابت)."""
+    cols = list(Z.columns)
+    zadj = _dampen_tone_series(Z.loc[[day], cols]).iloc[0].astype(float)
+    w = pd.Series({c: float(weights[c]) for c in cols})
+    den = float(w.sum()) if fixed_denominator else float(w[zadj.notna()].sum())
+    zp = zadj.clip(lower=0)
+    out = {}
+    for c in cols:
+        out[c] = None if (pd.isna(zp[c]) or den <= 0) else float(w[c] * zp[c] / den)
+    return {"contrib": out, "zp": {c: (None if pd.isna(zp[c]) else float(zp[c])) for c in cols},
+            "denominator": den, "weights": {c: float(w[c]) for c in cols}}
 
 
 def group_composites(Z, weights, groups):
@@ -68,6 +101,8 @@ def to_score(c, center=2.0, steepness=1.0):
 
 
 def level(score):
+    if score is None or (isinstance(score, float) and np.isnan(score)):
+        return "نامشخص"
     for limit, name in LEVELS:
         if score < limit:
             return name
@@ -92,12 +127,17 @@ def episode_table(comp, episodes, lead_days):
 # v9: پوشش، صدک، وزن گروهی و باند استحکام
 # ---------------------------------------------------------------------------
 
-def coverage(Z, weights):
-    w = pd.Series({c: float(weights[c]) for c in Z.columns})
+def coverage(Z, weights, active=None):
+    """سهم وزن منابع دارای داده از کل وزن منابع فعال.
+    `active`: فهرست کامل منابع فعال (پیش از دریافت داده). منبعی که دریافتش شکست خورده
+    از مخرج حذف نمی‌شود؛ بنابراین قطع یک منبع هرگز پوشش را بهتر نمی‌کند."""
+    names = list(active) if active is not None else list(Z.columns)
+    w = pd.Series({c: float(weights[c]) for c in names})
     total = float(w.sum())
     if total <= 0:
         return pd.Series(np.nan, index=Z.index)
-    return (Z.notna() * w).sum(axis=1) / total
+    present = [c for c in names if c in Z.columns]
+    return (Z[present].notna() * w[present]).sum(axis=1) / total
 
 
 def percentile_rank(series, window=365, min_obs=90):
@@ -128,38 +168,41 @@ def group_level(G, group_weights=None, top_k=None):
     return num / den.replace(0, np.nan)
 
 
-def _score_from_rows(Zrow, W, center, steepness):
-    zp = np.clip(np.nan_to_num(Zrow, nan=0.0), 0, None)
-    avail = (~np.isnan(Zrow)).astype(float)
-    num = (W * zp).sum(axis=1)
-    den = (W * avail).sum(axis=1)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        c = np.where(den > 0, num / den, np.nan)
+SENSITIVITY_LABEL = "بازه‌ی حساسیت به فرض‌های وزن"   # not a confidence interval
+
+
+def _score_rows(zadj_row, W, center, steepness, fixed_denominator=True):
+    c = weighted_core(zadj_row[None, :], W, fixed_denominator)
     return 100.0 / (1.0 + np.exp(-steepness * (c - center)))
 
 
 def robustness_band(Z, weights, groups, day, center=2.0, steepness=1.0,
-                    n=200, spread=0.5, seed=0, drop_threshold=20.0):
+                    n=200, spread=0.5, seed=0, drop_threshold=20.0, fixed_denominator=True):
+    """بازه‌ی حساسیت امتیاز به فرض‌های وزن (sensitivity range to weight assumptions؛ بازه‌ی اطمینان نیست).
+
+    از همان مسیر محاسبه‌ی امتیاز اصلی استفاده می‌کند (تضعیف لحن + سیاست مخرج یکسان)،
+    پس با وزن‌های اصلی `base` دقیقاً برابر امتیاز اصلی همان روز است."""
     cols = list(Z.columns)
-    zrow = Z.loc[day, cols].astype(float).values
+    zadj = _dampen_tone_series(Z.loc[[day], cols]).iloc[0].astype(float).values
     w0 = np.array([float(weights[c]) for c in cols])
-    base = float(_score_from_rows(zrow, w0[None, :], center, steepness)[0])
+    base = float(_score_rows(zadj, w0[None, :], center, steepness, fixed_denominator)[0])
     rng = np.random.default_rng(seed)
     W = w0[None, :] * rng.uniform(1 - spread, 1 + spread, size=(int(n), len(cols)))
-    sims = _score_from_rows(zrow, W, center, steepness)
+    sims = _score_rows(zadj, W, center, steepness, fixed_denominator)
     sims = sims[~np.isnan(sims)]
     lo = min(float(np.percentile(sims, 5)), base) if len(sims) else base
     hi = max(float(np.percentile(sims, 95)), base) if len(sims) else base
     drop, dependent = {}, []
     for g in sorted(set(groups[c] for c in cols)):
         wg = np.array([0.0 if groups[c] == g else float(weights[c]) for c in cols])
-        sc = float(_score_from_rows(zrow, wg[None, :], center, steepness)[0])
+        sc = float(_score_rows(zadj, wg[None, :], center, steepness, fixed_denominator)[0])
         if np.isnan(sc):
             continue
         drop[g] = sc
         if base - sc >= drop_threshold:
             dependent.append(g)
-    return {"base": base, "lo": lo, "hi": hi, "drop_group": drop, "dependent_groups": dependent}
+    return {"base": base, "lo": lo, "hi": hi, "drop_group": drop, "dependent_groups": dependent,
+            "label": SENSITIVITY_LABEL, "kind": "sensitivity_range_to_weight_assumptions"}
 
 
 # ---------------------------------------------------------------------------
