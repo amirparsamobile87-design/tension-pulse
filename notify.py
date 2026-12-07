@@ -23,6 +23,8 @@ import requests
 
 import provenance
 
+ALERT_REASONS = {"crossed_enter_threshold", "score_jump", "breadth_jump", "lifecycle_start", "lifecycle_expansion"}
+
 BASE = Path(__file__).parent
 API = "https://api.telegram.org/bot{token}/{method}"
 DISCLAIMER = "این شاخص «غیرعادی بودن فعالیت» است، نه احتمال جنگ."
@@ -196,6 +198,26 @@ def evaluate_tripwires(logdir, cfg, state, now_utc):
 
 # ---------- پردازش دستورات تلگرام (/ev و /grade) ----------
 
+def _reviewer_ref(chat_id):
+    """شناسه‌ی بازبین به‌صورت هش کوتاه ذخیره می‌شود (نه chat_id خام) و در پرونده‌ی عمومی کلاً حذف می‌شود."""
+    # Keyed HMAC: a plain hash of a numeric chat_id could be brute-forced from the committed CSV.
+    # The key (bot token) is never written anywhere; without it the reference is a fixed label.
+    import hashlib
+    import hmac
+    key = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+    if not key:
+        return "rv-local"
+    return "rv-" + hmac.new(key.encode("utf-8"), str(chat_id).encode("utf-8"), hashlib.sha256).hexdigest()[:12]
+
+
+def _main_review_cfg():
+    """بخش review از config.json (همان مسیرهایی که main.py در پرونده‌ها ادغام می‌کند)."""
+    try:
+        return json.loads((BASE / "config.json").read_text(encoding="utf-8")).get("review") or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def _valid_date_str(s):
     try:
         datetime.strptime(str(s), "%Y-%m-%d")
@@ -240,6 +262,7 @@ def process_telegram_commands(
     post=None,
     log_fn=None,
     now_utc=None,
+    review_dir=None,
 ):
     """دریافت پیام‌های جدید با getUpdates و پردازش /ev و /grade فقط از chat_id مجاز."""
     st = dict(state or {})
@@ -363,6 +386,50 @@ def process_telegram_commands(
             send_message(f"✅ رویداد هدف ثبت شد: {t_date}\n{_target.describe(st_now)}",
                          token, allowed_chat_id, proxy=proxy, post=post)
 
+        # v14: صف بازبینی انسانی — /queue ، /review <EP-YYYYMMDD> <برچسب> [توضیح] ، /note <EP-YYYYMMDD> [alt:] <متن>
+        # همان کنترل دسترسی بالا (فقط chat_id مجاز). بازخورد هرگز وزن‌ها را تغییر نمی‌دهد.
+        elif text.startswith("/queue") or text.startswith("/review") or text.startswith("/note"):
+            import dossier as _dossier
+            rv = cfg.get("review") or _main_review_cfg()
+            if review_dir:
+                rv_path, nt_path = Path(review_dir) / "reviews.csv", Path(review_dir) / "analyst_notes.csv"
+            else:   # same files main.py merges into dossiers (config.json → review)
+                rv_path = BASE / rv.get("reviews_file", "data/reviews.csv")
+                nt_path = BASE / rv.get("notes_file", "data/analyst_notes.csv")
+            reviewer = _reviewer_ref(cid)
+            try:
+                if text.startswith("/queue"):
+                    q = _dossier.pending_queue(BASE / "output" / Path(rv.get("dossier_dir", "dossiers")).name)
+                    body = "\n".join(f"• {x['episode_id']} (شروع {x['start']}، {x['status']})" for x in q[:15])
+                    send_message("صف بازبینی:\n" + (body or "اپیزود بازبینی‌نشده‌ای نیست."),
+                                 token, allowed_chat_id, proxy=proxy, post=post)
+                elif text.startswith("/review"):
+                    parts = text.split(maxsplit=3)
+                    if len(parts) < 3:
+                        raise ValueError("فرمت: /review <EP-YYYYMMDD> <" + "|".join(_dossier.VERDICTS) + "> [توضیح]")
+                    _dossier.add_review(rv_path, parts[1], parts[2], parts[3] if len(parts) > 3 else "",
+                                        utc_now, reviewer=reviewer)
+                    log_writer(f"بازبینی ثبت شد: {parts[1]} -> {parts[2]}")
+                    send_message(f"✅ بازبینی ثبت شد: {parts[1]} = {_dossier.VERDICTS[parts[2]]}",
+                                 token, allowed_chat_id, proxy=proxy, post=post)
+                else:
+                    parts = text.split(maxsplit=2)
+                    if len(parts) < 3 or not (1 <= len(parts[2].strip()) <= max_note_len * 2):
+                        raise ValueError("فرمت: /note <EP-YYYYMMDD> [alt:] <متن> [doc=<نشانی سند>]")
+                    body = parts[2].strip()
+                    kind = "analyst_note"
+                    if body.lower().startswith("alt:"):
+                        kind, body = "alternative_explanation", body[4:].strip()
+                    doc = ""
+                    m = re.search(r"\bdoc=(\S+)", body)
+                    if m:
+                        doc, body = m.group(1), (body[:m.start()] + body[m.end():]).strip()
+                    _dossier.add_note(nt_path, parts[1], body, utc_now, kind=kind, doc=doc, reviewer=reviewer)
+                    log_writer(f"یادداشت تحلیلگر ثبت شد: {parts[1]} ({kind})")
+                    send_message(f"✅ یادداشت ثبت شد برای {parts[1]}", token, allowed_chat_id, proxy=proxy, post=post)
+            except ValueError as exc:
+                send_message(f"❌ {exc}", token, allowed_chat_id, proxy=proxy, post=post)
+
         # دستور /miss <YYYY-MM-DD> <توضیح>  — رویداد مهمی که ربات درباره‌اش ساکت ماند
         elif text.startswith("/miss"):
             parts = text.split(maxsplit=2)
@@ -438,6 +505,15 @@ def build_message(summary, prev, sightings, cfg, now):
             line += f"  [{breadth_d:+.0f}]"
         lines.append(line)
 
+    st_info = s.get("status") or {}
+    if st_info:
+        cov = st_info.get("coverage_last_day")
+        lines.append(f"وضعیت داده: {st_info.get('label', '—')} — پوشش {('—' if cov is None else f'{100 * cov:.0f}٪')}، "
+                     f"تأخیر {st_info.get('data_lag_days', '—')} روز (روز داده: {s.get('last_day', '—')})")
+    lc = s.get("lifecycle") or {}
+    if lc.get("explanation"):
+        lines.append(lc["explanation"])
+
     # بخش «چرا امروز؟» (تغییر سهم هر منبع نسبت به اعلان قبلی)
     lines.extend(_why_today_lines(s, prev, top_k=3))
 
@@ -466,6 +542,12 @@ def build_message(summary, prev, sightings, cfg, now):
         lines.append("")
         lines.append(f"⚠️ {len(s['warnings'])} منبع داده نداد: " + "، ".join(names[:5]))
 
+    lim = [x["text"] for x in (s.get("interpretation_limits") or [])][:3]
+    if lim:
+        lines.append("")
+        lines.append("محدودیت‌های تفسیر:")
+        lines.extend(f"  • {t}" for t in lim)
+
     lines.append("")
     lines.append(DISCLAIMER)
     return "\n".join(lines)
@@ -485,7 +567,11 @@ def evaluate_change_mode(summary, prev_state, cfg, now):
     min_interval_h = float(cm.get("min_interval_hours", 12))
 
     was_above = bool((prev_state or {}).get("above_threshold", False))
-    if score is not None:
+    unknown = ((summary.get("status") or {}).get("state") == "unknown")
+    if unknown:
+        # v14: insufficient coverage/freshness is not calm -> hysteresis state is frozen
+        is_above = was_above
+    elif score is not None:
         if was_above:
             is_above = bool(score >= exit_thr)
         else:
@@ -499,9 +585,32 @@ def evaluate_change_mode(summary, prev_state, cfg, now):
     if not prev_state or prev_state.get("score_all") is None:
         return True, "first_notification", is_above
 
+    # v14: same input (same data hashes + config) as the last sent message -> no duplicate
+    in_hash = summary.get("input_hash")
+    duplicate = bool(in_hash) and in_hash == prev_state.get("last_sent_input_hash")
+
     # ۱) عبور از آستانه‌ی ورود (hysteresis)
-    if not was_above and is_above:
+    if not was_above and is_above and not duplicate:
         return True, "crossed_enter_threshold", is_above
+
+    # v14: episode lifecycle (start / expansion / closed subsidence) — same thresholds as change_mode
+    lc_key = (summary.get("lifecycle") or {}).get("notification_key")
+    if lc_key and lc_key != prev_state.get("lifecycle_key") and not duplicate:
+        return True, "lifecycle_" + str(summary["lifecycle"]["state"]), is_above
+
+    if duplicate:
+        prev_ts = prev_state.get("ts")
+        try:
+            dt_prev = datetime.fromisoformat(str(prev_ts))
+            if dt_prev.tzinfo is None and now.tzinfo is not None:
+                dt_prev = dt_prev.replace(tzinfo=now.tzinfo)
+            elif dt_prev.tzinfo is not None and now.tzinfo is None:
+                dt_prev = dt_prev.replace(tzinfo=None)
+            if (now - dt_prev).total_seconds() / 3600.0 >= min_interval_h:
+                return True, "min_interval_heartbeat", is_above
+        except Exception:  # noqa: BLE001
+            pass
+        return False, "duplicate_input", is_above
 
     # ۲) جهش امتیاز نسبت به اعلان قبلی
     if score is not None and prev_state.get("score_all") is not None:
@@ -546,6 +655,11 @@ def save_state(path, summary, now, extra_state=None):
         "breadth_all": summary["breadth_all"],
         "z_all": summary.get("z_all") or {t["name"]: t["z"] for t in summary.get("top", []) if t.get("z") is not None},
     })
+    if summary.get("input_hash"):
+        st["last_sent_input_hash"] = summary["input_hash"]
+    lc_key = (summary.get("lifecycle") or {}).get("notification_key")
+    if lc_key:
+        st["lifecycle_key"] = lc_key
     Path(path).write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
@@ -586,6 +700,25 @@ def append_history(path, summary, now, main_cfg=None):
         if new:
             w.writeheader()
         w.writerow(row)
+
+
+def record_issued_alert(ledger_path, summary, reason, now_utc):
+    """فقط پیام‌های هشدار واقعاً ارسال‌شده (نه ضربان/اولین پیام) در دفتر هشدار ثبت می‌شوند.
+    replay.py و تست‌ها هرگز این تابع را با مسیر واقعی صدا نمی‌زنند."""
+    if reason not in ALERT_REASONS or summary.get("data_mode") not in (None, "REAL_DATA"):
+        return False
+    import alerts as _alerts
+    day = summary.get("last_day") or summary.get("date")
+    try:
+        return _alerts.append_ledger(ledger_path, {
+            "alert_id": f"{day}:{reason}:{summary.get('input_hash', '')}",
+            "issued_utc": pd.Timestamp(now_utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "alert_date": day,
+            "kind": "issued", "reason": reason, "score_all": summary.get("score_all"),
+            "episode_id": (summary.get("lifecycle") or {}).get("episode_id") or "",
+            "input_hash": summary.get("input_hash", ""), "run_id": summary.get("run_id", "")})
+    except Exception as e:  # noqa: BLE001
+        log("ثبت دفتر هشدار ناموفق: " + clean(e))
+        return False
 
 
 def log(line):
@@ -680,6 +813,7 @@ def run(args, post=None, get_fn=None):
         return 3
 
     save_state(state_path, summary, now, extra_state=state)
+    record_issued_alert(BASE / "logs" / "alerts_ledger.csv", summary, reason, now_utc)
     log(f"ارسال شد ({reason}، امتیاز {fmt_score(summary['score_all'])})")
     ping_heartbeat(heartbeat_url, ok=True, get_fn=get_fn)
     return 0
@@ -763,9 +897,16 @@ def selftest():
         assert ok3 is True and r3 == "min_interval_heartbeat"
 
         # تست (ب): سیم تله و cooldown
-        alerts1, st_tw = evaluate_tripwires(tmp, cfg, {}, now_utc)
+        # Production rules use in_region_only=True and the synthetic WC135 row above is out of region
+        # (in_me_box=0): it must NOT fire. (This was the pre-v14 selftest failure: the test expected a
+        # fire although notify_config.json restricts tripwires to the region.)
+        alerts0, _ = evaluate_tripwires(tmp, cfg, {}, now_utc)
+        assert not any("WC135" in a for a in alerts0), alerts0
+        cfg_any = {**cfg, "tripwire_in_region_only": False,
+                   "tripwires": [{**r, "in_region_only": False} for r in cfg.get("tripwires") or []]}
+        alerts1, st_tw = evaluate_tripwires(tmp, cfg_any, {}, now_utc)
         assert len(alerts1) == 1 and "WC135" in alerts1[0], alerts1
-        alerts2, _ = evaluate_tripwires(tmp, cfg, st_tw, now_utc + pd.Timedelta(hours=2))
+        alerts2, _ = evaluate_tripwires(tmp, cfg_any, st_tw, now_utc + pd.Timedelta(hours=2))
         assert alerts2 == [], "سیم تله در بازه cooldown نباید دوباره شلیک کند"
 
         # تست (پ): دستور /ev و /grade از chat_id غیرمجاز رد و از مجاز ثبت می‌شود
