@@ -8,3 +8,8 @@ output/*
 
 # نسخه‌های داده‌ی ورودی برای بازپخش (ممکن است حجیم باشد؛ در مخزن عمومی نمی‌ماند)
 snapshots/
+
+# free-sources PR: raw API responses are cached by actions/cache, not committed
+data/cache/free_sources/
+# ACLED EULA: raw event rows must not be redistributed (daily counts only)
+data/acled/acled_events_*.json

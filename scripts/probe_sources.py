@@ -214,6 +214,84 @@ def probe_http_page(
         return {"name": name, "status": "FAIL", "detail": _short_err(exc)}
 
 
+# ----------------------------------------------------------------------------- free sources (feature/free-sources)
+# (name, url, credential env vars or (), group, ToS / rate-limit note). Credentials are read from env only and are
+# never printed. A source whose credential is missing is still probed anonymously: 400/401/403 with a
+# "missing auth" style answer counts as reachable-but-needs-credentials and is reported as SKIP.
+FREE_SOURCE_PROBES: list[tuple[str, str, tuple[str, ...], str, str]] = [
+    ("ioda_v2", "https://api.ioda.inetintel.cc.gatech.edu/v2/datasources", (), "internet",
+     "public research API, no key; be polite (1 req/s)"),
+    ("cloudflare_radar", "https://api.cloudflare.com/client/v4/radar/annotations/outages?location=IR&limit=5&format=json",
+     ("CLOUDFLARE_API_TOKEN",), "internet", "free token (Radar:Read); CC BY-NC 4.0 data licence"),
+    ("nga_navarea_ix", "https://msi.nga.mil/api/publications/broadcast-warn?output=json&status=A&navArea=9", (),
+     "maritime", "US Gov public domain"),
+    ("ukmto", "https://www.ukmto.org/indian-ocean/recent-incidents", (), "maritime",
+     "public page; bot protection observed (403)"),
+    ("marad_msci", "https://www.maritime.dot.gov/msci-advisories", (), "maritime", "US Gov public domain"),
+    ("faa_notam", "https://external-api.faa.gov/notamapi/v1/notams?icaoLocation=OIIX&pageSize=5",
+     ("FAA_NOTAM_CLIENT_ID", "FAA_NOTAM_CLIENT_SECRET"), "aviation", "free FAA API key; NOTAM history ~ current only"),
+    ("us_state_travel_rss", "https://travel.state.gov/_res/rss/TAsTWs.xml", (), "diplomatic", "US Gov public domain"),
+    ("uk_fcdo_content_api", "https://www.gov.uk/api/content/foreign-travel-advice/iran", (), "diplomatic",
+     "Open Government Licence; GOV.UK API rate limit 10 req/s"),
+    ("wayback_cdx", "https://web.archive.org/cdx/search/cdx?url=travel.state.gov/_res/rss/TAsTWs.xml&limit=3&output=json",
+     (), "diplomatic", "Internet Archive CDX; keep low rate"),
+    ("yahoo_ils", "https://query1.finance.yahoo.com/v8/finance/chart/ILS%3DX?range=5d&interval=1d", (), "market",
+     "unofficial endpoint; personal/research use"),
+    ("yahoo_brent_front", "https://query1.finance.yahoo.com/v8/finance/chart/BZ%3DF?range=5d&interval=1d", (), "market",
+     "unofficial endpoint; dated contracts BZ<M><YY>.NYM partially available"),
+    ("tgju_usd", "https://api.tgju.org/v1/market/indicator/summary-table-data/price_dollar_rl", (), "market",
+     "robots.txt allows; history since 2011"),
+    ("tgju_coin", "https://api.tgju.org/v1/market/indicator/summary-table-data/sekeb", (), "market",
+     "robots.txt allows; history since 2013"),
+    ("opensky", "https://opensky-network.org/api/flights/arrival?airport=OIIE&begin=1700000000&end=1700086400",
+     ("OPENSKY_USER", "OPENSKY_PASS"), "aviation", "free account; non-commercial research terms"),
+    ("telegram_preview", "https://t.me/s/bbcpersian", (), "media", "public web preview; low rate, few pages"),
+    ("google_trends", "https://trends.google.com/trends/", (), "media",
+     "no official API; pytrends unofficial; opt-in GOOGLE_TRENDS_ENABLED"),
+    ("dod_rss", "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?max=10&ContentType=1&Site=945", (),
+     "diplomatic", "US Gov public domain"),
+    ("centcom_rss", "https://www.centcom.mil/MEDIA/RSS/", (), "diplomatic", "US Gov public domain"),
+    ("embassy_il_alerts", "https://il.usembassy.gov/category/alert/feed/", (), "diplomatic", "US Gov public domain"),
+    ("acled_api", "https://acleddata.com/api/acled/read?limit=1", ("ACLED_KEY", "ACLED_EMAIL"), "eval-only",
+     "free researcher account; ACLED EULA (no redistribution of raw data)"),
+    ("polymarket_gamma", "https://gamma-api.polymarket.com/public-search?q=iran&limit_per_type=1", (), "eval-only",
+     "public read API"),
+    ("adsb_lol_history", "https://api.github.com/repos/adsblol/globe_history_2025/releases?per_page=1", (),
+     "military_logistics", "ODbL; daily readsb archives (multi-GB) on GitHub releases"),
+]
+
+
+_REQUESTS_GET_AT_IMPORT = requests.get
+
+
+def probe_free_sources(get_fn=None) -> list[dict[str, str]]:
+    import os
+
+    # resolve at call time so that patch.object(requests, "get", ...) in selftest/tests is honoured
+    if get_fn is None or get_fn is _REQUESTS_GET_AT_IMPORT:
+        get_fn = requests.get
+    rows: list[dict[str, str]] = []
+    for name, url, creds, group, tos in FREE_SOURCE_PROBES:
+        have_creds = bool(creds) and all(os.environ.get(c, "").strip() for c in creds)
+        label = f"free_{name}"
+        try:
+            r = get_fn(url, headers={"User-Agent": "Mozilla/5.0 (tension-index probe)"}, timeout=20)
+            code = int(getattr(r, "status_code", 0) or 0)
+        except Exception as exc:  # noqa: BLE001
+            rows.append({"name": label, "status": "FAIL", "detail": f"[{group}] {_short_err(exc)} | ToS: {tos}"})
+            continue
+        if 200 <= code < 300:
+            ctype = (getattr(r, "headers", {}) or {}).get("Content-Type", "?").split(";")[0]
+            rows.append({"name": label, "status": "OK", "detail": f"[{group}] HTTP {code} {ctype} | ToS: {tos}"})
+        elif creds and not have_creds and code in (400, 401, 403):
+            rows.append({"name": label, "status": "SKIP",
+                         "detail": f"[{group}] skipped: no credentials ({', '.join(creds)}); endpoint answered HTTP {code} "
+                                   f"(reachable, auth required) | ToS: {tos}"})
+        else:
+            rows.append({"name": label, "status": "FAIL", "detail": f"[{group}] HTTP {code} | ToS: {tos}"})
+    return rows
+
+
 def run_probe(
     cfg_path: Path | None = None,
     out_path: Path | None = None,
@@ -226,6 +304,7 @@ def run_probe(
     retries: int = 1,
     sleep_fn=time.sleep,
     get_fn=requests.get,
+    include_free: bool = True,
 ) -> tuple[list[dict[str, str]], Path]:
     cfg_file = Path(cfg_path) if cfg_path else BASE / "config.json"
     cfg = json.loads(cfg_file.read_text(encoding="utf-8"))
@@ -281,6 +360,10 @@ def run_probe(
         )
     )
 
+    # ۷) free sources (internet, maritime, aviation, diplomatic, market, media, eval-only, military_logistics)
+    if include_free:
+        rows.extend(probe_free_sources(get_fn=get_fn))
+
     for r in rows:
         print(f"[{r['status']}] {r['name']}: {r['detail']}")
 
@@ -332,6 +415,8 @@ def selftest() -> None:
         assert by_name["yahoo_^OVX"]["status"] == "FAIL"
         assert by_name["prediction_market_polymarket"]["status"] == "SKIP" and "TODO" in by_name["prediction_market_polymarket"]["detail"]
         assert by_name["usni_fleet_tracker"]["status"] == "FAIL"
+        assert by_name["free_ioda_v2"]["status"] == "FAIL"
+        assert all(f"free_{n}" in by_name for n, *_ in FREE_SOURCE_PROBES)
 
         # ۲) شبیه‌سازی پاسخ‌های سالم (mock) برای بررسی فرمت گزارش
         def fake_json(url, params=None, retries=1, pause=1):
@@ -391,6 +476,7 @@ def selftest() -> None:
         assert by_ok["wikipedia_he.wikipedia"]["status"] == "OK"
         assert by_ok["yahoo_^OVX"]["status"] == "OK" and "تعداد روز معاملاتی در ۲ سال اخیر: 2" in by_ok["yahoo_^OVX"]["detail"]
         assert by_ok["usni_fleet_tracker"]["status"] == "OK" and "بله" in by_ok["usni_fleet_tracker"]["detail"]
+        assert by_ok["free_tgju_usd"]["status"] == "OK"
         md_text = rp2.read_text(encoding="utf-8")
         assert "# گزارش کاوش منابع جدید" in md_text and "| `yahoo_^OVX` | **OK** |" in md_text
 
@@ -410,10 +496,15 @@ def main() -> int:
     ap.add_argument("--usni-url", default=None, help="آدرس عمومی گزارش هفتگی USNI Fleet Tracker")
     ap.add_argument("--retries", type=int, default=1, help="تعداد تلاش مجدد برای هر درخواست شبکه")
     ap.add_argument("--selftest", action="store_true", help="اجرای تست آفلاین با mock")
+    ap.add_argument("--free-only", action="store_true", help="probe only the new free sources (no GDELT/wiki/yahoo)")
     args = ap.parse_args()
 
     if args.selftest:
         selftest()
+        return 0
+    if args.free_only:
+        for r in probe_free_sources():
+            print(f"[{r['status']}] {r['name']}: {r['detail']}")
         return 0
 
     _, out_file = run_probe(
