@@ -4,3 +4,6 @@ numpy
 websockets
 pysocks
 tzdata
+
+# optional: Google Trends collector (only if GOOGLE_TRENDS_ENABLED=true)
+# pytrends
