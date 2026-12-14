@@ -1,7 +1,7 @@
 """چرخه‌ی عمر اپیزود (قطعی، با hysteresis) — فقط توضیحی؛ امتیاز رسمی را تغییر نمی‌دهد.
 
 حالت‌ها: none (بیرون از اپیزود)، start، continuation، expansion، subsidence، unknown.
-آستانه‌ها از notify_config.json → change_mode خوانده می‌شوند تا مسیر اعلان موازی ساخته نشود
+آستانه‌ها از runtime_config.json → change_mode خوانده می‌شوند برای بازسازی اپیزودهای تاریخی
 (enter/exit/jump/breadth_jump)؛ اگر نبود، همان پیش‌فرض‌های evaluate_change_mode (70/60/10/2).
 
 قواعد روزانه (به ترتیب):
@@ -35,7 +35,7 @@ BASE = Path(__file__).parent
 
 def settings(cfg: dict, notify_cfg: dict | None = None) -> dict:
     if notify_cfg is None:
-        p = BASE / "notify_config.json"
+        p = BASE / "runtime_config.json"
         try:
             notify_cfg = json.loads(p.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
@@ -49,7 +49,7 @@ def settings(cfg: dict, notify_cfg: dict | None = None) -> dict:
         "breadth_jump": float(lc.get("breadth_jump", cm.get("breadth_jump", 2))),
         "end_days": int(lc.get("end_days", 2)),
         "min_coverage": float(lc.get("min_coverage", (cfg.get("health") or {}).get("min_coverage", 0.5))),
-        "thresholds_source": "config.lifecycle" if lc else ("notify_config.change_mode" if cm else "defaults"),
+        "thresholds_source": "config.lifecycle" if lc else ("runtime_config.change_mode" if cm else "defaults"),
     }
 
 

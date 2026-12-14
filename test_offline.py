@@ -18,13 +18,12 @@ import config_check
 import features
 import lead_lag
 import main
-import notify
 import provenance
 import scoring
 from scripts import new_source_report, probe_sources
 from tests import test_parsers
 
-OLD_SUMMARY_KEYS = {  # کلیدهای v8؛ نباید حذف شوند (notify.py به آن‌ها وابسته است)
+OLD_SUMMARY_KEYS = {  # کلیدهای v8؛ نباید حذف شوند
     "date", "last_day", "last_hist_day", "score_all", "level_all", "score_hist", "level_hist",
     "breadth_all", "n_groups_all", "breadth_hist", "n_groups_hist", "threshold", "groups",
     "top", "episodes", "warnings"}

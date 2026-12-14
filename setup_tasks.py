@@ -1,10 +1,10 @@
-"""ساخت وظایف Task Scheduler ویندوز: لاگ‌گیری هر ۱۵ دقیقه و ۸ اعلان روزانه.
+"""ساخت وظایف Task Scheduler ویندوز: لاگ‌گیری هر ۱۵ دقیقه و محاسبه‌ی ساعتی.
 
 python setup_tasks.py              فقط دستورها را چاپ کن
 python setup_tasks.py --apply      وظایف را بساز (فقط ویندوز)
 python setup_tasks.py --remove     همه‌ی وظایف را پاک کن
 python setup_tasks.py --with-ais   لاگ‌گیری AIS (کلید AISSTREAM_API_KEY لازم است) را هم اضافه کن
-ساعت اعلان‌ها و فاصله‌ی لاگ‌گیری در notify_config.json است.
+فاصله‌ی لاگ‌گیری در runtime_config.json است.
 """
 import argparse
 import json
@@ -21,17 +21,14 @@ def python_path():
 
 
 def build(with_ais):
-    cfg = json.loads((BASE / "notify_config.json").read_text(encoding="utf-8"))
+    cfg = json.loads((BASE / "runtime_config.json").read_text(encoding="utf-8"))
     py = python_path()
     items = [("TI_AdsbLog", ["/sc", "minute", "/mo", str(cfg.get("log_every_minutes", 15))],
               f'"{py}" "{BASE / "adsb_logger.py"}" --once')]
     if with_ais:
         items.append(("TI_AisLog", ["/sc", "minute", "/mo", str(cfg.get("log_every_minutes", 15))],
                       f'"{py}" "{BASE / "ais_logger.py"}" --once'))
-    for t in cfg["times"]:
-        hh, mm = t.split(":")
-        items.append((f"TI_Notify_{hh}{mm}", ["/sc", "daily", "/st", f"{int(hh):02d}:{int(mm):02d}"],
-                      f'"{BASE / "run_notify.bat"}"'))
+    items.append(("TI_Hourly", ["/sc", "hourly", "/mo", "1"], f'"{py}" "{BASE / "main.py"}"'))
     cmds = [["schtasks", "/create", "/f", "/tn", name, *sched, "/tr", tr] for name, sched, tr in items]
     return [n for n, _, _ in items], cmds
 

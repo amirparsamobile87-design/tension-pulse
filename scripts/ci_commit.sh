@@ -6,7 +6,7 @@ msg="${1:-data update}"
 git config user.name "tension-index-bot"
 git config user.email "tension-index-bot@users.noreply.github.com"
 
-for p in logs data output/notify_state.json dashboard/index.html LOG.md; do
+for p in logs data dashboard/index.html LOG.md; do
   if [ -e "$p" ]; then git add "$p"; fi
 done
 

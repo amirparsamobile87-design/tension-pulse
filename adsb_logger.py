@@ -36,12 +36,12 @@ def load_cfg(path=None):
 
 
 def check_log_origin(force=False, notify_cfg_path=None):
-    """محافظ تک‌مسیر لاگ‌گیری: اگر LOG_ORIGIN با logging.primary در notify_config.json نخواند،
+    """محافظ تک‌مسیر لاگ‌گیری: اگر LOG_ORIGIN با logging.primary در runtime_config.json نخواند،
     فقط هشدار می‌دهد و چیزی نمی‌نویسد (مگر با --force)."""
     origin = os.environ.get("LOG_ORIGIN", "").strip().lower()
     if not origin or force:
         return True
-    p = Path(notify_cfg_path) if notify_cfg_path else BASE / "notify_config.json"
+    p = Path(notify_cfg_path) if notify_cfg_path else BASE / "runtime_config.json"
     primary = ""
     if p.exists():
         try:
@@ -374,7 +374,7 @@ def selftest():
 
     # تست محافظ LOG_ORIGIN
     with tempfile.TemporaryDirectory() as tmp3:
-        ncfg_p = Path(tmp3) / "notify_config.json"
+        ncfg_p = Path(tmp3) / "runtime_config.json"
         ncfg_p.write_text(json.dumps({"logging": {"primary": "github"}}), encoding="utf-8")
         old_origin = os.environ.get("LOG_ORIGIN")
         try:

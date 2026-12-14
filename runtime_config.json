@@ -1,0 +1,12 @@
+{
+  "logging": {
+    "primary": "github"
+  },
+  "log_every_minutes": 15,
+  "change_mode": {
+    "enter": 65,
+    "exit": 55,
+    "jump": 6,
+    "breadth_jump": 1
+  }
+}

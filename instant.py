@@ -1,4 +1,4 @@
-"""Private on-demand rescoring. No Telegram, published reports, or snapshot writes."""
+"""Private on-demand rescoring. No published report or snapshot writes."""
 
 import argparse
 import hmac

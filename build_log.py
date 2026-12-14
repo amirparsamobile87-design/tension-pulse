@@ -34,10 +34,10 @@ def md(df, max_rows=None):
 def build():
     out = ["# لاگ کامل پروژه‌ی شاخص تنش\n", "این فایل خودکار ساخته می‌شود؛ دستی ویرایشش نکن.\n"]
 
-    state = BASE / "output" / "notify_state.json"
+    state = BASE / "output" / "summary.json"
     if state.exists():
         st = json.loads(state.read_text(encoding="utf-8"))
-        out.append(f"**آخرین اعلان:** {st.get('ts')} ، امتیاز {st.get('score_all')} ، گستردگی {st.get('breadth_all')}\n")
+        out.append(f"**آخرین اجرا:** {st.get('generated_tehran')} ، امتیاز {st.get('score_all')} ، گستردگی {st.get('breadth_all')}\n")
 
     hist = read("logs/history.csv")
     out.append("\n## ۱) تاریخچه‌ی امتیاز (هر اجرای شاخص)\n")
@@ -46,7 +46,7 @@ def build():
         cols = [c for c in ["ts_local", "score_all", "level_all", "breadth_all", "n_groups_all", "top", "warnings", "git_sha", "config_hash"] if c in hist.columns]
         out.append(md(hist[cols], 60))
     else:
-        out.append("_هنوز اجرایی ثبت نشده (از اولین اعلان بعد از به‌روزرسانی شروع می‌شود)._\n")
+        out.append("_هنوز اجرایی ثبت نشده (تاریخچه خالی است)._\n")
 
     polls = read("logs/polls.csv")
     out.append("\n## ۲) نمونه‌گیری‌های ADS-B\n")

@@ -23,8 +23,6 @@ BASE = Path(__file__).parent
 CHART_JS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"
 
 SENSITIVE_ENV_VARS = [
-    "TELEGRAM_BOT_TOKEN",
-    "TELEGRAM_CHAT_ID",
     "HEARTBEAT_URL",
     "AISSTREAM_API_KEY",
     "FIRMS_MAP_KEY",
@@ -34,7 +32,7 @@ SENSITIVE_ENV_VARS = [
 def assert_no_secrets(html_text: str, extra_forbidden: list[str] | None = None) -> None:
     """اطمینان از اینکه هیچ توکن، شناسه‌ی چت یا آدرس ضربان‌سنجی وارد HTML نشده است."""
     if re.search(r"bot\d+:[A-Za-z0-9_-]{10,}", html_text):
-        raise ValueError("خطای امنیتی: الگوی توکن ربات تلگرام در HTML داشبورد پیدا شد!")
+        raise ValueError("خطای امنیتی: الگوی کلید محرمانه در HTML داشبورد پیدا شد!")
 
     forbidden = list(extra_forbidden or [])
     for var in SENSITIVE_ENV_VARS:
@@ -527,7 +525,6 @@ def selftest() -> None:
 
         fake_tok = "987654:SECRET_BOT_TOKEN_XYZ"
         fake_hb = "https://hc-ping.com/secret-hb-12345"
-        os.environ["TELEGRAM_BOT_TOKEN"] = fake_tok
         os.environ["HEARTBEAT_URL"] = fake_hb
         try:
             res_path = build_dashboard(
@@ -537,7 +534,6 @@ def selftest() -> None:
                 extra_forbidden=[fake_tok, fake_hb],
             )
         finally:
-            os.environ.pop("TELEGRAM_BOT_TOKEN", None)
             os.environ.pop("HEARTBEAT_URL", None)
 
         assert res_path.exists()

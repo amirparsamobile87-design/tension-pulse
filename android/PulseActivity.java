@@ -59,7 +59,7 @@ public class PulseActivity extends Activity {
     }
     private void browser(String path){
         try{
-            Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse(PORTAL+path));
+            Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse(path.startsWith("https://") ? path : PORTAL+path));
             Bundle tab=new Bundle();
             tab.putBinder("android.support.customtabs.extra.SESSION",null);
             tab.putInt("android.support.customtabs.extra.TOOLBAR_COLOR",Color.parseColor("#073e3d"));
@@ -84,6 +84,8 @@ public class PulseActivity extends Activity {
         status=text("محاسبه با درخواست شما",17,"#12383a","#ffffff");
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         info=text("برای محاسبه‌ی آنلاین، صفحه‌ی خصوصی در مرورگر باز می‌شود. در آن صفحه «محاسبه‌ی الآن» را بزنید.",15,"#375c5c","#eef5f2");
+        button("نتایج ساعتی و اجرای دستی در GitHub",v->browser(
+            "https://github.com/amirparsamobile87-design/tension-pulse/actions/workflows/hourly.yml"));
         if(!PORTAL.isEmpty()){
             button("محاسبه‌ی آنلاین در مرورگر",v->browser("instant"));
             button("داشبورد آزمایشی",v->browser("v15/"));

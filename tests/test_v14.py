@@ -10,7 +10,6 @@ import json
 import tempfile
 import zlib
 from pathlib import Path
-from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -23,7 +22,6 @@ import interpretation
 import lifecycle
 import main
 import narrative_gap
-import notify
 import scoring
 import snapshots
 import timeutil
@@ -202,12 +200,9 @@ def test_target_window_rules():
 def test_issued_ledger_separate_and_idempotent():
     with tempfile.TemporaryDirectory() as tmp:
         led = Path(tmp) / "alerts_ledger.csv"
-        sm = {"last_day": "2026-11-16", "score_all": 80.0, "input_hash": "abc", "data_mode": "REAL_DATA"}
-        assert notify.record_issued_alert(led, sm, "score_jump", pd.Timestamp("2026-11-16T10:00Z"))
-        assert not notify.record_issued_alert(led, sm, "score_jump", pd.Timestamp("2026-11-16T12:00Z"))
-        assert not notify.record_issued_alert(led, sm, "min_interval_heartbeat", pd.Timestamp("2026-11-16T12:00Z"))
-        assert not notify.record_issued_alert(led, {**sm, "data_mode": "SYNTHETIC_TEST"}, "score_jump",
-                                              pd.Timestamp("2026-11-16T12:00Z"))
+        row = dict(alert_id="archived", alert_date="2026-11-16", kind="issued", score_all=80.0)
+        assert alerts.append_ledger(led, row)
+        assert not alerts.append_ledger(led, row)
         assert alerts.issued_alert_dates(led) == [pd.Timestamp("2026-11-16")]
         (Path(tmp) / "logs").mkdir()
         led.rename(Path(tmp) / "logs" / "alerts_ledger.csv")
@@ -274,8 +269,7 @@ def test_snapshot_dedupe_and_replay():
         assert sm1["input_hash"] == sm2["input_hash"]
         man = snapshots.SnapshotStore(snap).load_manifest(snapshots.SnapshotStore(snap).list_runs()[-1])
         assert man["inputs"]["gold"]["status"] == "fetch_error" and man["inputs"]["oil_brent"]["fetched_utc"].endswith("Z")
-        with patch.object(notify, "send_message", side_effect=AssertionError("replay must not send")):
-            res = replay.replay(snapshot_dir=snap, outdir=Path(tmp) / "replay", data_dir=Path(tmp) / "data")
+        res = replay.replay(snapshot_dir=snap, outdir=Path(tmp) / "replay", data_dir=Path(tmp) / "data")
         rsm = json.loads((Path(tmp) / "replay" / "summary.json").read_text(encoding="utf-8"))
         assert rsm["data_mode"] == "REPLAY" and abs(rsm["score_all"] - sm2["score_all"]) < 1e-9
         assert res["input_hash_replay"] == res["input_hash_original"]
@@ -283,32 +277,6 @@ def test_snapshot_dedupe_and_replay():
         assert len(snapshots.SnapshotStore(snap).list_runs()) <= 2                # replay records nothing
         assert (out1 / "summary.json").exists()
 
-
-def test_restart_and_duplicate_notifications():
-    cfg = {"change_mode": {"enabled": True, "enter": 70, "exit": 60, "jump": 10, "breadth_jump": 2,
-                           "min_interval_hours": 12}}
-    t0 = pd.Timestamp("2026-11-17T10:00").to_pydatetime()
-    lc = {"state": "start", "episode_id": "EP-20261117", "notification_key": "EP-20261117:start:2026-11-17"}
-    summ = {"score_all": 66.0, "breadth_all": 2, "input_hash": "h1", "lifecycle": lc, "z_all": {}}
-    prev = {"ts": "2026-11-17T09:00:00", "score_all": 64.0, "breadth_all": 2, "above_threshold": False}
-    ok, why, _ = notify.evaluate_change_mode(summ, prev, cfg, t0)
-    assert ok and why == "lifecycle_start", why
-    with tempfile.TemporaryDirectory() as tmp:
-        sp = Path(tmp) / "notify_state.json"
-        notify.save_state(sp, summ, t0, extra_state=prev)
-        st = notify.load_state(sp)                                                # restart
-    ok2, why2, _ = notify.evaluate_change_mode(summ, st, cfg, t0)
-    assert not ok2 and why2 == "duplicate_input", why2
-    ok3, why3, _ = notify.evaluate_change_mode({**summ, "input_hash": "h2"}, st, cfg, t0)
-    assert not ok3, why3                                                          # same lifecycle key -> no repeat
-    unk = {"score_all": 10.0, "breadth_all": 0, "status": {"state": "unknown"}}
-    _, _, above = notify.evaluate_change_mode(unk, {**st, "above_threshold": True}, cfg, t0)
-    assert above is True                                                          # unknown != calm
-
-
-# ---------------------------------------------------------------------------
-# §6 unknown status / zero coverage / stale / no history
-# ---------------------------------------------------------------------------
 
 def test_unknown_status_zero_coverage_and_no_history():
     cfg = main.load_config()
@@ -421,7 +389,7 @@ def test_lifecycle_transitions():
     assert eps[0]["end"] == "2026-01-08" and eps[0]["status"] == "closed"
     assert "پوشش" in lifecycle.explain(rows[6], rows[5])
     s2 = lifecycle.settings({}, {"change_mode": {"enter": 65, "exit": 55}})
-    assert (s2["enter"], s2["exit"], s2["thresholds_source"]) == (65.0, 55.0, "notify_config.change_mode")
+    assert (s2["enter"], s2["exit"], s2["thresholds_source"]) == (65.0, 55.0, "runtime_config.change_mode")
 
 
 def test_review_queue_and_dossier():
@@ -430,33 +398,10 @@ def test_review_queue_and_dossier():
         dd.mkdir()
         (dd / "events.csv").write_text("date,category,level,note\n2026-11-16,carrier,2,SYNTHETIC test note\n",
                                        encoding="utf-8")
-        calls = []
-
-        class R:
-            status_code = 200
-
-            def __init__(self, b):
-                self._b = b
-
-            def json(self):
-                return self._b
-
-        upd = {"ok": True, "result": [
-            {"update_id": 1, "message": {"chat": {"id": 999}, "text": "/review EP-20261116 data-error hack"}},
-            {"update_id": 2, "message": {"chat": {"id": 42}, "text": "/review EP-20261116 insufficient-evidence synthetic"}},
-            {"update_id": 3, "message": {"chat": {"id": 42}, "text": "/review EP-20261116 maybe"}},
-            {"update_id": 4, "message": {"chat": {"id": 42}, "text": "/note EP-20261116 alt: synthetic alt doc=https://example.org/x"}},
-            {"update_id": 5, "message": {"chat": {"id": 42}, "text": "/queue"}},
-        ]}
-
-        def post(url, data=None, timeout=None, proxies=None):
-            if url.endswith("/getUpdates"):
-                return R(upd)
-            calls.append(data)
-            return R({"ok": True})
-        st = notify.process_telegram_commands("1:x", "42", {}, {}, post=post, log_fn=lambda _: None,
-                                              now_utc=pd.Timestamp("2026-11-17T08:00Z"), review_dir=dd)
-        assert st["update_offset"] == 5 and len(calls) == 4
+        now = pd.Timestamp("2026-11-17T08:00Z")
+        dossier.add_review(dd / "reviews.csv", "EP-20261116", "insufficient-evidence", "synthetic", now, "rv-local")
+        dossier.add_note(dd / "analyst_notes.csv", "EP-20261116", "synthetic alt", now,
+                         kind="alternative_explanation", doc="https://example.org/x")
         rv = dossier.reviews_for(dd / "reviews.csv", "EP-20261116")
         assert [r["verdict"] for r in rv] == ["insufficient-evidence"] and "42" not in rv[0]["reviewer"]
         nt = dossier.notes_for(dd / "analyst_notes.csv", "EP-20261116")
@@ -502,7 +447,7 @@ ALL = [
     test_coverage_outage_never_improves, test_pipeline_outage_keeps_denominator, test_health_states_distinguished,
     test_shared_path_and_sensitivity_base, test_target_window_rules, test_issued_ledger_separate_and_idempotent,
     test_calendar_units_and_tz, test_missing_and_partial_day_in_pipeline, test_snapshot_dedupe_and_replay,
-    test_restart_and_duplicate_notifications, test_unknown_status_zero_coverage_and_no_history,
+    test_unknown_status_zero_coverage_and_no_history,
     test_decomposition, test_narrative_gap_states, test_evidence_clustering, test_interpretation_limits,
     test_lifecycle_transitions, test_review_queue_and_dossier, test_dossier_from_pipeline,
 ]

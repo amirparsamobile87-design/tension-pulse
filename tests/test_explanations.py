@@ -6,7 +6,6 @@ import pytest
 import alerts
 import build_dashboard
 import decompose
-import notify
 import observations
 import scoring
 
@@ -34,8 +33,7 @@ def test_subsets():
     assert r["group_dependency"]["group"] == "a"
     assert r["group_dependency"]["score"] == pytest.approx(scoring.to_score(.5))
     assert r["shared_change"]["delta"] == pytest.approx(scoring.to_score(4) - scoring.to_score(1))
-    r["z_all"] = {"a": 4}
-    assert "منابع مشترک" in " ".join(notify._why_today_lines(r, {"z_all": {"a": 1}}))
+    assert "منابع مشترک" in build_dashboard.explanations(r)
     low = explain([[1, 1, None], [4, None, 1]], .6)
     assert low["shared_change"]["coverage"] == .5 and low["shared_change"]["delta"] is None
     assert low["group_dependency"] is None

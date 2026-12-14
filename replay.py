@@ -1,8 +1,7 @@
 """بازپخش آفلاین یک اجرای ثبت‌شده: python replay.py [--run RUN_ID] [--list] [--snapshots DIR] [--out DIR]
 
 - فقط از snapshots/ (مانیفست + اشیای content-addressed) می‌خواند؛ به اینترنت وصل نمی‌شود.
-- هیچ پیام تلگرامی نمی‌فرستد (notify.py را import نمی‌کند)، به logs/alerts_ledger.csv و
-  output/notify_state.json دست نمی‌زند و خروجی منتشرشده (output/summary.json) را بازنویسی نمی‌کند:
+- به logs/alerts_ledger.csv دست نمی‌زند و خروجی منتشرشده (output/summary.json) را بازنویسی نمی‌کند:
   خروجی در output/replays/<run_id>/ نوشته می‌شود و برچسب MODE: REPLAY دارد.
 - پیکربندی همان اجرای اصلی (ذخیره‌شده در مانیفست) استفاده می‌شود، مگر --current-config.
 """
