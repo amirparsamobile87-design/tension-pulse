@@ -11,6 +11,7 @@ import collectors
 import config_check
 import decompose
 import observations
+import insights
 import dossier
 import evidence
 import features
@@ -712,7 +713,19 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
     })
     (out / "run_meta.json").write_text(json.dumps(
         {"mode": data_mode, "date": f"{today:%Y-%m-%d}"}, ensure_ascii=False), encoding="utf-8")
+    try:
+        insights.capture(out, summary, cfg, Z, raws)
+    except (OSError, ValueError, TypeError) as err:
+        summary["analysis_error"] = type(err).__name__
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Optional local exports must never interrupt the notification pipeline.
+    studio_cfg = cfg.get("studio") or {}
+    if studio_cfg.get("enabled") and data_mode != "REPLAY":
+        try:
+            import studio
+            studio.build(out, out / "studio", pdf=studio_cfg.get("pdf", True))
+        except Exception as err:
+            print(f"خطای ساخت داشبورد خصوصی: {type(err).__name__}", file=sys.stderr)
     return report
 
 

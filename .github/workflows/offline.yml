@@ -14,8 +14,8 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: python -m pip install -r requirements.txt pytest
-      - run: python -m pytest -q tests/test_explanations.py tests/test_parsers.py
+      - run: python -m pip install -r requirements.txt pytest Pillow
+      - run: python -m pytest -q tests/test_explanations.py tests/test_parsers.py tests/test_studio.py
       - run: python -m tests.test_v14
       - run: python test_offline.py
       - run: python demo.py

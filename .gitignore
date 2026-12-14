@@ -9,3 +9,6 @@ output/*
 # نسخه‌های داده‌ی ورودی برای بازپخش (ممکن است حجیم باشد؛ در مخزن عمومی نمی‌ماند)
 snapshots/
 logs/receipts.sqlite3*
+
+studio-private/
+studio-demo/

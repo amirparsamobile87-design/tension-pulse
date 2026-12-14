@@ -1,0 +1,2 @@
+Pillow>=10
+weasyprint>=62

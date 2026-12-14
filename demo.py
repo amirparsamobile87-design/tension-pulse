@@ -13,18 +13,26 @@ ROOT = Path(__file__).parent
 TITLES = ["روز عادی", "جهش امتیاز", "قطع چند منبع"]
 
 
-def card(scenario, directory):
+def card(scenario, directory, studio=False):
     groups = ["بازار", "توجه", "رسانه", "ارتباطات"]
     cfg = main.load_config()
     cfg["streams"] = [dict(name=f"demo{i}", group=g, weight=1, direction=1,
                            source="csv", path="synthetic", history=True)
                       for i, g in enumerate(groups)]
+    if studio:
+        cfg["streams"][0]["weight"] = 1.8
     cfg["civil_cancellations"] = dict(enabled=True, path="demo/synthetic_flights.csv")
 
     def synthetic(stream, start, end):
         index = pd.date_range(start, end - pd.Timedelta(days=1))
         i = groups.index(stream["group"])
         values = np.random.default_rng(i).normal(100, 2, len(index))
+        if studio:
+            values[-365:-1] += 9 * np.maximum(0, np.sin(np.arange(364) / 8))
+            values[-140:-137] = np.nan
+            if i:
+                values[-5] = np.nan
+            values[-25] = 120
         values[-1] = 100 + i / 2
         if scenario == 1:
             values[-1] += 28 if i == 0 else 13
