@@ -19,6 +19,7 @@ import requests
 
 import collectors
 import main
+import public_data
 import timeutil
 
 POOL = ThreadPoolExecutor(max_workers=12)
@@ -69,6 +70,11 @@ def calculate(progress, fetch=None, cfg=None, budget=90):
     failures = {}
     streams = [s for s in cfg["streams"] if s.get("enabled", True)]
     today = timeutil.utc_now().tz_localize(None).normalize()
+    context = (
+        public_data.start(today.date(), cache_dir)
+        if fetch is None and cache_dir
+        else {}
+    )
     progress(0, len(streams))
     pending = {}
     ready = {}
@@ -146,6 +152,7 @@ def calculate(progress, fetch=None, cfg=None, budget=90):
         counts[reason] = counts.get(reason, 0) + 1
     return dict(
         diagnostics=diagnostics,
+        public_context=public_data.finish(context),
         mode=sm["data_mode"],
         finished=timeutil.fmt_tehran(timeutil.utc_now()),
         day=sm["last_day"],

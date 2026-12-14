@@ -20,6 +20,8 @@ progress{width:100%;accent-color:#077461}summary{cursor:pointer}#status{margin-t
 <p>در هر اجرا منابع دوباره بررسی می‌شوند. داده‌های روزانه ممکن است بین دو درخواست تغییر نکنند.</p>
 <details><summary>اتصال به سرور شخصی</summary><input type="password" id="token" autocomplete="off" placeholder="کلید دسترسی سرور"></details>
 </section>
+<section id="public" hidden><b>داده‌های عمومی مکمل</b>
+<p>این مشاهده‌ها در امتیاز و درصد پوشش حساب نمی‌شوند.</p><div id="observations"></div></section>
 <small>امتیاز میزان فاصله از خط پایه را نشان می‌دهد. پوشش کم به معنی آرامش نیست.</small></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -32,7 +34,7 @@ async function request(path,method){
  return response.json();
 }
 async function run(id){
- $('go').disabled=true;
+ $('public').hidden=true;$('go').disabled=true;
  $('status').textContent='در حال اتصال…';$('score').textContent='—';
  $('details').textContent='در انتظار داده‌ی تازه';$('label').textContent='در حال محاسبه';
  try{
@@ -55,6 +57,14 @@ async function run(id){
  if(r.reference&&r.reference!==r.day)rows.push('آخرین امتیاز با پوشش کافی '+fmt(r.reference_score)+' در '+r.reference);
  if(!r.reference)rows.push('روز معتبر در دسترس نیست');
  $('details').replaceChildren(...rows.map(s=>{const p=document.createElement('div');p.textContent=s;return p}));
+ const extra=r.public_context||[];
+ $('observations').replaceChildren(...extra.map(o=>{
+   const p=document.createElement('p');
+   const note=o.state==='previous'?' · آخرین مشاهده، دریافت ناموفق':o.state==='cached'?' · ذخیره‌شده':'';
+   p.textContent=o.label+' — '+(o.value==null?'نامشخص':fmt(o.value)+' · '+o.day+' · '+fmt(o.lag)+' روز قبل'+note);
+   return p;
+ }));
+ $('public').hidden=!extra.length;
  $('status').textContent='بررسی تمام شد.';
  }catch(e){
  $('label').textContent='امتیاز نامشخص';$('details').textContent='نتیجه‌ی تازه در دسترس نیست.';

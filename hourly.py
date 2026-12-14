@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 
 import instant
+import public_data
 
 
 def report(result):
@@ -45,6 +46,11 @@ def report(result):
             f"{labels.get(code, code)} ({n})" for code, n in sorted(counts.items())
         )
         lines.append(f"- {provider} — {details}")
+    if result.get("public_context"):
+        lines.extend(["", "### داده‌های عمومی مکمل · خارج از امتیاز و پوشش", ""])
+        lines.extend(
+            "- " + public_data.display(row) for row in result["public_context"]
+        )
     return "\n".join(lines) + "\n"
 
 

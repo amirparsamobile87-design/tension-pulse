@@ -149,6 +149,19 @@ public class PulseActivity extends Activity {
                     details="عدد خام با پوشش یا تازگی ناکافی "+numbers.format(r.getDouble("raw_score"))+" از ۱۰۰\n"+details;
                 if(!r.isNull("reference")&&!r.getString("day").equals(r.getString("reference")))
                     details+="\nآخرین امتیاز با پوشش کافی "+numbers.format(r.getDouble("reference_score"))+" در "+r.getString("reference");
+                org.json.JSONArray extra=r.optJSONArray("public_context");
+                if(extra!=null && extra.length()>0){
+                    details+="\n\nداده‌های عمومی مکمل · خارج از امتیاز و پوشش";
+                    for(int i=0;i<extra.length();i++){
+                        JSONObject row=extra.getJSONObject(i);
+                        details+="\n\n"+row.getString("label")+" — ";
+                        if(row.isNull("value")){details+="نامشخص";continue;}
+                        details+=numbers.format(row.getLong("value"))+" · "+row.getString("day")
+                                +" · "+numbers.format(row.getInt("lag"))+" روز قبل";
+                        if("previous".equals(row.getString("state")))details+=" · آخرین مشاهده، دریافت ناموفق";
+                        if("cached".equals(row.getString("state")))details+=" · ذخیره‌شده";
+                    }
+                }
                 String result=details;
                 runOnUiThread(()->{score.setText(value);status.setText(label);info.setText(result);});
             }catch(Exception e){
