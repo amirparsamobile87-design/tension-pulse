@@ -467,6 +467,10 @@ def _why_today_lines(summary, prev, top_k=3):
     if not deltas:
         return []
     lines = ["", "چرا امروز؟ (بیشترین تغییر نسبت به اعلان قبلی):"]
+    shared = summary.get("shared_change")
+    if shared:
+        value = "نامشخص" if shared["delta"] is None else f"{shared['delta']:+.1f}"
+        lines.append(f"  منابع مشترک ({shared['start']} تا {shared['end']}) {value}")
     for _, dz, name, z0, z1 in deltas[:top_k]:
         lines.append(f"  • {name}: {dz:+.1f}  ({z0:+.1f} → {z1:+.1f})")
     return lines

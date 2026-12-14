@@ -114,13 +114,17 @@ def prediction_market_series(market_id, start, end, api_url=None):
     return s.loc[(s.index >= pd.Timestamp(start).normalize()) & (s.index <= pd.Timestamp(end).normalize())]
 
 
-def csv_series(path):
-    """داده‌ی خودت: فایل CSV با دو ستون date و value."""
+def csv_daily(path):
+    """خواندن ستون‌های یک فایل روزانه با شاخص تاریخ."""
     p = Path(path)
     if not p.is_absolute():
         p = Path(__file__).parent / p
     df = pd.read_csv(p, parse_dates=["date"])
-    s = df.set_index("date")["value"].astype(float).sort_index()
+    return df.set_index("date").sort_index()
+
+
+def csv_series(path):
+    s = csv_daily(path)["value"].astype(float)
     return s.resample("D").mean()
 
 

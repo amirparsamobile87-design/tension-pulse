@@ -121,7 +121,8 @@ def evaluate(alert_dates, targets, today, kind, horizon=3, episode_gap=3, eval_s
         raise ValueError(f"kind باید یکی از {KINDS} باشد")
     today = _d(today)
     ts = sorted({_d(x) for x in targets if _d(x) <= today})
-    eps = group_alert_episodes(alert_dates, episode_gap)
+    eps = group_alert_episodes([d for d in alert_dates if _d(d) <= today and
+                                (eval_start is None or _d(d) >= _d(eval_start))], episode_gap)
     alerts, episodes = [], []
     for ep in eps:
         rows = [classify_alert(t, ts, today, horizon) for t in ep]
@@ -150,7 +151,17 @@ def evaluate(alert_dates, targets, today, kind, horizon=3, episode_gap=3, eval_s
         win = [a for a in all_alerts if e - pd.Timedelta(days=horizon) <= a <= e - pd.Timedelta(days=1)]
         (detected if win else missed).append(f"{e:%Y-%m-%d}")
     count = lambda xs, k: sum(1 for x in xs if x["outcome"] == k)  # noqa: E731
+    # An early hit may already be known, but its episode is still open.
+    eligible = [ep for ep in episodes if (_d(ep["end"]) + pd.Timedelta(days=horizon)) <= today]
+    n = len(eligible)
+    rates = {}
+    for outcome in ("hit", "no_event"):
+        hits = count(eligible, outcome)
+        rates[outcome] = dict(numerator=hits, denominator=n, rate=hits / n if n else None)
     return {
+        "rates": rates, "eligible_episodes": n,
+        "observation_days": (today - start).days + 1 if start is not None else None,
+        "start": str(start.date()) if start is not None else None, "end": str(today.date()),
         "kind": kind, "horizon_days": int(horizon), "episode_gap_days": int(episode_gap),
         "alerts": alerts, "episodes": episodes,
         "counts": {
@@ -169,8 +180,15 @@ def evaluate(alert_dates, targets, today, kind, horizon=3, episode_gap=3, eval_s
 def describe(ev: dict) -> list[str]:
     c = ev["counts"]
     name = "هشدارهای واقعاً صادرشده" if ev["kind"] == "issued" else "هشدارهای بازسازی‌شده (بک‌تست، صادر نشده)"
-    if c["alerts"] == 0 and not (ev["targets_missed"] or ev["targets_detected"]):
-        return [f"  {name}: هشدار یا رویداد هدفی برای ارزیابی نیست"]
-    return [f"  {name}: {c['alerts']} هشدار در {c['episodes']} اپیزود — اصابت {c['episode_hits']}، "
-            f"بدون رویداد {c['episode_no_event']}، نابالغ {c['episode_immature']}، هم‌روز {c['alert_same_day']}؛ "
-            f"رویداد هدف ازدست‌رفته {c['targets_missed']}، شناسایی‌شده {c['targets_detected']}"]
+    lines = [f"  {name} — {c['alerts']} هشدار در {c['episodes']} اپیزود — اصابت {c['episode_hits']}، "
+             f"بدون رویداد {c['episode_no_event']}، نابالغ {c['episode_immature']}، هم‌روز {c['alert_same_day']}، "
+             f"هدف ازدست‌رفته {c['targets_missed']}، شناسایی‌شده {c['targets_detected']}"]
+    period = (f"{ev['observation_days']} روز ({ev['start']} تا {ev['end']})"
+              if ev.get("start") else "بازه‌ی نامشخص")
+    for key, label in (("hit", "اصابت"), ("no_event", "بدون رویداد")):
+        r = ev.get("rates", {}).get(key)
+        if r:
+            value = "نامشخص" if r["rate"] is None else f"{100*r['rate']:.1f}٪"
+            lines.append(f"    نرخ {label} {value} — {r['numerator']} از {r['denominator']} "
+                         f"اپیزود واجد شرایط در {period}")
+    return lines

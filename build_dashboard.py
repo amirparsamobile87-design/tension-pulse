@@ -57,6 +57,66 @@ def _clean_list(series: pd.Series) -> list[float | None]:
     return out
 
 
+UNKNOWN = "نامشخص"
+STATES = {"ok": "سالم", "stale": "داده‌ی کهنه", "fetch_error": "خطای دریافت",
+          "insufficient_history": "سابقه‌ی ناکافی", "incomplete_day": "روز ناقص",
+          "rejected": "رد شده", "low_confidence": "کم‌اعتماد"}
+
+
+def reference(summary):
+    if "reference_day" not in summary:
+        return summary.get("last_day") or "—"
+    return summary["reference_day"] or "روز معتبر در دسترس نیست"
+
+
+def score_details(s):
+    status = s.get("status") or {}
+    state = status.get("label") or STATES.get(status.get("state"), UNKNOWN)
+    coverage = s.get("coverage_all")
+    pct = UNKNOWN if coverage is None else f"{coverage:.0%}"
+    day = s.get("last_day") or s.get("date") or UNKNOWN
+    lines = [f"داده‌ی {day} · پوشش {pct}", state]
+    if status.get("last_day_complete") is False:
+        lines.append("روز ناقص")
+    lines.append(f"آخرین به‌روزرسانی {s.get('generated_tehran') or UNKNOWN}")
+    if s.get("reference_day") and s.get("score_reference_day") is not None:
+        lines.append(f"آخرین امتیاز معتبر {s['score_reference_day']:.1f} در {reference(s)}")
+    return "<br>".join(map(html.escape, lines))
+
+
+def explanations(s):
+    group = s.get("group_dependency")
+    value = UNKNOWN
+    if group:
+        delta = group["delta"]
+        direction = "افزایش" if delta > 0 else "کاهش" if delta < 0 else "بدون تغییر"
+        value = (f"در {reference(s)} با حذف {group['group']} امتیاز به {group['score']:.1f} "
+                 f"می‌رسد ({direction} {abs(delta):.1f})")
+    lines = [("وابستگی به یک گروه", value)]
+    change = s.get("shared_change")
+    value = UNKNOWN
+    if change:
+        delta = UNKNOWN if change["delta"] is None else f"{change['delta']:+.1f}"
+        value = (f"{delta} · تغییر کل {change['total']:+.1f} · پوشش مشترک {change['coverage']:.0%}"
+                 f" · از {change['start']} تا {change['end']}")
+    lines.append(("تغییر روی منابع مشترک", value))
+    counts = (s.get("receipt_delay") or {}).get("counts")
+    lines.append(("تأخیر دریافت داده", UNKNOWN if not counts else
+                  f"به‌موقع {counts['on_time']} · دیررس {counts['late']} · بدون داده {counts['missing']}"
+                  f" · نامشخص {counts['unknown']}"))
+    flight = s.get("civil_cancellations")
+    if flight is not None:
+        ratio = UNKNOWN if flight.get("ratio") is None else (
+            f"{flight['ratio']:.2%} در برابر میانگین هم‌روزهای هفته {flight['baseline']:.2%}")
+        sample = flight.get("scheduled")
+        title = "لغو پروازهای تجاری (آزمایشی)"
+        if flight.get("synthetic"):
+            title += " · داده‌ی ساختگی"
+        lines.append((title,
+                      f"{flight.get('day', UNKNOWN)} · {ratio} · {sample if sample is not None else UNKNOWN} پرواز"))
+    return "".join(f"<p><strong>{name}</strong> — {html.escape(value)}</p>" for name, value in lines)
+
+
 def build_dashboard(
     scores_path: Path | None = None,
     summary_path: Path | None = None,
@@ -102,7 +162,9 @@ def build_dashboard(
 
     health_clean = []
     for h in summary.get("health") or []:
+        state = h.get("state") or ("stale" if h.get("stale") else h.get("status"))
         health_clean.append({
+            "label": STATES.get(state, UNKNOWN),
             "name": str(h.get("name", "")),
             "group": str(h.get("group", "")),
             "status": str(h.get("status", "")),
@@ -115,7 +177,7 @@ def build_dashboard(
     payload = {
         "meta": {
             "date": str(summary.get("date") or (dates[-1] if dates else "—")),
-            "reference_day": str(summary.get("reference_day") or summary.get("last_day") or "—"),
+            "reference_day": reference(summary),
             "score_all": summary.get("score_all"),
             "level_all": str(summary.get("level_all") or "—"),
             "score_hist": summary.get("score_hist"),
@@ -271,6 +333,7 @@ def build_dashboard(
         <div class="kpi-title">امتیاز کل (همه‌ی منابع)</div>
         <div class="kpi-val" id="kpiScoreAll">—</div>
         <div class="subtitle" id="kpiLevelAll">—</div>
+        <p class="subtitle">{score_details(summary)}</p>
       </div>
       <div class="card">
         <div class="kpi-title">امتیاز منابع دارای سابقه / لنگر صلح</div>
@@ -287,6 +350,11 @@ def build_dashboard(
         <div class="kpi-val" id="kpiCov">—</div>
         <div class="cov-bar-bg"><div class="cov-bar-fill" id="covFill" style="width: 0%"></div></div>
       </div>
+    </div>
+
+    <div class="card">
+      <h2>توضیح امتیاز</h2>
+      {explanations(summary)}
     </div>
 
     <div class="card">
@@ -334,7 +402,7 @@ def build_dashboard(
     document.getElementById("kpiCascade").textContent = "آبشاری ۳روزه: " + (m.breadth_cascade_3d != null ? Math.round(m.breadth_cascade_3d) : "—");
 
     const covPct = m.coverage_all != null ? Math.round(m.coverage_all * 100) : 0;
-    document.getElementById("kpiCov").textContent = covPct + "٪";
+    document.getElementById("kpiCov").textContent = m.coverage_all == null ? "نامشخص" : covPct + "٪";
     document.getElementById("covFill").style.width = Math.min(100, Math.max(0, covPct)) + "%";
 
     // پلاگین خطوط عمودی روی شروع جنگ‌ها و رویدادهای اضافه
@@ -430,10 +498,9 @@ def build_dashboard(
     const hb = document.getElementById("healthBody");
     (DATA.health || []).forEach(h => {{
       const tr = document.createElement("tr");
-      let stHtml = '<span class="badge-ok">✓ سالم</span>';
-      if (h.status === "rejected") stHtml = '<span class="badge-err">❌ رد شد</span>';
-      else if (h.stale) stHtml = '<span class="badge-warn">⚠️ کهنه</span>';
-      tr.innerHTML = `<td>${{h.name}}</td><td>${{h.group}}</td><td>${{stHtml}}</td><td>${{h.last_date}}</td><td>${{h.stale_days ?? "—"}}</td><td>${{h.n_obs}}</td>`;
+      for (const value of [h.name, h.group, h.label, h.last_date, h.stale_days ?? "—", h.n_obs]) {{
+        tr.insertCell().textContent = value;
+      }}
       hb.appendChild(tr);
     }});
   </script>

@@ -78,3 +78,45 @@ def describe(d: dict) -> list[str]:
     if any(c in d["causes"] for c in ("code_version_changed", "config_changed")):
         L.append("    ⚠️ نسخه‌ی کد یا پیکربندی بین دو اجرا عوض شده؛ بخشی از تغییر ممکن است از آن باشد")
     return L
+
+
+def explain_scores(Z, weights, groups, scores, valid_days, minimum, scale):
+    """Rescore subsets with their own denominators, including tone adjustment."""
+    import scoring
+
+    result = {"group_dependency": None, "shared_change": None}
+    days = valid_days.intersection(scores.dropna().index).sort_values()
+    if days.empty:
+        return result
+    day = days[-1]
+
+    def rescore(frame):
+        return scoring.to_score(scoring.composite(frame, weights), scale["center"], scale["steepness"])
+
+    row = Z.loc[[day]]
+    present = sorted({groups[n] for n in row.dropna(axis=1) if weights[n] > 0})
+    candidates = []
+    if len(present) >= 2:
+        for group in present:
+            rest = row[[n for n in row if groups[n] != group]]
+            active = [n for n in weights if groups[n] != group]
+            if scoring.coverage(rest, weights, active).iloc[0] < minimum:
+                break
+            score = float(rescore(rest).iloc[0])
+            candidates.append(dict(group=group, score=score, delta=score - float(scores[day])))
+        else:
+            result["group_dependency"] = max(candidates, key=lambda x: abs(x["delta"]))
+
+    if len(days) >= 2:
+        prev = days[-2]
+        pair = Z.loc[[prev, day]]
+        points = [scoring.contributions(pair, weights, d) for d in pair.index]
+        names = list(decompose(*points)["shared"])
+        coverage = sum(weights[n] for n in names) / sum(weights.values())
+        change = dict(start=str(prev.date()), end=str(day.date()), coverage=coverage,
+                      total=float(scores[day] - scores[prev]), delta=None)
+        if coverage >= minimum and coverage > 0:
+            a, b = map(float, rescore(pair[names]))
+            change.update(previous=a, current=b, delta=b - a)
+        result["shared_change"] = change
+    return result

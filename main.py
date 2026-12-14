@@ -10,6 +10,7 @@ import alerts
 import collectors
 import config_check
 import decompose
+import observations
 import dossier
 import evidence
 import features
@@ -166,6 +167,18 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
     min_hist_obs = int(cfg["min_baseline_days"])
     recorder = SnapshotRecorder(cfg, snapshot_dir, enabled=record)
 
+    receipt_path = logs_path / "receipts.sqlite3"
+    receipt_errors = set()
+
+    def tracked_fetch(stream, start, end):
+        series = fetcher(stream, start, end)
+        if real and record and stream.get("publication_utc"):
+            try:
+                observations.record_receipts(receipt_path, stream, series, timeutil.utc_now())
+            except Exception:
+                receipt_errors.add(stream["name"])
+        return series
+
     for st in cfg["streams"]:
         if not st.get("enabled", True):
             continue
@@ -177,8 +190,9 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
         fetched_utc = timeutil.utc_now()
         try:
             s = collectors.fetch_with_cache(
-                st_run, start, today, fetcher=fetcher, cache_dir=cache_dir, refresh_days=refresh_days
+                st_run, start, today, fetcher=tracked_fetch, cache_dir=cache_dir, refresh_days=refresh_days
             )
+            fetched_utc = timeutil.utc_now()
             s = s.copy()
             s.index = pd.DatetimeIndex(s.index).normalize()
             s = s[~s.index.duplicated(keep="last")].sort_index()
@@ -662,6 +676,14 @@ def run(cfg, fetcher=collectors.fetch_stream, today=None, outdir=None, logdir=No
         "health": health_rows,
         "provenance": prov,
     }
+    summary.update(decompose.explain_scores(Z, weights, groups, table["score_all"],
+                                             cov_ok.index, min_cov, sc))
+    summary["receipt_delay"] = observations.delays(
+        receipt_path, [streams_by_name[n] if real and record and n not in receipt_errors
+                       else {"name": n} for n in active_names], today, timeutil.utc_now())
+    if mode != "REPLAY":
+        summary["civil_cancellations"] = observations.cancellations(
+            cfg.get("civil_cancellations") or {}, today)
     summary["data_mode"] = data_mode
     summary["active_conflict"] = conflict
     # ---- v14 additive keys (old keys keep their meaning; see CHANGES_v14.md) ----
