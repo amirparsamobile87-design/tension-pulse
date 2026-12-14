@@ -12,3 +12,4 @@ logs/receipts.sqlite3*
 
 studio-private/
 studio-demo/
+android/*.apk

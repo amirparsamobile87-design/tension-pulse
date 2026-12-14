@@ -1,0 +1,66 @@
+<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نبض تنش | محاسبه‌ی الآن</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef5f2;color:#12383a;font:16px/1.95 Tahoma,sans-serif}
+main{width:min(94%,510px);margin:5vh auto}section{border-radius:24px;padding:24px;background:#fff;margin:16px 0}
+header{display:flex;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0}small{color:#486566}
+#result{background:#073e3d;color:white}strong{font-size:55px;display:block;color:#9cf3d2}
+button,input{width:100%;padding:13px;border:1px solid #c5dcd5;border-radius:14px;font:inherit}
+button{color:white;background:#067664;font-weight:bold;cursor:pointer}button:disabled{opacity:.55}
+progress{width:100%;accent-color:#077461}summary{cursor:pointer}#status{margin-top:12px}
+</style>
+<main><header><h1>نبض تنش</h1><small>محاسبه با درخواست شما</small></header>
+<section id="result" aria-live="polite">
+<span id="label">امتیاز فعالیت از ۱۰۰</span><strong id="score">—</strong>
+<div id="details">هنوز محاسبه‌ای انجام نشده است.</div></section>
+<section>
+<button id="go">محاسبه‌ی الآن</button>
+<div id="status" role="status"></div><progress hidden id="progress"></progress>
+<p>در هر اجرا منابع دوباره بررسی می‌شوند. داده‌های روزانه ممکن است بین دو درخواست تغییر نکنند.</p>
+<details><summary>اتصال به سرور شخصی</summary><input type="password" id="token" autocomplete="off" placeholder="کلید دسترسی سرور"></details>
+</section>
+<small>امتیاز میزان فاصله از خط پایه را نشان می‌دهد. پوشش کم به معنی آرامش نیست.</small></main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=x=>x==null?'—':x.toLocaleString('fa-IR',{maximumFractionDigits:1});
+async function request(path,method){
+ const headers={'X-Pulse':'1'};
+ if($('token').value)headers.Authorization='Bearer '+$('token').value;
+ const response=await fetch('/api/score'+path,{method,headers,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
+ if(!response.ok)throw Error(response.status===401?'دسترسی تأیید نشد.':'درخواست در دسترس نیست.');
+ return response.json();
+}
+async function run(id){
+ $('go').disabled=true;
+ $('status').textContent='در حال اتصال…';$('score').textContent='—';
+ $('details').textContent='در انتظار داده‌ی تازه';$('label').textContent='در حال محاسبه';
+ try{
+ let job=id?await request('/'+id,'GET'):await request('','POST');
+ sessionStorage.setItem('pulseJob',job.id);
+ while(job.state==='running'){
+ $('status').textContent='بررسی منابع · '+fmt(job.received)+' از '+(fmt(job.total||null));
+ $('progress').hidden=false;$('progress').max=job.total||1;$('progress').value=job.received;
+ await new Promise(resolve=>setTimeout(resolve,1500));
+ job=await request('/'+job.id,'GET');
+ }
+ sessionStorage.removeItem('pulseJob');
+ if(job.state!=='done')throw Error('داده برای محاسبه کافی نبود.');
+ const r=job.result;
+ $('label').textContent=(r.mode==='SYNTHETIC_TEST'?'داده‌ی ساختگی · ':'')+r.status;
+ $('score').textContent=fmt(r.score);
+ const rows=['روز داده '+r.day+(r.partial?' · روز ناقص':''),'پوشش '+fmt(100*r.coverage)+'٪ · خطای دریافت '+fmt(r.failed)+' منبع',
+ 'شروع درخواست '+job.requested,'پایان محاسبه '+r.finished];
+ if(r.score==null&&r.raw_score!=null)rows.unshift("عدد خام با پوشش یا تازگی ناکافی · "+fmt(r.raw_score)+" از ۱۰۰");
+ if(r.reference&&r.reference!==r.day)rows.push('آخرین امتیاز با پوشش کافی '+fmt(r.reference_score)+' در '+r.reference);
+ if(!r.reference)rows.push('روز معتبر در دسترس نیست');
+ $('details').replaceChildren(...rows.map(s=>{const p=document.createElement('div');p.textContent=s;return p}));
+ $('status').textContent='بررسی تمام شد.';
+ }catch(e){
+ $('label').textContent='امتیاز نامشخص';$('details').textContent='نتیجه‌ی تازه در دسترس نیست.';
+ $('status').textContent=e.message.match(/[آ-ی]/)?e.message:'اتصال قطع شد. دوباره تلاش کنید.';
+ }finally{$('go').disabled=false;$('progress').hidden=true}
+}
+$('go').onclick=()=>run();
+const active=sessionStorage.getItem('pulseJob');if(active)run(active);
+</script></html>
