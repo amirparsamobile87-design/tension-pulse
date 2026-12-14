@@ -16,7 +16,11 @@ def response(data):
 def test_portwatch_filter_and_date():
     data = {
         "features": [
-            {"attributes": dict(portname=name, date=day, n_total=n)}
+            {
+                "attributes": dict(
+                    portid="chokepoint6", portname=name, date=day, n_total=n
+                )
+            }
             for name, day, n in [
                 ("Other", "2026-12-13", 99),
                 ("Strait of Hormuz", "2026-12-14", 3),

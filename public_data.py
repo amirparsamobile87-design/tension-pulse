@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor, wait
 from datetime import date, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -38,22 +39,38 @@ def latest(pairs, today):
 
 
 def portwatch(get, today):
-    rows = get(
-        PORTWATCH,
-        where="portname LIKE '%Hormuz%'",
-        outFields="date,portname,n_total",
-        orderByFields="date DESC",
-        resultRecordCount=3,
-        f="json",
-    ).json()["features"]
-    return latest(
-        (
-            (date.fromisoformat(r["attributes"]["date"]), r["attributes"]["n_total"])
-            for r in rows
-            if r["attributes"]["portname"] == "Strait of Hormuz"
-        ),
-        today,
-    )
+    # PortWatch publishes an ID and a name. Validate both to avoid mixing straits.
+    for attempt in range(2):
+        try:
+            rows = get(
+                PORTWATCH,
+                where="portid='chokepoint6'",
+                outFields="date,portname,n_total,portid",
+                orderByFields="date DESC",
+                resultRecordCount=5,
+                f="json",
+            ).json()["features"]
+            return latest(
+                (
+                    (date.fromisoformat(r["date"]), r["n_total"])
+                    for r in (item["attributes"] for item in rows)
+                    if r["portname"] == "Strait of Hormuz"
+                    and r["portid"] == "chokepoint6"
+                ),
+                today,
+            )
+        except (
+            requests.Timeout,
+            requests.ConnectionError,
+            ValueError,
+            KeyError,
+            requests.HTTPError,
+        ) as exc:
+            if attempt or (
+                isinstance(exc, requests.HTTPError) and exc.response.status_code < 500
+            ):
+                raise
+            time.sleep(2)
 
 
 def ooni(get, today):
@@ -141,7 +158,12 @@ SOURCES = {
 
 
 def request(url, **params):
-    response = requests.get(url, params=params, headers=HEADERS, timeout=(4, 10))
+    response = requests.get(
+        url,
+        params=params,
+        headers=HEADERS,
+        timeout=(8, 24) if url == PORTWATCH else (4, 10),
+    )
     response.raise_for_status()
     return response
 
