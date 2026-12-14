@@ -53,15 +53,15 @@ def test_pacing_and_retry(monkeypatch):
         starts.append(clock[0])
         r = requests.Response()
         r.status_code = 429 if len(starts) == 1 else 200
-        r.headers["Retry-After"] = "9"
+        r.headers["Retry-After"] = "14"
         r._content = b"{}"
         return r
 
     monkeypatch.setattr(requests, "get", get)
     for _ in range(2):
         collectors._get_json(collectors.GDELT_API)
-    assert starts == [100, 109, 115]
-    with collectors.fetch_deadline(118), pytest.raises(TimeoutError):
+    assert starts == [100, 114, 124]
+    with collectors.fetch_deadline(128), pytest.raises(TimeoutError):
         collectors._get_json(collectors.GDELT_API)
     assert len(starts) == 3
 

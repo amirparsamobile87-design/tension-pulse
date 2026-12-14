@@ -58,9 +58,20 @@ def _pause(seconds):
 def _pace_gdelt():
     # Space request starts, including retries, across the parallel hourly workers.
     global _next_gdelt
+    while True:
+        with _gdelt_lock:
+            delay = _next_gdelt - time.monotonic()
+            if delay <= 0:
+                _next_gdelt = time.monotonic() + 10
+                return
+        _pause(delay)
+
+
+def _defer_gdelt(seconds):
+    global _next_gdelt
+    until = time.monotonic() + seconds
     with _gdelt_lock:
-        _pause(max(0, _next_gdelt - time.monotonic()))
-        _next_gdelt = time.monotonic() + 6
+        _next_gdelt = max(_next_gdelt, until)
 
 
 def _get_json(url, params=None, retries=3, pause=5):
@@ -81,6 +92,13 @@ def _get_json(url, params=None, retries=3, pause=5):
                 retry_after = response.headers.get("Retry-After", "")
                 if retry_after.isdigit():
                     delay = max(delay, int(retry_after))
+                elif retry_after:
+                    try:
+                        delay = max(delay, parsedate_to_datetime(retry_after).timestamp() - time.time())
+                    except (ValueError, TypeError, OverflowError):
+                        pass
+                if url == GDELT_API and response.status_code == 429:
+                    _defer_gdelt(delay)
             if attempt + 1 == retries:
                 raise RuntimeError("دریافت ناموفق بود") from exc
             _pause(delay)
