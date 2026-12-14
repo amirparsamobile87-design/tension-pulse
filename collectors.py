@@ -1,5 +1,8 @@
 """جمع‌آوری داده از منابع رایگان. هر تابع یک سری زمانی روزانه (pandas Series) برمی‌گرداند."""
 import csv
+import threading
+import tempfile
+from contextlib import contextmanager
 import io
 import os
 import re
@@ -21,17 +24,66 @@ CACHEABLE_SOURCES = {"yahoo", "wikipedia", "ioda"}
 PENDING_FIELDS = ["date", "category", "level", "note", "source", "url"]
 
 
+_clock = threading.local()
+_gdelt_lock = threading.Lock()
+_next_gdelt = 0.0
+
+
+@contextmanager
+def fetch_deadline(deadline):
+    previous = getattr(_clock, "deadline", None)
+    _clock.deadline = deadline
+    try:
+        yield
+    finally:
+        _clock.deadline = previous
+
+
+def _remaining():
+    end = getattr(_clock, "deadline", None)
+    if end is None:
+        return float("inf")
+    remaining = end - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError("source deadline")
+    return remaining
+
+
+def _pause(seconds):
+    if seconds >= _remaining():
+        raise TimeoutError("source deadline")
+    time.sleep(seconds)
+
+
+def _pace_gdelt():
+    # Space request starts, including retries, across the parallel hourly workers.
+    global _next_gdelt
+    with _gdelt_lock:
+        _pause(max(0, _next_gdelt - time.monotonic()))
+        _next_gdelt = time.monotonic() + 6
+
+
 def _get_json(url, params=None, retries=3, pause=5):
-    last = None
-    for i in range(retries):
+    for attempt in range(retries):
+        if url == GDELT_API:
+            _pace_gdelt()
+        delay = pause * (attempt + 1)
         try:
-            r = requests.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
+            timeout = min(TIMEOUT, _remaining())
+            r = requests.get(url, params=params, headers=HEADERS, timeout=timeout)
             r.raise_for_status()
             return r.json()
-        except Exception as e:  # noqa: BLE001
-            last = e
-            time.sleep(pause * (i + 1))
-    raise RuntimeError(f"درخواست ناموفق بود: {url} ({last})")
+        except (requests.RequestException, ValueError) as exc:
+            response = getattr(exc, "response", None)
+            if response is not None:
+                if 400 <= response.status_code < 500 and response.status_code not in (408, 429):
+                    raise
+                retry_after = response.headers.get("Retry-After", "")
+                if retry_after.isdigit():
+                    delay = max(delay, int(retry_after))
+            if attempt + 1 == retries:
+                raise RuntimeError("دریافت ناموفق بود") from exc
+            _pause(delay)
 
 
 def gdelt_series(query, mode="timelinevol", timespan="90d", start=None, end=None):
@@ -49,7 +101,6 @@ def gdelt_series(query, mode="timelinevol", timespan="90d", start=None, end=None
     df = pd.DataFrame(data)
     idx = pd.to_datetime(df["date"], format="%Y%m%dT%H%M%SZ")
     s = pd.Series(df["value"].astype(float).values, index=idx)
-    time.sleep(6)  # GDELT درخواست پشت‌سرهم سریع را رد می‌کند
     return s.resample("D").mean()
 
 
@@ -267,7 +318,10 @@ def fetch_with_cache(stream, start, end, fetcher=fetch_stream, cache_dir=None, r
             fresh = fetcher(stream, fetch_from, e_req)
             fresh = fresh.copy()
             fresh.index = pd.DatetimeIndex(fresh.index).normalize()
-            merged = pd.concat([cached[cached.index < fetch_from], fresh])
+            if fresh.dropna().empty:
+                raise ValueError("empty refresh")
+            # Preserve previously observed days when the upstream response is truncated.
+            merged = pd.concat([cached[cached.index < fresh.index.min()], fresh])
             merged = merged[~merged.index.duplicated(keep="last")].sort_index()
         else:
             merged = cached
@@ -277,7 +331,11 @@ def fetch_with_cache(stream, start, end, fetcher=fetch_stream, cache_dir=None, r
         merged.index = pd.DatetimeIndex(merged.index).normalize()
         merged = merged[~merged.index.duplicated(keep="last")].sort_index()
 
-    merged.to_csv(cfile, header=["value"], index_label="date")
+    if merged.dropna().empty:
+        raise ValueError("empty observations")
+    with tempfile.NamedTemporaryFile(dir=cdir, delete=False, mode="w", encoding="utf-8") as temp:
+        merged.to_csv(temp, header=["value"], index_label="date")
+    Path(temp.name).replace(cfile)
     return merged.loc[(merged.index >= s_req) & (merged.index <= e_req)]
 
 

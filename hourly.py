@@ -27,6 +27,24 @@ def report(result):
         lines.append(
             f"- آخرین امتیاز با پوشش کافی {result['reference_score']:.1f} در {result['reference']}"
         )
+    labels = {
+        "missing_file": "فایل موجود نیست",
+        "timeout": "پایان مهلت",
+        "connection": "خطای اتصال",
+        "invalid_data": "پاسخ نامعتبر",
+        "prior_day": "تا روز قبل",
+        "incomplete_day": "روز ناقص",
+        "insufficient_history": "سابقه ناکافی",
+        "stale": "کهنه",
+        "ok": "سالم",
+        "failed": "دریافت ناموفق",
+        "fetch_error": "خطای پردازش",
+    }
+    for provider, counts in sorted(result.get("diagnostics", {}).items()):
+        details = "، ".join(
+            f"{labels.get(code, code)} ({n})" for code, n in sorted(counts.items())
+        )
+        lines.append(f"- {provider} — {details}")
     return "\n".join(lines) + "\n"
 
 

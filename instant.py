@@ -1,6 +1,7 @@
 """Private on-demand rescoring. No published report or snapshot writes."""
 
 import argparse
+import hashlib
 import hmac
 import json
 import os
@@ -13,6 +14,9 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import pandas as pd
+import requests
+
 import collectors
 import main
 import timeutil
@@ -20,9 +24,49 @@ import timeutil
 POOL = ThreadPoolExecutor(max_workers=12)
 
 
+def live_series(source, start, end, cache_dir, refresh, baseline):
+    kind = source["source"]
+    if kind == "ioda":
+        # The on-demand score needs recent baseline observations, not the full backtest.
+        start = max(start, end - pd.Timedelta(days=max(baseline + 7, 89)))
+    signature = hashlib.sha256(json.dumps(source, sort_keys=True).encode()).hexdigest()[
+        :16
+    ]
+    folder = Path(cache_dir) / signature if cache_dir else None
+    return collectors.fetch_with_cache(
+        source,
+        start,
+        end,
+        fetcher=collectors.fetch_stream,
+        cache_dir=folder,
+        refresh_days=refresh,
+    )
+
+
+def failure_code(exc):
+    while exc.__cause__ is not None:
+        exc = exc.__cause__
+    if isinstance(exc, FileNotFoundError):
+        return "missing_file"
+    if isinstance(exc, requests.HTTPError) and exc.response is not None:
+        return f"http_{exc.response.status_code}"
+    if isinstance(exc, (TimeoutError, requests.Timeout)):
+        return "timeout"
+    if isinstance(exc, requests.ConnectionError):
+        return "connection"
+    if isinstance(exc, (ValueError, KeyError, IndexError)):
+        return "invalid_data"
+    return "failed"
+
+
 def calculate(progress, fetch=None, cfg=None, budget=90):
     cfg = main.load_config() if cfg is None else cfg.copy()
-    cfg.update(cache={"enabled": False}, studio={"enabled": False})
+    options = cfg.get("cache") or {}
+    cache_dir = (
+        main.BASE / "data" / "hourly-cache" if options.get("enabled", True) else None
+    )
+    cfg.update(studio={"enabled": False})
+    failures = {}
     streams = [s for s in cfg["streams"] if s.get("enabled", True)]
     today = timeutil.utc_now().tz_localize(None).normalize()
     progress(0, len(streams))
@@ -36,7 +80,17 @@ def calculate(progress, fetch=None, cfg=None, budget=90):
         if time.monotonic() >= deadline:
             raise TimeoutError()
         try:
-            return (fetch or collectors.fetch_stream)(source, start, end)
+            if fetch is not None:
+                return fetch(source, start, end)
+            with collectors.fetch_deadline(deadline):
+                return live_series(
+                    source,
+                    start,
+                    end,
+                    cache_dir,
+                    int(options.get("refresh_days", 7)),
+                    int(cfg["baseline_days"]),
+                )
         finally:
             with lock:
                 progress(1, len(streams))
@@ -53,10 +107,15 @@ def calculate(progress, fetch=None, cfg=None, budget=90):
             )
             ready.update({k: v for k, v in pending.items() if v[0] in done})
         if stream["name"] not in ready:
+            failures[stream["name"]] = "timeout"
             raise TimeoutError("source deadline")
         future, fetched = ready[stream["name"]]
         stream.update(fetched)
-        return future.result()
+        try:
+            return future.result()
+        except Exception as exc:
+            failures[stream["name"]] = failure_code(exc)
+            raise
 
     try:
         with tempfile.TemporaryDirectory() as tmp:
@@ -76,7 +135,17 @@ def calculate(progress, fetch=None, cfg=None, budget=90):
         for future, _ in pending.values():
             future.cancel()
     state = sm["status"]
+    providers = {s["name"]: s["source"] for s in streams}
+    diagnostics = {}
+    for h in sm["health"]:
+        name = h["name"]
+        reason = failures.get(name, h["state"])
+        if reason == "ok" and h["last_date"] != sm["date"]:
+            reason = "prior_day"
+        counts = diagnostics.setdefault(providers[name], {})
+        counts[reason] = counts.get(reason, 0) + 1
     return dict(
+        diagnostics=diagnostics,
         mode=sm["data_mode"],
         finished=timeutil.fmt_tehran(timeutil.utc_now()),
         day=sm["last_day"],

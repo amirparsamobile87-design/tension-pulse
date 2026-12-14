@@ -12,3 +12,5 @@ logs/receipts.sqlite3*
 studio-private/
 studio-demo/
 android/*.apk
+data/hourly-cache/
+data/cache/
