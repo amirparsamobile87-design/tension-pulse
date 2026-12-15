@@ -83,13 +83,19 @@ public class PulseActivity extends Activity {
         score=text("—   از ۱۰۰",35,"#98f3d4","#073e3d");
         status=text("محاسبه با درخواست شما",17,"#12383a","#ffffff");
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        info=text("برای محاسبه‌ی آنلاین، صفحه‌ی خصوصی در مرورگر باز می‌شود. در آن صفحه «محاسبه‌ی الآن» را بزنید.",15,"#375c5c","#eef5f2");
+        info=text("گوشی درخواست را می‌فرستد و GitHub محاسبه می‌کند. نتیجه چند دقیقه طول می‌کشد.",15,"#375c5c","#eef5f2");
+        text("توکن محدود به همین مخزن با مجوز Actions خواندن و نوشتن. توکن ذخیره نمی‌شود.",14,"#486566","#eef5f2");
+        githubKey=field("github_pat_…",InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        githubKey.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        github=button("محاسبه‌ی جدید با GitHub",v->dispatch());
+        openRun=button("مشاهده‌ی همین اجرا",v->browser("https://github.com/amirparsamobile87-design/tension-pulse/actions/runs/"+runId));
+        openRun.setVisibility(View.GONE);
         button("نتایج ساعتی و اجرای دستی در GitHub",v->browser(
             "https://github.com/amirparsamobile87-design/tension-pulse/actions/workflows/hourly.yml"));
         if(!PORTAL.isEmpty()){
             button("محاسبه‌ی آنلاین در مرورگر",v->browser("instant"));
             button("داشبورد آزمایشی",v->browser("v15/"));
-        }else info.setText("برای محاسبه‌ی آنلاین به سرور شخصی وصل شوید.");
+        }
         button("آزمون آفلاین با داده‌ی ساختگی",v->{
             if(task!=null)return;
             double[] z={0.6,1.3,0.2,1.8};
@@ -119,15 +125,130 @@ public class PulseActivity extends Activity {
             }
         }finally{c.disconnect();}
     }
+    private static final String ACTIONS="https://api.github.com/repos/amirparsamobile87-design/tension-pulse/actions/";
+    private long runId;
+    private Button github, openRun;
+    private EditText githubKey;
+
+    private HttpsURLConnection connect(String address)throws Exception{
+        URL url=new URL(address);
+        if(!"https".equals(url.getProtocol()))throw new SecurityException();
+        HttpsURLConnection c=(HttpsURLConnection)url.openConnection();
+        c.setInstanceFollowRedirects(false);
+        c.setConnectTimeout(15000);c.setReadTimeout(20000);c.setUseCaches(false);
+        return c;
+    }
+    private JSONObject githubRequest(String path,String key,boolean dispatch)throws Exception{
+        HttpsURLConnection c=connect(ACTIONS+path);
+        try{
+            c.setRequestProperty("Authorization","Bearer "+key);
+            c.setRequestProperty("X-GitHub-Api-Version","2022-11-28");
+            if(dispatch){
+                c.setRequestMethod("POST");
+                c.setRequestProperty("Content-Type","application/json");
+                c.setDoOutput(true);
+                try(java.io.OutputStream out=c.getOutputStream()){
+                    out.write("{\"ref\":\"main\",\"return_run_details\":true}".getBytes("UTF-8"));
+                }
+            }
+            int code=c.getResponseCode();
+            if(code==401||code==403||code==404)throw new SecurityException();
+            if(code==302 && path.startsWith("artifacts/")){
+                // Signed storage URL must never receive the GitHub credential.
+                HttpsURLConnection file=connect(c.getHeaderField("Location"));
+                try(java.util.zip.ZipInputStream zip=new java.util.zip.ZipInputStream(file.getInputStream())){
+                    java.util.zip.ZipEntry entry=zip.getNextEntry();
+                    if(entry==null||!"hourly.json".equals(entry.getName()))throw new java.io.IOException();
+                    java.io.ByteArrayOutputStream data=new java.io.ByteArrayOutputStream();
+                    byte[] buf=new byte[4096];
+                    for(int n;(n=zip.read(buf))!=-1;){
+                        if(data.size()+n>131072)throw new java.io.IOException();
+                        data.write(buf,0,n);
+                    }
+                    return new JSONObject(data.toString("UTF-8"));
+                }finally{file.disconnect();}
+            }
+            if(code!=200)throw new java.io.IOException();
+            try(Scanner s=new Scanner(c.getInputStream(),"UTF-8")){
+                return new JSONObject(s.useDelimiter("\\A").next());
+            }
+        }finally{c.disconnect();}
+    }
+    private void dispatch(){
+        if(task!=null)return;
+        String key=githubKey.getText().toString().trim();
+        if(!key.startsWith("github_pat_")){
+            status.setText("توکن محدود GitHub را وارد کنید.");return;
+        }
+        githubKey.setText("");github.setEnabled(false);submit.setEnabled(false);
+        openRun.setVisibility(View.GONE);
+        score.setText("—");status.setText("ارسال درخواست به GitHub…");info.setText("");
+        task=new Thread(()->{
+            try{
+                long id=githubRequest("workflows/hourly.yml/dispatches",key,true).getLong("workflow_run_id");
+                runOnUiThread(()->{
+                    runId=id;openRun.setVisibility(View.VISIBLE);
+                    status.setText("درخواست ثبت شد. منتظر نتیجه بمانید…");
+                    info.setText("اجرای "+id+" · با بستن برنامه، اجرا در گیت‌هاب ادامه دارد.");
+                });
+                String path="runs/"+id;
+                for(int i=0;i<80;i++){
+                    Thread.sleep(15000);
+                    JSONObject job=githubRequest(path,key,false);
+                    if(!"completed".equals(job.getString("status")))continue;
+                    if(!"success".equals(job.getString("conclusion")))throw new java.io.IOException();
+                    JSONObject artifact=githubRequest(path+"/artifacts?name=pulse-hourly",key,false)
+                        .getJSONArray("artifacts").getJSONObject(0);
+                    if(!"pulse-hourly".equals(artifact.getString("name")))throw new java.io.IOException();
+                    JSONObject result=githubRequest("artifacts/"+artifact.getLong("id")+"/zip",key,false);
+                    if(!"REAL_DATA".equals(result.getString("mode")))throw new java.io.IOException();
+                    showResult(result,job.getString("created_at"));
+                    return;
+                }
+                runOnUiThread(()->status.setText("مهلت انتظار تمام شد. صفحه‌ی اجرا را بررسی کنید."));
+            }catch(Exception e){
+                runOnUiThread(()->status.setText(e instanceof SecurityException?
+                    "دسترسی Actions و اعتبار توکن را بررسی کنید.":"نتیجه دریافت نشد. وضعیت اجرا را در GitHub ببینید."));
+            }finally{runOnUiThread(()->{task=null;github.setEnabled(true);submit.setEnabled(true);});}
+        });
+        task.start();
+    }
+    private void showResult(JSONObject r,String requested)throws Exception{
+        String value=r.isNull("score")?"نامشخص":numbers.format(r.getDouble("score"))+" از ۱۰۰";
+        String label=("SYNTHETIC_TEST".equals(r.getString("mode"))?"داده‌ی ساختگی · ":"")+r.getString("status");
+        String details="تاریخ داده "+r.getString("day")+(r.getBoolean("partial")?" · روز ناقص":"")+
+                "\nپوشش "+numbers.format(100*r.getDouble("coverage"))+"٪ · خطای دریافت "+numbers.format(r.getInt("failed"))+
+                "\nشروع "+requested+"\nپایان "+r.getString("finished");
+        if(r.isNull("score")&&!r.isNull("raw_score"))
+            details="عدد خام با پوشش یا تازگی ناکافی "+numbers.format(r.getDouble("raw_score"))+" از ۱۰۰\n"+details;
+        if(!r.isNull("reference")&&!r.getString("day").equals(r.getString("reference")))
+            details+="\nآخرین امتیاز با پوشش کافی "+numbers.format(r.getDouble("reference_score"))+" در "+r.getString("reference");
+        org.json.JSONArray extra=r.optJSONArray("public_context");
+        if(extra!=null && extra.length()>0){
+            details+="\n\nداده‌های عمومی مکمل · خارج از امتیاز و پوشش";
+            for(int i=0;i<extra.length();i++){
+                JSONObject row=extra.getJSONObject(i);
+                details+="\n\n"+row.getString("label")+" — ";
+                if(row.isNull("value")){details+="نامشخص";continue;}
+                details+=numbers.format(row.getLong("value"))+" · "+row.getString("day")
+                        +" · "+numbers.format(row.getInt("lag"))+" روز قبل";
+                if("previous".equals(row.getString("state")))details+=" · آخرین مشاهده، دریافت ناموفق";
+                if("cached".equals(row.getString("state")))details+=" · ذخیره‌شده";
+            }
+        }
+        String result=details;
+        runOnUiThread(()->{score.setText(value);status.setText(label);info.setText(result);});
+    }
     private void start(){
         String base=server.getText().toString().trim().replaceAll("/+$","");
         String key=token.getText().toString().trim();
+        if(key.startsWith("github_pat_")){status.setText("توکن GitHub را فقط در کادر بالای صفحه وارد کنید.");return;}
         Uri uri=Uri.parse(base);
         if(!"https".equals(uri.getScheme())||uri.getHost()==null||uri.getUserInfo()!=null||
             uri.getQuery()!=null||uri.getFragment()!=null||key.isEmpty()){
             status.setText("آدرس HTTPS و کلید سرور را وارد کنید.");return;
         }
-        submit.setEnabled(false);status.setText("در حال اتصال…");score.setText("—");info.setText("");
+        github.setEnabled(false);submit.setEnabled(false);status.setText("در حال اتصال…");score.setText("—");info.setText("");
         task=new Thread(()->{
             try{
                 String endpoint=base+"/api/score";
@@ -140,33 +261,10 @@ public class PulseActivity extends Activity {
                 }
                 if(!"done".equals(job.getString("state")))throw new java.io.IOException();
                 JSONObject r=job.getJSONObject("result");
-                String value=r.isNull("score")?"نامشخص":numbers.format(r.getDouble("score"))+" از ۱۰۰";
-                String label=("SYNTHETIC_TEST".equals(r.getString("mode"))?"داده‌ی ساختگی · ":"")+r.getString("status");
-                String details="تاریخ داده "+r.getString("day")+(r.getBoolean("partial")?" · روز ناقص":"")+
-                        "\nپوشش "+numbers.format(100*r.getDouble("coverage"))+"٪ · خطای دریافت "+numbers.format(r.getInt("failed"))+
-                        "\nشروع "+job.getString("requested")+"\nپایان "+r.getString("finished");
-                if(r.isNull("score")&&!r.isNull("raw_score"))
-                    details="عدد خام با پوشش یا تازگی ناکافی "+numbers.format(r.getDouble("raw_score"))+" از ۱۰۰\n"+details;
-                if(!r.isNull("reference")&&!r.getString("day").equals(r.getString("reference")))
-                    details+="\nآخرین امتیاز با پوشش کافی "+numbers.format(r.getDouble("reference_score"))+" در "+r.getString("reference");
-                org.json.JSONArray extra=r.optJSONArray("public_context");
-                if(extra!=null && extra.length()>0){
-                    details+="\n\nداده‌های عمومی مکمل · خارج از امتیاز و پوشش";
-                    for(int i=0;i<extra.length();i++){
-                        JSONObject row=extra.getJSONObject(i);
-                        details+="\n\n"+row.getString("label")+" — ";
-                        if(row.isNull("value")){details+="نامشخص";continue;}
-                        details+=numbers.format(row.getLong("value"))+" · "+row.getString("day")
-                                +" · "+numbers.format(row.getInt("lag"))+" روز قبل";
-                        if("previous".equals(row.getString("state")))details+=" · آخرین مشاهده، دریافت ناموفق";
-                        if("cached".equals(row.getString("state")))details+=" · ذخیره‌شده";
-                    }
-                }
-                String result=details;
-                runOnUiThread(()->{score.setText(value);status.setText(label);info.setText(result);});
+                showResult(r,job.getString("requested"));
             }catch(Exception e){
                 runOnUiThread(()->status.setText(e instanceof SecurityException?"کلید پذیرفته نشد.":"نتیجه‌ی تازه در دسترس نیست. اتصال و داده‌های سرور را بررسی کنید."));
-            }finally{runOnUiThread(()->{task=null;submit.setEnabled(true);});}
+            }finally{runOnUiThread(()->{task=null;github.setEnabled(true);submit.setEnabled(true);});}
         });
         task.start();
     }
