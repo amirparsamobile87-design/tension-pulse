@@ -60,7 +60,7 @@ def failure_code(exc):
     return "failed"
 
 
-def calculate(progress, fetch=None, cfg=None, budget=90):
+def calculate(progress, fetch=None, cfg=None, budget=90, gdelt_interval=10):
     cfg = main.load_config() if cfg is None else cfg.copy()
     options = cfg.get("cache") or {}
     cache_dir = (
@@ -88,7 +88,7 @@ def calculate(progress, fetch=None, cfg=None, budget=90):
         try:
             if fetch is not None:
                 return fetch(source, start, end)
-            with collectors.fetch_deadline(deadline):
+            with collectors.fetch_deadline(deadline, gdelt_interval):
                 return live_series(
                     source,
                     start,

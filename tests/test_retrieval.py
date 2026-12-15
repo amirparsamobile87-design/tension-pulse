@@ -88,3 +88,22 @@ def test_redacted_error(monkeypatch):
         diagnostics={"gdelt": {"http_503": 5}},
     )
     assert "http_503 (5)" in hourly.report(result)
+
+
+def test_hourly_spacing_is_scoped(monkeypatch):
+    clock = [100.0]
+    monkeypatch.setattr(collectors, "_next_gdelt", 0.0)
+    monkeypatch.setattr(collectors.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(
+        collectors.time, "sleep", lambda n: clock.__setitem__(0, clock[0] + n)
+    )
+    with collectors.fetch_deadline(520, gdelt_interval=30):
+        collectors._pace_gdelt()
+        collectors._pace_gdelt()
+        assert clock[0] == 130
+        collectors._defer_gdelt(50)
+        collectors._pace_gdelt()
+        assert clock[0] == 180
+    collectors._pace_gdelt()
+    collectors._pace_gdelt()
+    assert clock[0] == 220

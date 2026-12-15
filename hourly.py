@@ -55,7 +55,7 @@ def report(result):
 
 
 def run(out, summary_path=None):
-    result = instant.calculate(lambda done, total: None, budget=150)
+    result = instant.calculate(lambda done, total: None, budget=420, gdelt_interval=30)
     if result["mode"] != "REAL_DATA":
         raise ValueError("خروجی آزمایشی قابل انتشار نیست")
     # Keep raw values, source identifiers and local inputs out of the artifact.

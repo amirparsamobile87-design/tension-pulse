@@ -30,13 +30,16 @@ _next_gdelt = 0.0
 
 
 @contextmanager
-def fetch_deadline(deadline):
+def fetch_deadline(deadline, gdelt_interval=10):
+    previous_interval = getattr(_clock, "gdelt_interval", 10)
+    _clock.gdelt_interval = gdelt_interval
     previous = getattr(_clock, "deadline", None)
     _clock.deadline = deadline
     try:
         yield
     finally:
         _clock.deadline = previous
+        _clock.gdelt_interval = previous_interval
 
 
 def _remaining():
@@ -62,7 +65,7 @@ def _pace_gdelt():
         with _gdelt_lock:
             delay = _next_gdelt - time.monotonic()
             if delay <= 0:
-                _next_gdelt = time.monotonic() + 10
+                _next_gdelt = time.monotonic() + getattr(_clock, "gdelt_interval", 10)
                 return
         _pause(delay)
 

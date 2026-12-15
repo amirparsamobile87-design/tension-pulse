@@ -20,7 +20,7 @@ def test_summary(monkeypatch, tmp_path):
         reference=None,
         finished="12:30",
     )
-    monkeypatch.setattr(hourly.instant, "calculate", lambda _, budget: result.copy())
+    monkeypatch.setattr(hourly.instant, "calculate", lambda _, budget, gdelt_interval: result.copy())
     out, summary = tmp_path / "hourly.json", tmp_path / "summary.md"
     hourly.run(out, summary)
     assert "روز معتبر در دسترس نیست" in summary.read_text(encoding="utf-8")
